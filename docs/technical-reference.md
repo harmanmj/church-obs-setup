@@ -51,7 +51,7 @@ What it sets up:
   without `--config`, it keeps the current collection (or leaves OBS's default as it is).
 - **Window layout and Studio Mode:** `obs-configuration/obs-layout.ini` (`tools/set-obs-docks.py`): the docks with
   PTZ Controls in place (Downstream Keyer closed; open it from the Docks menu), side docks and the vertical mixer.
-  Every run puts the layout back and turns Studio Mode on, so a dock closed or moved by accident is fixed.
+  Every run puts the layout back and turns Studio Mode off, so a dock closed or moved by accident is fixed.
 - **Starting OBS maximized, on computers converted to X11 only.** Where the OBS Flatpak has an override that
   makes it run under X11 (`sockets=x11;!wayland` or `QT_QPA_PLATFORM=xcb`; the Independence building uses X11 so
   that OBS's full-screen projector works there),
