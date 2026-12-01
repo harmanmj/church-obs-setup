@@ -435,13 +435,20 @@ if [ "$CONFIG_CHOICE" != none ]; then
   echo "speakers (never 'OBS Monitoring (not for Zoom)'), and Original sound for musicians on; see docs/technical-reference.md."
 fi
 
-# No GNOME popup notifications (tools/set-gnome-notifications.py): one could land on top of OBS, a projector or
-# the stream mid-meeting. It needs the user's desktop session; if they aren't logged in, the next run does it.
+# No popups on the desktop: one could land on top of OBS, a projector or the stream mid-meeting.
+# Notification banners and Software Updater (tools/set-gnome-notifications.py; the banners need the user's
+# desktop session, so if they aren't logged in the next run does those).
 NOTIFY_RT="/run/user/$(id -u "$TARGET_USER")"
 if [ -S "$NOTIFY_RT/bus" ]; then
-  as_user env XDG_RUNTIME_DIR="$NOTIFY_RT" DBUS_SESSION_BUS_ADDRESS="unix:path=$NOTIFY_RT/bus"     python3 -I "$SCRIPT_DIR/tools/set-gnome-notifications.py" || echo "WARNING: could not turn off popup notifications." >&2
+  as_user env XDG_RUNTIME_DIR="$NOTIFY_RT" DBUS_SESSION_BUS_ADDRESS="unix:path=$NOTIFY_RT/bus"     python3 -I "$SCRIPT_DIR/tools/set-gnome-notifications.py" || echo "WARNING: could not turn off popups." >&2
 else
-  echo "$TARGET_USER is not logged in; popup notifications will be turned off on the next setup or update run from their session."
+  as_user python3 -I "$SCRIPT_DIR/tools/set-gnome-notifications.py" || echo "WARNING: could not turn off popups." >&2
+fi
+# Crash reports ("System program problem detected"): apport off, so it never asks to send one.
+if [ -f /etc/default/apport ] && grep -q '^enabled=1' /etc/default/apport; then
+  sed -i 's/^enabled=1/enabled=0/' /etc/default/apport
+  systemctl disable --now apport.service >/dev/null 2>&1 || true
+  echo "Crash-report popups (apport) turned off."
 fi
 
 # Sacrament scene music: piano accompaniments of church hymns (free for home and church use),

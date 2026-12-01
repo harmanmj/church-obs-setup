@@ -13,7 +13,8 @@ Usage (as the person who uses OBS, not with sudo; close OBS first):
   NDI senders. A new "USB Audio" gets the input the setup script would pick (Sound Blaster, else USB, ...).
 - Builds the notch filter plugins (tools/hum-notch-vst/build.sh) into ~/.vst if any are missing, and sets
   VST_PATH for the OBS Flatpak so it finds them.
-- Turns off GNOME's popup notifications (tools/set-gnome-notifications.py).
+- Turns off GNOME's notification popups and keeps Software Updater from opening by itself
+  (tools/set-gnome-notifications.py).
 - Puts back the OBS window layout (obs-configuration/obs-layout.ini)
   every time, and turns studio mode on (tools/set-obs-docks.py).
 - Pins OBS to the GNOME dock if it isn't (tools/set-obs-dock-pin.py).
@@ -154,7 +155,7 @@ if plugins and shutil.which("flatpak"):
 
 # The window layout and studio mode on, put back every time, as the setup script does.
 subprocess.run([sys.executable, "-I", str(REPO / "tools" / "set-obs-docks.py"), str(OBS_DIR)], check=True)
-# No GNOME popup notifications on top of OBS (turned off again if someone turned them on).
+# No notification or Software Updater popups on top of OBS (turned off again if someone turned them on).
 subprocess.run([sys.executable, "-I", str(REPO / "tools" / "set-gnome-notifications.py")], check=False)
 # The rest of the OBS configuration the setup script makes (it never needs sudo):
 # audio monitoring into the "OBS Monitoring (not for Zoom)" speaker that feeds Zoom's "OBS Mic", and
