@@ -1,11 +1,13 @@
 #!/usr/bin/env python3
-"""Turn off popups on the Ubuntu desktop: GNOME's notification banners and the Software Updater window.
+"""Turn off popups on the Ubuntu desktop: GNOME's notifications and the Software Updater window.
 
 Usage: set-gnome-notifications.py   (as the person who uses OBS; no sudo)
 A popup can land on top of OBS, or on a projector or the stream, mid-meeting, so these computers never show them.
-- Notification banners and lock-screen notifications are turned off (gsettings). Notifications still collect in
-  the list under the clock, where they can be read later. This needs the user's desktop session (D-Bus); without
-  one it is skipped and says so.
+- Notification banners and lock-screen notifications are turned off (gsettings), and so is each app's
+  notifications (KNOWN_APPS and every app GNOME has seen), which keeps them out of the list under the clock too.
+  An app GNOME hasn't seen before can still add to the list until the next run turns it off, and a notification
+  that names no app (a bare notify-send) still goes in the list; neither pops up. This needs the user's desktop
+  session (D-Bus); without one it is skipped and says so.
 - Software Updater no longer opens by itself: update-notifier, which opens it, is kept from starting at login
   (a Hidden=true copy of its autostart entry in ~/.config/autostart). Takes effect at the next login. Software
   Updater can still be opened from the app menu.
@@ -13,6 +15,7 @@ setup-obs-flatpak.sh and obs-config-update.py run it, so the popups are turned o
 on. (setup-obs-flatpak.sh also turns off crash-report popups, which needs sudo.) Ubuntu only: the Windows setup
 doesn't do this.
 """
+import ast
 import os
 import pathlib
 import shutil
@@ -20,6 +23,12 @@ import subprocess
 
 SCHEMA = "org.gnome.desktop.notifications"
 SETTINGS = {"show-banners": "false", "show-in-lock-screen": "false"}
+APP_SCHEMA = SCHEMA + ".application"
+APP_PATH = "/org/gnome/desktop/notifications/application/{}/"
+# Apps these computers run, turned off before they ever notify (GNOME's id: the .desktop file's name, lowercase,
+# dots as dashes). Any other app GNOME has seen (its application-children list) is turned off too.
+KNOWN_APPS = ["com-obsproject-studio", "zoom", "google-chrome", "com-google-chrome", "update-manager",
+              "update-notifier", "org-gnome-settings", "gnome-initial-setup"]
 UPDATE_NOTIFIER = "update-notifier.desktop"
 
 # Notification banners (needs the desktop session: without one, gsettings changes a throwaway copy and says nothing).
@@ -28,10 +37,20 @@ if not shutil.which("gsettings"):
 elif not os.environ.get("DBUS_SESSION_BUS_ADDRESS"):
     print("No desktop session; notification popups were not turned off (the next run from the desktop does it).")
 else:
+    def gsettings(*args):
+        return subprocess.run(["gsettings", *args], capture_output=True, text=True, timeout=20, check=True).stdout.strip()
+
     try:
         for key, value in SETTINGS.items():
-            subprocess.run(["gsettings", "set", SCHEMA, key, value], capture_output=True, timeout=20, check=True)
-        print("GNOME notification popups are off.")
+            gsettings("set", SCHEMA, key, value)
+        # Each app off (enable=false): its notifications don't pop up or go in the list under the clock.
+        seen = gsettings("get", SCHEMA, "application-children")
+        apps = ast.literal_eval(seen.removeprefix("@as ")) if seen else []
+        apps += [a for a in KNOWN_APPS if a not in apps]
+        for app in apps:
+            gsettings("set", f"{APP_SCHEMA}:{APP_PATH.format(app)}", "enable", "false")
+        gsettings("set", SCHEMA, "application-children", str(apps))
+        print(f"GNOME notifications are off ({len(apps)} apps).")
     except (subprocess.SubprocessError, OSError):
         print("Could not change GNOME's notification settings; notification popups were not turned off.")
 

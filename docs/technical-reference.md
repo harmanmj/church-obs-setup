@@ -61,9 +61,12 @@ What it sets up:
   in it is pinned on the next run. Where the church autoinstall's schema override sets the default favourites,
   OBS is added there too, for new sessions.
 - **No popups** (Ubuntu only), so nothing lands on top of OBS, a projector or the stream mid-meeting:
-  - GNOME's notification banners and lock-screen notifications are off (`tools/set-gnome-notifications.py`).
-    Notifications still collect in the list under the clock. Like the dock pin, this needs the user's desktop
-    session; if they aren't logged in, the next run does it.
+  - GNOME's notifications are off (`tools/set-gnome-notifications.py`): no banners, none on the lock screen, and
+    each app's notifications turned off (OBS, Zoom, Chrome, Software Updater, GNOME Settings and any other app
+    GNOME has seen), so they don't go in the list under the clock either. An app GNOME hasn't seen before can add
+    to the list until the next run turns it off, and a notification that names no app still goes in the list;
+    neither pops up. Like the dock pin, this needs the user's desktop session; if they aren't logged in, the next
+    run does it.
   - Software Updater doesn't open by itself: `update-notifier`, which opens it, is kept from starting at login
     (a `Hidden=true` entry in `~/.config/autostart`; from the next login). It can still be opened from the app menu.
   - Crash-report popups ("System program problem detected") are off: apport is disabled

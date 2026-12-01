@@ -13,7 +13,7 @@ Usage (as the person who uses OBS, not with sudo; close OBS first):
   NDI senders. A new "USB Audio" gets the input the setup script would pick (Sound Blaster, else USB, ...).
 - Builds the notch filter plugins (tools/hum-notch-vst/build.sh) into ~/.vst if any are missing, and sets
   VST_PATH for the OBS Flatpak so it finds them.
-- Turns off GNOME's notification popups and keeps Software Updater from opening by itself
+- Turns off GNOME's notifications (popups and the list) and keeps Software Updater from opening by itself
   (tools/set-gnome-notifications.py).
 - Puts back the OBS window layout (obs-configuration/obs-layout.ini)
   every time, and turns studio mode on (tools/set-obs-docks.py).
