@@ -51,7 +51,7 @@ What it sets up:
   without `--config`, it keeps the current collection (or leaves OBS's default as it is).
 - **Window layout and Studio Mode:** `obs-configuration/obs-layout.ini` (`tools/set-obs-docks.py`): the docks with
   PTZ Controls in place (Downstream Keyer closed; open it from the Docks menu), side docks and the vertical mixer.
-  Every run puts the layout back and turns Studio Mode off, so a dock closed or moved by accident is fixed.
+  Every run puts the layout back and turns Studio Mode on, so a dock closed or moved by accident is fixed.
 - **Video**, on a first setup only: a 1920x1080 canvas and output at 30 fps, recording quality "Same as stream",
   and OBS's Auto-Configuration Wizard skipped (`tools/set-obs-video.py` sets the video again).
 - **Audio and Zoom**, **Virtual Camera** and **Remote control** (below).

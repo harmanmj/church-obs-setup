@@ -5,8 +5,8 @@
 
 .DESCRIPTION
   Every run puts the layout back (window, docks with PTZ Controls in place, side docks, vertical mixer), so a
-  dock closed or moved, or studio mode turned on, by accident is fixed by the next setup or update: it turns
-  studio mode off every time. Also turns off OBS's popup about closing a dock. Close OBS first: it writes its own
+  dock closed or moved, or studio mode turned off, by accident is fixed by the next setup or update: it turns
+  studio mode on every time. Also turns off OBS's popup about closing a dock. Close OBS first: it writes its own
   layout when it exits.
 
 .PARAMETER ObsDir OBS's config folder. Default: %APPDATA%\obs-studio.
