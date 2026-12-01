@@ -14,7 +14,9 @@ Usage (as the person who uses OBS, not with sudo; close OBS first):
 - Builds the notch filter plugins (tools/hum-notch-vst/build.sh) into ~/.vst if any are missing, and sets
   VST_PATH for the OBS Flatpak so it finds them.
 - Turns off GNOME's notifications (popups and the list) and keeps Software Updater from opening by itself
-  (tools/set-gnome-notifications.py).
+  (tools/set-gnome-notifications.py, which also runs at every login). Checks that the setup script's
+  church-no-popups service (no Ubuntu release upgrade offers or crash-report popups, needs sudo) is in place,
+  and says so if not.
 - Puts back the OBS window layout (obs-configuration/obs-layout.ini)
   every time, and turns studio mode on (tools/set-obs-docks.py).
 - Pins OBS to the GNOME dock if it isn't (tools/set-obs-dock-pin.py).
@@ -157,6 +159,20 @@ if plugins and shutil.which("flatpak"):
 subprocess.run([sys.executable, "-I", str(REPO / "tools" / "set-obs-docks.py"), str(OBS_DIR)], check=True)
 # No notification or Software Updater popups on top of OBS (turned off again if someone turned them on).
 subprocess.run([sys.executable, "-I", str(REPO / "tools" / "set-gnome-notifications.py")], check=False)
+# The popups that need root (Ubuntu release upgrade offers, crash reports) are kept off at every boot by a service
+# the setup script installs. This can't install it without sudo, so it only checks, and says so if it's missing.
+def _lines(path):
+    return path.read_text(errors="replace").splitlines() if path.exists() else None
+
+
+_upgrades = _lines(pathlib.Path("/etc/update-manager/release-upgrades"))
+_apport = _lines(pathlib.Path("/etc/default/apport"))
+_unit = subprocess.run(["systemctl", "is-enabled", "church-no-popups.service"], capture_output=True, text=True)
+if (_unit.stdout.strip() != "enabled"
+        or (_upgrades is not None and "Prompt=never" not in _upgrades)
+        or (_apport is not None and "enabled=1" in _apport)):
+    print("NOTE: Ubuntu release upgrade offers or crash-report popups are not turned off for good on this computer."
+          " Run the setup script once (it needs sudo) to fix that; see 'Ubuntu Install README.md'.")
 # The rest of the OBS configuration the setup script makes (it never needs sudo):
 # audio monitoring into the "OBS Monitoring (not for Zoom)" speaker that feeds Zoom's "OBS Mic", and
 # the WebSocket server for remote control (the computer's current password is kept).

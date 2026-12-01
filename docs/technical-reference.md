@@ -60,22 +60,29 @@ What it sets up:
   favourites if it is missing, keeping the others. That needs the user's desktop session, so if they aren't logged
   in it is pinned on the next run. Where the church autoinstall's schema override sets the default favourites,
   OBS is added there too, for new sessions.
-- **No popups** (Ubuntu only), so nothing lands on top of OBS, a projector or the stream mid-meeting:
-  - GNOME's notifications are off (`tools/set-gnome-notifications.py`): no banners, none on the lock screen, and
-    each app's notifications turned off (OBS, Zoom, Chrome, Software Updater, GNOME Settings and any other app
-    GNOME has seen), so they don't go in the list under the clock either. An app GNOME hasn't seen before can add
-    to the list until the next run turns it off, and a notification that names no app still goes in the list;
-    neither pops up. Like the dock pin, this needs the user's desktop session; if they aren't logged in, the next
-    run does it.
+- **No popups** (Ubuntu only), so nothing lands on top of OBS, a projector or the stream mid-meeting.
+  Without sudo (`tools/set-gnome-notifications.py`), put back by setup, the configuration update (and its
+  button) and at every login (the script adds itself to the user's login programs,
+  `~/.config/autostart/church-no-popups.desktop`):
+  - GNOME's notifications are off: no banners, none on the lock screen, and each app's notifications turned off
+    (OBS, Zoom, Chrome, Software Updater, GNOME Settings and any other app GNOME has seen), so they don't go in
+    the list under the clock either. An app GNOME hasn't seen before can add to the list until the next login or
+    run turns it off, and a notification that names no app still goes in the list; neither pops up. This part
+    needs the user's desktop session.
   - Software Updater doesn't open by itself: `update-notifier`, which opens it, is kept from starting at login
-    (a `Hidden=true` entry in `~/.config/autostart`; from the next login). It can still be opened from the app menu.
-  - Crash-report popups ("System program problem detected") are off: apport is disabled
-    (`/etc/default/apport`). This needs sudo, so only the setup script does it.
-  - No offer to upgrade to a new Ubuntu release (`Prompt=never` in `/etc/update-manager/release-upgrades`;
-    setup only, needs sudo): it is a popup, and this setup is built for the installed release. Security and other
-    updates still install by themselves (unattended-upgrades).
+    (a `Hidden=true` entry in `~/.config/autostart`). It can still be opened from the app menu.
 
-  The configuration update (and its button) turns the first two off again if someone turned them back on.
+  Needing sudo, so set up by the setup script and put back at every boot by its `church-no-popups.service`
+  (the commands are in the service file itself, so nothing in the user's copy of the repo runs as root):
+  - No offer to upgrade to a new Ubuntu release (`Prompt=never` in `/etc/update-manager/release-upgrades`):
+    it is a popup, and this setup is built for the installed release. Security and other updates still install
+    by themselves (unattended-upgrades). Ubuntu 24.04's standard support ends about May 2029, so plan the move
+    to the next LTS before then.
+  - Crash-report popups ("System program problem detected") are off: apport is disabled
+    (`/etc/default/apport`).
+
+  The configuration update can't install the service without sudo; it checks for it and says to run setup if
+  it is missing.
 - **The repo folder's owner:** it gives a checkout in the user's home folder (`~/church-obs-setup`) back to that
   user if any of it is owned by root. Older instructions cloned it with `sudo git clone`; nothing needs root
   ownership, and it stops `git pull` and `tools/obs-config-update.py` from working without sudo. A checkout
