@@ -60,6 +60,11 @@ What it sets up:
   favourites if it is missing, keeping the others. That needs the user's desktop session, so if they aren't logged
   in it is pinned on the next run. Where the church autoinstall's schema override sets the default favourites,
   OBS is added there too, for new sessions.
+- **No popup notifications** (Ubuntu only; `tools/set-gnome-notifications.py`): GNOME's notification banners and
+  lock-screen notifications are turned off, so nothing pops up over OBS, a projector or the stream mid-meeting.
+  Notifications still collect in the list under the clock. Like the dock pin, it needs the user's desktop
+  session, and the configuration update (and its button) does it too, so it is turned off again if someone turned
+  it back on.
 - **The repo folder's owner:** it gives a checkout in the user's home folder (`~/church-obs-setup`) back to that
   user if any of it is owned by root. Older instructions cloned it with `sudo git clone`; nothing needs root
   ownership, and it stops `git pull` and `tools/obs-config-update.py` from working without sudo. A checkout

@@ -435,6 +435,15 @@ if [ "$CONFIG_CHOICE" != none ]; then
   echo "speakers (never 'OBS Monitoring (not for Zoom)'), and Original sound for musicians on; see docs/technical-reference.md."
 fi
 
+# No GNOME popup notifications (tools/set-gnome-notifications.py): one could land on top of OBS, a projector or
+# the stream mid-meeting. It needs the user's desktop session; if they aren't logged in, the next run does it.
+NOTIFY_RT="/run/user/$(id -u "$TARGET_USER")"
+if [ -S "$NOTIFY_RT/bus" ]; then
+  as_user env XDG_RUNTIME_DIR="$NOTIFY_RT" DBUS_SESSION_BUS_ADDRESS="unix:path=$NOTIFY_RT/bus"     python3 -I "$SCRIPT_DIR/tools/set-gnome-notifications.py" || echo "WARNING: could not turn off popup notifications." >&2
+else
+  echo "$TARGET_USER is not logged in; popup notifications will be turned off on the next setup or update run from their session."
+fi
+
 # Sacrament scene music: piano accompaniments of church hymns (free for home and church use),
 # played as a looping playlist. Not stored in the repo. Failure here is not fatal.
 echo "==> [6/6] Installing the sacrament graphic and building the sacrament music playlist"
