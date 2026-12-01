@@ -9,42 +9,65 @@ How to get a meeting streaming from OBS, run the stream, and end it. This works 
 You need to know three things:
 
 - **Which building:** Alkire and Quail, or Independence (Stake Center).
-- **Which meeting:** a weekly sacrament meeting, or a stake broadcast.
-- **Where it's going:** Zoom or YouTube.
+- **Which meeting:** almost always a **sacrament meeting**. The Stake Meeting collections are only for specific stake meetings.
+- **Where it's going:** Zoom or YouTube. Setting up the Zoom meeting or the YouTube event is not covered in this document.
 
 The building and the meeting decide which **scene collection** OBS should be on:
 
-| Building | Weekly sacrament meeting | Stake broadcast |
+| Building | Sacrament meeting (almost always) | Stake meeting <br>(Only for Stake Conference or other Stake Specific Meeting) |
 |---|---|---|
 | Alkire and Quail | Sacrament - Alkire and Quail Building | Stake Meeting - Alkire and Quail Building |
 | Independence | Sacrament - Independence Building | Stake Meeting - Independence Building (plus the [control laptop](#stake-broadcasts-in-independence-the-control-laptop)) |
 
-Start about **TODO** minutes before the meeting.
+> **Independence: left and right.** Independence has two cameras, and everything there (cameras, sources and scenes) is named **House Left** or **House Right**, or just **Left** or **Right**. These are as seen **from the pews, looking at the pulpit**.
+
+## Before the broadcast
+
+Plan to be there **30 minutes before** the meeting starts, so there's time to make sure everything is set up properly. It is best practice to start the stream ~ 5 minutes before the meeting start time to allow people to join and any last minute connection troubleshooting or delay in getting things underway.
+
+1. **Find the laptop.** It's kept in the building's AV closet:
+   - **Quail:** the closet on the left side of the rostrum.
+   - **Alkire:** the AV closet in the southwest hallway.
+   - **Independence:** Stake workroom in southwest hallway, connected to Building Video Distribution rack.
+2. **Start the laptop.** It logs in by itself.
+3. **Check the cables are plugged in:**
+   - **All buildings:** the network cable and the USB audio capture device.
+   - **Independence:** also both USB video capture devices: **USB3.0 Video** (the House Left camera) and the **ATEM Mini** (House Right). Note the video will only be sent when the pulpit is turned on. Turning the pulpit off shuts down the video rack and it takes almost a minute to fully power sequence on. 
 
 ## 1. Get OBS ready
 
 A quick checklist. Each item ends with what you should see.
 
-1. **Equipment.** TODO: what to plug in and how to turn on the cameras. In **Independence**, plug in both capture devices from the video rack: **USB3.0 Video** is the House Left camera and the **ATEM Mini** is House Right.
-2. **Log in** to the laptop (TODO: which user) and open **OBS Studio**. *You should see:* one large picture in the middle. That picture is exactly what viewers will see.
+1. **Open OBS Studio.** *You should see:* one large picture in the middle. That picture is exactly what viewers will see. Note: the picture will likely be black if the camera(s) are not turned on. We will fix that in a future step.
 
    > **[Screenshot S1]** The whole OBS window just after it opens.
 
-3. **Scene collection.** Open the **Scene Collection** menu and make sure the right one from the table above is ticked. *You should see:* its name in the OBS title bar.
+2. **Scene collection.** Verify that the correct **Scene Collection** is open. *You should see:* its name in the OBS title bar. If you need to change it, use the **Scene Collection** menu.
 
    > **[Screenshot S2]** The Scene Collection menu open, with the right collection ticked.
 
-4. **Cameras.** Pick **Full Room - P3** (in Independence, **Left Full Room - P3**). *You should see:* the camera move to its full room view, in the main picture. In Independence, if a picture is black, double-click its source (**House Left - USB3.0 Video** or **House Right - ATEM Mini**) and pick its **Device**.
+3. **Cameras.**
 
-   > **[Screenshot S3]** Full Room - P3 picked in the Scenes list, with the room in the main picture.
-   >
-   > **[Screenshot S4]** *(Independence)* A capture source's properties, with the Device list open.
+   **3A. Camera power.** In the **PTZ Controls** dock, right-click the camera in the list and choose **Power on**. The cameras are listed as:
+   - **Alkire and Quail:** **PTZ Camera**.
+   - **Independence:** **PTZ House Left** and **PTZ House Right**. Turn on both.
 
-5. **Sound.** Ask someone to speak at the pulpit. *You should see:* the **USB Audio** bar in the Audio Mixer moving, and staying out of the red. TODO: what level to aim for.
+   *You should see:* the camera picture appear in OBS after about **30 seconds**. The camera takes that long to fully initialize, so wait before going on. **if you dont have an picture after 60 seconds?** Go to [No camera picture](#no-camera-picture).
 
-   > **[Screenshot S5]** The Audio Mixer, with the USB Audio bar moving at a good level.
+   > **[Screenshot S3]** The PTZ Controls dock, with the camera's right-click menu open and **Power on** highlighted.
 
-6. **OBS Blade** (if you're using a phone or tablet to change scenes): connect it now. See [OBS Blade](#obs-blade-changing-scenes-from-a-phone-or-tablet).
+   **3B. Camera control.** OBS opens on the last scene that was used. Pick a different preset scene, such as **Pulpit - P0**, and check that the camera moves to it. Then pick **Full Room - P3** (in Independence, **Left Full Room - P3**) to set it back. *You should see:* the camera move to each preset, and end on the full room view. Each
+      Each scene contains a source that triggers the camera to move. This is controlled over the network and we want to verify that this is working. **If this is not working and you see a picture** go to [No Camera Control](#no-camera-control)
+
+   > **[Screenshot S4]** The camera back on Full Room - P3 after the check, with the room in the main picture.
+
+4. **Sound.** Make sure the pulpit audio is turned on and that the volume is set appropriately for in the room. The computer receives this audio through an output and brings it in via a USB audio card to a audio cpature source embeded in each scene *You should see:* the **USB Audio** bar in the Audio Mixer moving, and staying out of the red. 
+   >By default this is set to -8.0 db which after testing has been shown to be the right combination of loud enough to be well heard and soft enough to not to have peaking and clipping. OBS also applies a series of filters to temper the audio and remove most of the intorduced noise
+
+   > **[Screenshot S6]** The Audio Mixer, with the USB Audio bar moving at a good level.
+   >**
+
+5. **OBS Blade** (if you're using a phone or tablet to change scenes): connect it now. See [OBS Blade](#obs-blade-changing-scenes-from-a-phone-or-tablet).
 
 ## 2. Go live
 
@@ -54,29 +77,29 @@ OBS sends its picture to Zoom as a camera, and its sound as a microphone.
 
 1. In OBS, click **Start Virtual Camera** (in the **Controls** dock).
 
-   > **[Screenshot S6]** The Controls dock, with Start Virtual Camera highlighted.
+   > **[Screenshot S7]** The Controls dock, with Start Virtual Camera highlighted.
 
 2. Open **Zoom** and join the meeting. TODO: where the meeting link and login are kept.
 
-   > **[Screenshot S7]** Where to find and join the meeting. (Blank out the meeting ID and passcode.)
+   > **[Screenshot S8]** Where to find and join the meeting. (Blank out the meeting ID and passcode.)
 
 3. In Zoom, pick the camera **OBS Virtual Camera**.
 
-   > **[Screenshot S8]** Zoom's camera menu (the arrow next to **Start Video** or **Stop Video**), with OBS Virtual Camera ticked.
+   > **[Screenshot S9]** Zoom's camera menu (the arrow next to **Start Video** or **Stop Video**), with OBS Virtual Camera ticked.
 
 4. In Zoom's audio settings:
    - **Microphone:** **OBS Mic (for Zoom)**, picked by name (not "Same as System").
    - **Speaker:** the laptop's speakers or headphones. **Never** pick "OBS Monitoring (not for Zoom)": that sends the meeting back into the microphone and makes a howl.
 
-   > **[Screenshot S9]** Zoom's audio settings, with the Microphone and Speaker set correctly.
+   > **[Screenshot S10]** Zoom's audio settings, with the Microphone and Speaker set correctly.
 
 5. At the top left of the meeting, turn on **Original sound for musicians**. Without it, Zoom chops up the music. Check it at the start of every meeting.
 
-   > **[Screenshot S10]** The top left of the Zoom meeting, with Original sound for musicians turned on.
+   > **[Screenshot S11]** The top left of the Zoom meeting, with Original sound for musicians turned on.
 
 *You should see:* Zoom showing the same picture as OBS, and Zoom's microphone level moving when someone speaks.
 
-> **[Screenshot S11]** Zoom showing the OBS picture, beside OBS.
+> **[Screenshot S12]** Zoom showing the OBS picture, beside OBS.
 
 ### On YouTube
 
@@ -84,23 +107,23 @@ OBS sends the stream to YouTube itself. Nothing else needs to be open.
 
 1. TODO: is OBS already set up with the church's YouTube stream key, or does it get set each time? (In OBS: **Settings > Stream**, **Service: YouTube - RTMPS**.)
 
-   > **[Screenshot S12]** OBS's Settings > Stream page. (Blank out the stream key.)
+   > **[Screenshot S13]** OBS's Settings > Stream page. (Blank out the stream key.)
 
 2. TODO: where the YouTube live event is created, and who creates it.
 
-   > **[Screenshot S13]** YouTube Studio, where the live event is set up. (Blank out the stream key and the account email.)
+   > **[Screenshot S14]** YouTube Studio, where the live event is set up. (Blank out the stream key and the account email.)
 
 3. In OBS, click **Start Streaming** (in the **Controls** dock).
 
-   > **[Screenshot S14]** The Controls dock, with Start Streaming highlighted.
+   > **[Screenshot S15]** The Controls dock, with Start Streaming highlighted.
 
 4. Open **YouTube Studio** (TODO: link and login) and check the stream preview there.
 
 *You should see:* a green square and a timer at the bottom of OBS, and the stream showing in YouTube Studio. TODO: how long the delay is, and when to click "Go Live" in YouTube Studio if the event needs it.
 
-> **[Screenshot S15]** The bottom of the OBS window while streaming: the green square and the timer.
+> **[Screenshot S16]** The bottom of the OBS window while streaming: the green square and the timer.
 >
-> **[Screenshot S16]** YouTube Studio showing the stream preview, and the Go Live button if there is one.
+> **[Screenshot S17]** YouTube Studio showing the stream preview, and the Go Live button if there is one.
 
 ## 3. Run the stream
 
@@ -110,7 +133,7 @@ Click a scene in the **Scenes** list. It goes **live straight away**: viewers se
 
 A preset scene moves the camera while it is live, so **viewers see the camera move**. TODO: how to keep this from being distracting (for example, waiting for a pause, or which presets are close enough together to move smoothly).
 
-> **[Screenshot S17]** The Scenes list, with a scene picked and showing in the main picture.
+> **[Screenshot S18]** The Scenes list, with a scene picked and showing in the main picture.
 
 ### The scenes
 
@@ -120,9 +143,9 @@ A preset scene moves the camera while it is live, so **viewers see the camera mo
 - **Blackmagic** (Independence stake broadcast only) shows whatever the ATEM Mini is switched to, such as the rostrum HDMI or video from the work room.
 - **Lower Thirds** scenes (stake broadcasts only) show lyrics and speaker names from FreeShow. They need the **Downstream Keyer** dock (open it from the **Docks** menu). TODO: whether these are used, and how.
 
-> **[Screenshot S18]** The PTZ Controls dock.
+> **[Screenshot S19]** The PTZ Controls dock.
 >
-> **[Screenshot S19]** The Sacrament scene live.
+> **[Screenshot S20]** The Sacrament scene live.
 
 ### A typical meeting
 
@@ -137,7 +160,7 @@ A second laptop shows both cameras from the main OBS and steers them, so one per
 - Pick **Control Left Camera** or **Control Right Camera** to choose which camera the **PTZ Controls** dock steers.
 - If the pictures don't show up, the control laptop can't reach the main OBS. TODO: what to check. (The main OBS's address is set in Camera Monitor's properties. See the [OBS configuration guide](../obs-configuration/README.md#the-control-laptop-stake-meeting---independence-building---control).)
 
-> **[Screenshot S20]** *(Independence)* The control laptop's OBS, with the LIVE outline showing.
+> **[Screenshot S21]** *(Independence)* The control laptop's OBS, with the LIVE outline showing.
 
 ## OBS Blade: changing scenes from a phone or tablet
 
@@ -152,7 +175,7 @@ TODO: which phone or tablet is used (a church device, or the operator's own), an
 3. Open **OBS Blade** and pick the saved connection for this laptop. TODO: the saved connection's name.
    - If there is no saved connection, add one: the address is the laptop's address on the network (TODO: each laptop's address), the port is **4455**, and the password is the OBS WebSocket password (TODO: where it's kept).
 
-> **[Screenshot S21]** OBS Blade's connection screen, with the saved connection. (Blank out the password.)
+> **[Screenshot S22]** OBS Blade's connection screen, with the saved connection. (Blank out the password.)
 
 *You should see:* OBS Blade showing the same scene list as OBS on the laptop.
 
@@ -161,7 +184,7 @@ TODO: which phone or tablet is used (a church device, or the operator's own), an
 - Tap a scene to put it live. This works just like clicking it in OBS: it goes live straight away, and a preset scene moves the camera on air.
 - TODO: anything else it's used for (for example, the audio level, or Start and Stop Streaming).
 
-> **[Screenshot S22]** OBS Blade's scene buttons, with the live scene highlighted.
+> **[Screenshot S23]** OBS Blade's scene buttons, with the live scene highlighted.
 
 ### If OBS Blade won't connect
 
@@ -177,9 +200,9 @@ TODO: when to end (for example, after the closing prayer), and what to show befo
 - **Zoom:** leave the meeting (TODO: or end it for everyone?), then click **Stop Virtual Camera** in OBS.
 - **YouTube:** click **Stop Streaming** in OBS. TODO: whether anything also needs to be done in YouTube Studio.
 
-> **[Screenshot S23]** Zoom's Leave or End button, and the choice it offers.
+> **[Screenshot S24]** Zoom's Leave or End button, and the choice it offers.
 >
-> **[Screenshot S24]** YouTube Studio after the stream ends, if anything needs doing there.
+> **[Screenshot S25]** YouTube Studio after the stream ends, if anything needs doing there.
 
 Then close OBS. TODO: turning off the cameras, putting away the equipment, shutting down the laptop.
 
@@ -192,14 +215,32 @@ Then close OBS. TODO: turning off the cameras, putting away the equipment, shutt
 | Zoom shows no picture, or the wrong camera | Check that **Start Virtual Camera** was clicked in OBS, and that Zoom's camera is **OBS Virtual Camera**. |
 | The music sounds choppy in Zoom | Turn on **Original sound for musicians** at the top left of the meeting. |
 | YouTube shows nothing | TODO |
-| A camera picture is black (Independence) | Check that its capture device is plugged in. Then double-click its source in OBS and pick its **Device**. |
+| A camera picture is black | See [No camera picture](#no-camera-picture), below. |
 | A camera doesn't move when you pick a preset scene | Check that the camera is on and on the network. TODO: more steps. |
 | OBS Blade won't connect | See [If OBS Blade won't connect](#if-obs-blade-wont-connect). |
 | A scene or dock is missing, or OBS looks different | **Not during a stream.** Afterwards, close OBS and run the configuration update. See [Resetting the OBS configuration to the defaults](../README.md#resetting-the-obs-configuration-to-the-defaults). |
 
-> **[Screenshot S25]** Edit > Advanced Audio Properties, with Monitor and Output showing for USB Audio and Sacrament Music.
+> **[Screenshot S26]** Edit > Advanced Audio Properties, with Monitor and Output showing for USB Audio and Sacrament Music.
+
+### No camera picture
+
+Use this when the camera picture hasn't appeared **60 seconds** after **Power on**. Work down the list:
+
+1. **Power on again.** In the **PTZ Controls** dock, right-click the camera and choose **Power on** once more, then wait another 30 seconds.
+2. **Check the laptop's network cable.** The laptop steers the cameras over the network.
+3. **Alkire and Quail:** the camera's picture also comes over the network, so the network cable carries both. TODO: anything else to check.
+4. **Independence:**
+   - **Is the pulpit turned on?** The pulpit powers the video rack. If it was off, turn it on and wait about a minute for the rack to start up.
+   - **Are both USB video capture devices plugged in** to the laptop?
+   - If a picture is still black, double-click its source in OBS (**House Left - USB3.0 Video** or **House Right - ATEM Mini**) and pick its **Device**.
+
+     > **[Screenshot S5]** A capture source's properties, with the Device list open.
+5. TODO: what to do if none of these work.
 
 TODO: who to contact when something isn't working.
+
+### No Camera Control
+   use this when you have a picture but no control. Work down the list:
 
 ## Shot list
 
@@ -211,28 +252,29 @@ TODO: who to contact when something isn't working.
 
 | # | Shot | Section | Where |
 |---|---|---|---|
-| S1 | OBS window just opened | 1.2 | VM |
-| S2 | Scene Collection menu open, right one ticked | 1.3 | VM |
-| S3 | Full Room - P3 picked, room in the main picture | 1.4 | Sunday |
-| S4 | Capture source properties, Device list open | 1.4 | Independence |
-| S5 | Audio Mixer, USB Audio at a good level | 1.5 | Sunday |
-| S6 | Controls dock: Start Virtual Camera | Zoom 1 | VM |
-| S7 | Finding and joining the meeting | Zoom 2 | Sunday |
-| S8 | Zoom camera menu: OBS Virtual Camera | Zoom 3 | VM |
-| S9 | Zoom audio settings: Microphone and Speaker | Zoom 4 | VM |
-| S10 | Original sound for musicians: on | Zoom 5 | Sunday |
-| S11 | Zoom showing the OBS picture | Zoom check | Sunday |
-| S12 | OBS Settings > Stream | YouTube 1 | Sunday |
-| S13 | YouTube Studio: live event setup | YouTube 2 | Sunday |
-| S14 | Controls dock: Start Streaming | YouTube 3 | VM |
-| S15 | OBS status bar while streaming | YouTube check | Sunday |
-| S16 | YouTube Studio: stream preview and Go Live | YouTube check | Sunday |
-| S17 | Scenes list, a scene picked and live | 3 | VM |
-| S18 | PTZ Controls dock | 3 | VM |
-| S19 | Sacrament scene live | 3 | VM |
-| S20 | Control laptop's OBS with the LIVE outline | 3 | Independence |
-| S21 | OBS Blade: connection screen | OBS Blade | Sunday (phone or tablet) |
-| S22 | OBS Blade: scene buttons | OBS Blade | Sunday (phone or tablet) |
-| S23 | Zoom Leave or End | 4 | Sunday |
-| S24 | YouTube Studio after the stream | 4 | Sunday |
-| S25 | Advanced Audio Properties | Troubleshooting | VM |
+| S1 | OBS window just opened | 1.1 | VM |
+| S2 | Scene Collection menu open, right one ticked | 1.2 | VM |
+| S3 | PTZ Controls dock: right-click menu, Power on | 1.3a | VM |
+| S4 | Back on Full Room - P3 after the camera check | 1.3b | Sunday |
+| S5 | Capture source properties, Device list open | No camera picture | Independence |
+| S6 | Audio Mixer, USB Audio at a good level | 1.4 | Sunday |
+| S7 | Controls dock: Start Virtual Camera | Zoom 1 | VM |
+| S8 | Finding and joining the meeting | Zoom 2 | Sunday |
+| S9 | Zoom camera menu: OBS Virtual Camera | Zoom 3 | VM |
+| S10 | Zoom audio settings: Microphone and Speaker | Zoom 4 | VM |
+| S11 | Original sound for musicians: on | Zoom 5 | Sunday |
+| S12 | Zoom showing the OBS picture | Zoom check | Sunday |
+| S13 | OBS Settings > Stream | YouTube 1 | Sunday |
+| S14 | YouTube Studio: live event setup | YouTube 2 | Sunday |
+| S15 | Controls dock: Start Streaming | YouTube 3 | VM |
+| S16 | OBS status bar while streaming | YouTube check | Sunday |
+| S17 | YouTube Studio: stream preview and Go Live | YouTube check | Sunday |
+| S18 | Scenes list, a scene picked and live | 3 | VM |
+| S19 | PTZ Controls dock | 3 | VM |
+| S20 | Sacrament scene live | 3 | VM |
+| S21 | Control laptop's OBS with the LIVE outline | 3 | Independence |
+| S22 | OBS Blade: connection screen | OBS Blade | Sunday (phone or tablet) |
+| S23 | OBS Blade: scene buttons | OBS Blade | Sunday (phone or tablet) |
+| S24 | Zoom Leave or End | 4 | Sunday |
+| S25 | YouTube Studio after the stream | 4 | Sunday |
+| S26 | Advanced Audio Properties | Troubleshooting | VM |
