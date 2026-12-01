@@ -450,6 +450,12 @@ if [ -f /etc/default/apport ] && grep -q '^enabled=1' /etc/default/apport; then
   systemctl disable --now apport.service >/dev/null 2>&1 || true
   echo "Crash-report popups (apport) turned off."
 fi
+# Never offer an upgrade to a new Ubuntu release (a popup, and this setup is built for this release). Security and
+# other updates still install by themselves (unattended-upgrades).
+if [ -f /etc/update-manager/release-upgrades ] && ! grep -q '^Prompt=never' /etc/update-manager/release-upgrades; then
+  sed -i 's/^Prompt=.*/Prompt=never/' /etc/update-manager/release-upgrades
+  echo "New Ubuntu release offers turned off."
+fi
 
 # Sacrament scene music: piano accompaniments of church hymns (free for home and church use),
 # played as a looping playlist. Not stored in the repo. Failure here is not fatal.

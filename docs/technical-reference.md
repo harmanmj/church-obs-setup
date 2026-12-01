@@ -71,6 +71,9 @@ What it sets up:
     (a `Hidden=true` entry in `~/.config/autostart`; from the next login). It can still be opened from the app menu.
   - Crash-report popups ("System program problem detected") are off: apport is disabled
     (`/etc/default/apport`). This needs sudo, so only the setup script does it.
+  - No offer to upgrade to a new Ubuntu release (`Prompt=never` in `/etc/update-manager/release-upgrades`;
+    setup only, needs sudo): it is a popup, and this setup is built for the installed release. Security and other
+    updates still install by themselves (unattended-upgrades).
 
   The configuration update (and its button) turns the first two off again if someone turned them back on.
 - **The repo folder's owner:** it gives a checkout in the user's home folder (`~/church-obs-setup`) back to that
