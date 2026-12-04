@@ -8,7 +8,7 @@
             "id": "image_source",
             "versioned_id": "image_source",
             "settings": {
-                "file": "@HOME@/Documents/sacrament/sacrament-graphic.png"
+                "file": "/home/broadcast/Documents/sacrament/sacrament-graphic.png"
             },
             "mixers": 0,
             "sync": 0,
@@ -35,7 +35,7 @@
             "id": "ffmpeg_source",
             "versioned_id": "ffmpeg_source",
             "settings": {
-                "local_file": "@HOME@/Documents/sacrament/sacrament-playlist.mp3",
+                "local_file": "/home/broadcast/Documents/sacrament/sacrament-playlist.mp3",
                 "is_local_file": true,
                 "looping": true,
                 "restart_on_activate": true,
@@ -168,7 +168,7 @@
             "id": "pulse_input_capture",
             "versioned_id": "pulse_input_capture",
             "settings": {
-                "device_id": "@AUDIO_DEVICE@"
+                "device_id": "default"
             },
             "mixers": 255,
             "sync": 0,

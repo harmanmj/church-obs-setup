@@ -5,9 +5,11 @@ This branch holds only these collections; the current ones are in `obs-configura
 The tag `archive-scene-collections` points here too, so they stay even if this branch is deleted.
 
 To use one again: in OBS, **Scene Collection > Import**, pick the `.json` file, then pick the cameras, microphone
-and NDI sources on its sources (they depend on the computer). The files contain `@HOME@` and `@AUDIO_DEVICE@` placeholders,
-which the old setup script filled in; replace them by hand, or bring the collection back into
-`obs-configuration/` so setup handles it.
+and NDI sources on its sources (they depend on the computer). File paths are filled in for the church computers
+(user `broadcast`: the sacrament graphic and playlist in `/home/broadcast/Documents/sacrament/`, the notch filter
+plugins in `/home/broadcast/.vst/`), and the microphone is set to the computer's default input, so pick the USB
+Audio device on the "USB Audio" source. To bring one back into `obs-configuration/` for setup to install, change
+those back to the `@HOME@` and `@AUDIO_DEVICE@` placeholders the current collections use.
 
 | Folder | What it was for | Last changed |
 |---|---|---|

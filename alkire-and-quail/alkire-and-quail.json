@@ -80,7 +80,7 @@
             "id": "image_source",
             "versioned_id": "image_source",
             "settings": {
-                "file": "@HOME@/Documents/sacrament/sacrament-graphic.png"
+                "file": "/home/broadcast/Documents/sacrament/sacrament-graphic.png"
             },
             "mixers": 0,
             "sync": 0,
@@ -107,7 +107,7 @@
             "id": "ffmpeg_source",
             "versioned_id": "ffmpeg_source",
             "settings": {
-                "local_file": "@HOME@/Documents/sacrament/sacrament-playlist.mp3",
+                "local_file": "/home/broadcast/Documents/sacrament/sacrament-playlist.mp3",
                 "is_local_file": true,
                 "looping": true,
                 "restart_on_activate": true,
@@ -240,7 +240,7 @@
             "id": "pulse_input_capture",
             "versioned_id": "pulse_input_capture",
             "settings": {
-                "device_id": "@AUDIO_DEVICE@"
+                "device_id": "default"
             },
             "mixers": 255,
             "sync": 0,
@@ -274,7 +274,7 @@
                     "id": "vst_filter",
                     "versioned_id": "vst_filter",
                     "settings": {
-                        "plugin_path": "@HOME@/.vst/HumNotch.so"
+                        "plugin_path": "/home/broadcast/.vst/HumNotch.so"
                     },
                     "mixers": 255,
                     "sync": 0,
@@ -301,7 +301,7 @@
                     "id": "vst_filter",
                     "versioned_id": "vst_filter",
                     "settings": {
-                        "plugin_path": "@HOME@/.vst/SquealNotch.so"
+                        "plugin_path": "/home/broadcast/.vst/SquealNotch.so"
                     },
                     "mixers": 255,
                     "sync": 0,
@@ -328,7 +328,7 @@
                     "id": "vst_filter",
                     "versioned_id": "vst_filter",
                     "settings": {
-                        "plugin_path": "@HOME@/.vst/Notch6381.so"
+                        "plugin_path": "/home/broadcast/.vst/Notch6381.so"
                     },
                     "mixers": 255,
                     "sync": 0,
@@ -355,7 +355,7 @@
                     "id": "vst_filter",
                     "versioned_id": "vst_filter",
                     "settings": {
-                        "plugin_path": "@HOME@/.vst/Notch13623.so"
+                        "plugin_path": "/home/broadcast/.vst/Notch13623.so"
                     },
                     "mixers": 255,
                     "sync": 0,
