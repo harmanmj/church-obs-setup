@@ -9,7 +9,7 @@
   - Each file it replaces is saved next to it as *.bak.
   - Keeps what was already picked in OBS, by source name: the "USB Audio" microphone, capture devices and
     NDI senders. A new "USB Audio" gets the input the setup script would pick (Sound Blaster, else USB, ...).
-  - Puts back the OBS window layout (obs-configuration\obs-layout.ini) and turns studio mode on, every time
+  - Puts back the OBS window layout (obs-configuration\obs-layout.ini) and turns studio mode off, every time
     (tools\set-obs-docks.ps1).
   - Points OBS's audio monitoring at the virtual cable that Zoom listens to (tools\set-obs-monitor.ps1) and
     turns on the WebSocket server, keeping its password (tools\set-obs-websocket.ps1).
@@ -134,7 +134,7 @@ foreach ($f in $configs | ForEach-Object { Get-ChildItem (Join-Path $configRoot 
     if ($kept) { Write-Host "    kept from OBS: $($kept -join ', ')" }
 }
 
-# The window layout and studio mode on, put back every time, as the setup script does.
+# The window layout and studio mode off, put back every time, as the setup script does.
 & (Get-Process -Id $PID).Path -NoProfile -ExecutionPolicy Bypass -File (Join-Path $Repo 'tools\set-obs-docks.ps1') -ObsDir $ObsDir
 if ($LASTEXITCODE -ne 0) { Write-Warning 'Could not install the OBS layout; see tools\set-obs-docks.ps1' }
 # OBS's audio monitoring into the virtual cable, which Zoom hears as its microphone, as the setup script does.

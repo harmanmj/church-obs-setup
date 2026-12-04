@@ -14,7 +14,7 @@ Usage (as the person who uses OBS, not with sudo; close OBS first):
 - Builds the notch filter plugins (tools/hum-notch-vst/build.sh) into ~/.vst if any are missing, and sets
   VST_PATH for the OBS Flatpak so it finds them.
 - Puts back the OBS window layout (obs-configuration/obs-layout.ini)
-  every time, and turns studio mode on (tools/set-obs-docks.py).
+  every time, and turns studio mode off (tools/set-obs-docks.py).
 - Pins OBS to the GNOME dock if it isn't (tools/set-obs-dock-pin.py).
 - Only where OBS runs under X11 (a Flatpak override): starts OBS maximized through tools/obs-launch.sh
   (tools/set-obs-launcher.py). On other computers this changes nothing.
@@ -163,7 +163,7 @@ if plugins and shutil.which("flatpak"):
         else:
             print("WARNING: could not set VST_PATH for OBS; the notch filters on 'USB Audio' will not load.")
 
-# The window layout and studio mode on, put back every time, as the setup script does.
+# The window layout and studio mode off, put back every time, as the setup script does.
 subprocess.run([sys.executable, "-I", str(REPO / "tools" / "set-obs-docks.py"), str(OBS_DIR)], check=True)
 # The rest of the OBS configuration the setup script makes (it never needs sudo):
 # audio monitoring into the "OBS Monitoring (not for Zoom)" speaker that feeds Zoom's "OBS Mic", and

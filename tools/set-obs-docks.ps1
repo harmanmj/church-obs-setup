@@ -1,6 +1,6 @@
 <#
 .SYNOPSIS
-  Install the OBS window layout in obs-configuration\obs-layout.ini, and open OBS in studio mode.
+  Install the OBS window layout in obs-configuration\obs-layout.ini, and open OBS with studio mode off.
   (Windows twin of set-obs-docks.py.)
 
 .DESCRIPTION
@@ -27,11 +27,11 @@ foreach ($l in Get-Content (Join-Path $PSScriptRoot '..\obs-configuration\obs-la
 $userIni = Join-Path $ObsDir 'user.ini'
 $lines = if (Test-Path $userIni) { @([IO.File]::ReadAllLines($userIni)) } else { @() }
 
-# What to set in each section. Studio mode on: OBS saves the mode on exit, so this is only the starting state;
+# What to set in each section. Studio mode off: OBS saves the mode on exit, so this is only the starting state;
 # the next run sets it again.
 $set = @{
     'General'     = [ordered]@{ WarnedAboutClosingDocks = 'true' }
-    'BasicWindow' = [ordered]@{ PreviewProgramMode = 'true' }
+    'BasicWindow' = [ordered]@{ PreviewProgramMode = 'false' }
 }
 foreach ($k in $layout.Keys) { $set['BasicWindow'][$k] = $layout[$k] }
 # Left by an older version of this script, which installed each layout only once.
@@ -65,4 +65,4 @@ foreach ($name in $set.Keys) {
 }
 New-Item -ItemType Directory -Force $ObsDir | Out-Null
 [IO.File]::WriteAllLines($userIni, $out.ToArray(), (New-Object System.Text.UTF8Encoding $false))
-Write-Host "    OBS layout (PTZ Controls docked) installed in $userIni; studio mode on"
+Write-Host "    OBS layout (PTZ Controls docked) installed in $userIni; studio mode off"

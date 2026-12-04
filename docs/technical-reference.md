@@ -86,7 +86,7 @@ changes made by accident, so it **resets everything to the repo** on every run:
 - Every collection in `obs-configuration/` is rewritten from the repo: scenes that were removed come back, and
   edits made in OBS are undone. A collection that was removed is reinstalled. The replaced file is saved next to
   it as `NAME.json.<date-time>.bak`.
-- The window layout is put back and Studio Mode is turned on.
+- The window layout is put back and Studio Mode is turned off.
 - Audio monitoring is pointed back at what Zoom hears, and the WebSocket server is turned on.
 - On Ubuntu, OBS is pinned to the dock again if someone unpinned it.
 
@@ -214,7 +214,7 @@ OBS first. It then:
   Cable)**;
 - on a first setup, sets OBS's video to a 1920x1080 canvas and output at 30 fps, with recording quality "Same
   as stream", and skips its Auto-Configuration Wizard (`tools\set-obs-video.ps1` sets the video again);
-- installs the OBS window layout (`tools\set-obs-docks.ps1`) and turns Studio Mode on, on every run;
+- installs the OBS window layout (`tools\set-obs-docks.ps1`) and turns Studio Mode off, on every run;
 - turns on OBS's WebSocket server (`tools\set-obs-websocket.ps1`, password from `$env:OBS_WEBSOCKET_PASSWORD`,
   else the same default as Ubuntu), so a Windows laptop can stand in as the main OBS for the control laptop;
 - adds a firewall rule for NDI, makes the sacrament graphic, and builds the sacrament playlist from
