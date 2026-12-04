@@ -86,7 +86,7 @@ unless they say "at the laptop".
 
 ### C. In OBS (at the laptop, or started over SSH)
 
-1. OBS opens on Sacrament - Alkire and Quail Building, in Studio Mode, on Full Room - P3. The scenes are Pulpit - P0 ... Choir - P8, Sacrament.
+1. OBS opens on Sacrament - Alkire and Quail Building, with Studio Mode off, on Full Room - P3. The scenes are Pulpit - P0 ... Choir - P8, Sacrament.
 2. Settings > Audio > Advanced > Monitoring Device is "CABLE Input (VB-Audio Virtual Cable)" (newer VB-CABLE versions: "Speakers (VB-Audio Virtual Cable)").
 3. Edit > Advanced Audio Properties: "USB Audio" and "Sacrament Music" say "Monitor and Output".
 4. The "USB Audio" source's device is the USB input; the PTZ Controls dock lists the camera.

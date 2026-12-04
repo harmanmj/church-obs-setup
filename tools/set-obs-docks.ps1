@@ -1,12 +1,12 @@
 <#
 .SYNOPSIS
-  Install the OBS window layout in obs-configuration\obs-layout.ini, and open OBS in studio mode.
+  Install the OBS window layout in obs-configuration\obs-layout.ini, and open OBS with studio mode off.
   (Windows twin of set-obs-docks.py.)
 
 .DESCRIPTION
-  Every run puts the layout back (window, docks with PTZ Controls in place, side docks, vertical mixer), so a
-  dock closed or moved, or studio mode turned off, by accident is fixed by the next setup or update: it turns
-  studio mode on every time. Also turns off OBS's popup about closing a dock. Close OBS first: it writes its own
+  Every run puts the layout back (docks with PTZ Controls in place, side docks, vertical mixer; not the window's position or size, which stays as each computer has it), so a
+  dock closed or moved, or studio mode turned on, by accident is fixed by the next setup or update: it turns
+  studio mode off every time. Also turns off OBS's popup about closing a dock. Close OBS first: it writes its own
   layout when it exits.
 
 .PARAMETER ObsDir OBS's config folder. Default: %APPDATA%\obs-studio.
@@ -27,11 +27,11 @@ foreach ($l in Get-Content (Join-Path $PSScriptRoot '..\obs-configuration\obs-la
 $userIni = Join-Path $ObsDir 'user.ini'
 $lines = if (Test-Path $userIni) { @([IO.File]::ReadAllLines($userIni)) } else { @() }
 
-# What to set in each section. Studio mode on: OBS saves the mode on exit, so this is only the starting state;
+# What to set in each section. Studio mode off: OBS saves the mode on exit, so this is only the starting state;
 # the next run sets it again.
 $set = @{
     'General'     = [ordered]@{ WarnedAboutClosingDocks = 'true' }
-    'BasicWindow' = [ordered]@{ PreviewProgramMode = 'true' }
+    'BasicWindow' = [ordered]@{ PreviewProgramMode = 'false' }
 }
 foreach ($k in $layout.Keys) { $set['BasicWindow'][$k] = $layout[$k] }
 # Left by an older version of this script, which installed each layout only once.
@@ -65,4 +65,4 @@ foreach ($name in $set.Keys) {
 }
 New-Item -ItemType Directory -Force $ObsDir | Out-Null
 [IO.File]::WriteAllLines($userIni, $out.ToArray(), (New-Object System.Text.UTF8Encoding $false))
-Write-Host "    OBS layout (PTZ Controls docked) installed in $userIni; studio mode on"
+Write-Host "    OBS layout (PTZ Controls docked) installed in $userIni; studio mode off"

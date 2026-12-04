@@ -27,7 +27,7 @@ Setup scripts and OBS configuration for broadcasting church meetings over Zoom o
   and steers them, over OBS's WebSocket.
 - **Zoom:** OBS's audio goes to a virtual microphone and its picture to OBS's Virtual Camera.
 - **Clean microphone:** four notch filters (mains hum, a high whine and two steady tones) on the USB microphone.
-- **Ready to use:** Studio Mode, a set window layout with the PTZ Controls dock, a multiview per collection, and
+- **Ready to use:** a set window layout with the PTZ Controls dock, a multiview per collection, and
   1920x1080 video at 30 fps.
 - **Repairable:** the update script puts the scenes, layout and OBS settings back to this repo's predefined settings, without requiring an admin password.
 
@@ -71,12 +71,12 @@ powershell -ExecutionPolicy Bypass -File .\setup-obs-windows.ps1
 ## Resetting the OBS configuration to the defaults
 
 If something in OBS was changed by accident (a scene or collection deleted, a dock closed or moved, Studio Mode
-turned off, Zoom hearing nothing), the configuration update script puts it all back to this repo's version. It
+turned on, Zoom hearing nothing), the configuration update script puts it all back to this repo's version. It
 keeps the cameras, microphone and NDI sources picked in OBS, and asks which scene collection OBS should open
 on (press Enter to keep the current one). It installs no
 software and needs no admin password. Close OBS first.
 
-**Ubuntu**, in a normal terminal (no sudo):
+**Ubuntu**: press the **OBS Configuration Reset** button in the dock (next to OBS). Or, in a normal terminal (no sudo):
 
 ```bash
 cd ~/church-obs-setup
