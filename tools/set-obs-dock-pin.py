@@ -22,11 +22,11 @@ if not shutil.which("gsettings"):
     sys.exit(0)  # not GNOME
 try:
     out = subprocess.run(["gsettings", "get", *KEY], capture_output=True, text=True, timeout=20, check=True).stdout.strip()
-except (subprocess.SubprocessError, OSError):
+    favs = ast.literal_eval(out.removeprefix("@as ")) if out else []
+except (subprocess.SubprocessError, OSError, ValueError, SyntaxError):
     print("Could not read the GNOME dock favourites (no desktop session?); OBS was not pinned.")
     sys.exit(0)
 
-favs = ast.literal_eval(out.removeprefix("@as ")) if out else []
 before = list(favs)
 if OBS not in favs:
     favs.insert(favs.index("org.gnome.Terminal.desktop") if "org.gnome.Terminal.desktop" in favs else len(favs), OBS)
