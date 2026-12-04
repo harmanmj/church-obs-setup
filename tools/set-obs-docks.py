@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Install the OBS window layout in obs-configuration/obs-layout.ini, and open OBS with studio mode off.
+"""Install the OBS window layout in obs-configuration/obs-layout.ini, and open OBS in studio mode.
 
 Usage: set-obs-docks.py OBS_CONFIG_DIR   (e.g. ~/.var/app/com.obsproject.Studio/config/obs-studio)
 Every run puts the layout back (window, docks with PTZ Controls in place, side docks, vertical mixer) and turns
@@ -41,7 +41,7 @@ section(user, "General")["WarnedAboutClosingDocks"] = "true"
 window = section(user, "BasicWindow")
 window.update(load(LAYOUT)["BasicWindow"])
 window.pop("ChurchLayout", None)  # left by an older version of this script, which installed each layout only once
-# Studio mode off. OBS saves the mode on exit, so this is only the starting state; the next run sets it again.
-window["PreviewProgramMode"] = "false"
+# Studio mode on. OBS saves the mode on exit, so this is only the starting state; the next run sets it again.
+window["PreviewProgramMode"] = "true"
 save(user, ini)
-print(f"OBS layout (PTZ Controls docked) installed in {ini}; studio mode off")
+print(f"OBS layout (PTZ Controls docked) installed in {ini}; studio mode on")

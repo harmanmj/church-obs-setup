@@ -496,7 +496,7 @@ if ($LASTEXITCODE -ne 0) { Write-Warning 'Could not turn on the OBS WebSocket se
 
 
 # The window layout, with the PTZ Controls dock in place.
-# and studio mode off.
+# and studio mode on.
 & (Get-Process -Id $PID).Path -NoProfile -ExecutionPolicy Bypass -File (Join-Path $ScriptDir 'tools\set-obs-docks.ps1') -ObsDir $ObsDir
 if ($LASTEXITCODE -ne 0) { Write-Warning 'Could not install the OBS layout; see tools\set-obs-docks.ps1' }
 
