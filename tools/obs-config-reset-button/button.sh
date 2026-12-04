@@ -9,6 +9,12 @@
 # in ~/.cache/church-obs-config-update.log.
 set -uo pipefail
 
+# Text made safe for zenity's --text, which reads Pango markup: & < > would otherwise break it or be read as tags.
+# (sed, not ${s//</&lt;}: in bash 5.2 a & in that replacement means the matched text.)
+markup() {
+  printf '%s' "$1" | sed -e 's/&/\&amp;/g' -e 's/</\&lt;/g' -e 's/>/\&gt;/g'
+}
+
 # Everything runs inside main(): bash reads a script while it runs it, and the download can replace this file.
 main() {
   local TITLE="OBS Configuration Reset" REPO_DIR LOG pid choice list current
@@ -20,7 +26,15 @@ main() {
   exec 9>"${XDG_RUNTIME_DIR:-/tmp}/church-obs-config-update.lock"
   flock -n 9 || return
 
-  if pgrep -u "$(id -u)" -f com.obsproject.Studio >/dev/null; then
+  # OBS open? Flatpak's own list of running apps; pgrep only where that isn't available (it can also match
+  # helper processes that mention the app id).
+  local running
+  if running=$(flatpak ps --columns=application 2>/dev/null); then
+    grep -qx com.obsproject.Studio <<<"$running"
+  else
+    pgrep -u "$(id -u)" -f com.obsproject.Studio >/dev/null
+  fi
+  if [ $? -eq 0 ]; then
     zenity --warning --title="$TITLE" --width=420 \
       --text="OBS is open. Close OBS, then press OBS Configuration Reset again.\n\n(OBS saves its settings when it closes, which would undo the update.)"
     return
@@ -32,22 +46,28 @@ main() {
   local changed
   if ! git -C "$REPO_DIR" rev-parse --abbrev-ref '@{u}' >/dev/null 2>&1; then
     echo "$REPO_DIR is not on a branch that follows GitHub, so updates cannot be downloaded." >>"$LOG"
-  elif ! git -C "$REPO_DIR" fetch --quiet origin >>"$LOG" 2>&1; then
-    echo "Could not download the latest version (no internet?). Using the version already here." >>"$LOG"
+  elif ! git -C "$REPO_DIR" fetch --quiet >>"$LOG" 2>&1; then
+    # git's own message is in the log just above (no internet, or a problem with this folder, such as one that
+    # sudo cloned and this user doesn't own).
+    echo "Could not download the latest version (git's message is above). Using the version already here." >>"$LOG"
   elif ! git -C "$REPO_DIR" merge --ff-only --quiet '@{u}' >>"$LOG" 2>&1; then
     # It didn't apply. Usually because files in this copy were edited by hand (uncommon) and the update changes
     # them too. (Changes made in OBS never count: OBS keeps its scenes in its own folder.) Offer to set the edits
     # aside with git stash (kept, not deleted) and try again.
     changed=$(git -C "$REPO_DIR" status --porcelain --untracked-files=no | cut -c4- | head -n 5 | paste -sd ',' - | sed 's/,/, /g')
-    if [ -n "$changed" ] && zenity --question --title="$TITLE" --width=480 \
+    if [ -z "$changed" ]; then
+      # No edited files: something else stopped it, such as commits made in this copy, or a new file in the way
+      # of one the update adds. git's message is in the log just above.
+      echo "$REPO_DIR could not be updated to the latest version (git's message is above). Using the version already here." >>"$LOG"
+    elif zenity --question --title="$TITLE" --width=480 \
         --ok-label="Set aside and update" --cancel-label="Keep them, don't update" \
-        --text="This computer's copy of the setup files has changes made by hand, which stop the latest version from downloading:\n${changed//&/&amp;}\n\nSet them aside and download it? They are kept, not deleted (git stash), so they can be looked at or restored later."; then
+        --text="This computer's copy of the setup files has changes made by hand, which stop the latest version from downloading:\n$(markup "$changed")\n\nSet them aside and download it? They are kept, not deleted (git stash), so they can be looked at or restored later."; then
       git -C "$REPO_DIR" stash push --quiet -m "Set aside by OBS Configuration Reset, $(date '+%Y-%m-%d %H:%M')" >>"$LOG" 2>&1 \
         && echo "Set aside the changes made by hand ($changed); git stash list shows them." >>"$LOG"
       git -C "$REPO_DIR" merge --ff-only --quiet '@{u}' >>"$LOG" 2>&1 \
         || echo "$REPO_DIR could not be updated. Using the version already here." >>"$LOG"
     else
-      echo "$REPO_DIR has local changes, so the latest version could not be applied. Using the version already here." >>"$LOG"
+      echo "$REPO_DIR has changes made by hand ($changed), kept as they are, so the latest version was not applied. Using the version already here." >>"$LOG"
     fi
   fi
   echo "Version: $(git -C "$REPO_DIR" log -1 --format='%h %s (%cs)' 2>/dev/null)" >>"$LOG"
@@ -64,7 +84,7 @@ main() {
     if [ "$mark" = current ]; then rows+=(TRUE "$name" "$folder"); current=$folder; current_name=$name; else rows+=(FALSE "$name" "$folder"); fi
   done <<<"$list"
   if [ -n "$current_name" ]; then
-    prompt="Which scene collection should OBS open on?\n\nThe one OBS is using now, <b>${current_name//&/&amp;}</b>, is already selected: press OK to keep it."
+    prompt="Which scene collection should OBS open on?\n\nThe one OBS is using now, <b>$(markup "$current_name")</b>, is already selected: press OK to keep it."
   else
     prompt="Which scene collection should OBS open on?\n\nPick one of these, then press OK."
   fi

@@ -109,7 +109,8 @@ the dock, as the user, without a password or a terminal (the windows are zenity 
 
 1. It does nothing, with a message, when OBS is open, and a second click while it runs is ignored.
 2. It downloads the latest version of its own copy of this repo (`git fetch`, then a fast-forward of the branch's
-   upstream). With no network, it carries on with the version already there. If files in the copy were edited
+   upstream). If the download fails (no network, or a problem with the copy, such as one that `sudo` cloned and
+   the user doesn't own), it logs git's own message and carries on with the version already there. If files in the copy were edited
    by hand and the update changes them too, so the download can't apply, it asks: "Set aside and update" runs
    `git stash` (the edits are kept, not deleted) and applies the update; "Keep them, don't update" carries on
    with the version already there. Hand edits to files the update doesn't touch don't stop it, so there's no
@@ -125,6 +126,12 @@ which the update runs too). The button runs from the user's own copy of the repo
 sudo: the copy setup runs from when it is in the user's home folder, else `~/church-obs-setup` if it exists. Where
 there is neither (a computer set up only by the autoinstall, which runs from `/opt/church-obs-setup`), setup says
 so and doesn't add the button until `~/church-obs-setup` is cloned.
+
+**Who controls what the button runs.** One click downloads whatever is on the branch the copy follows and runs
+it, as the user, with no review on the computer. That is the point of the button, and fine for this setup, but
+it means anyone who can push to that branch (on GitHub, `main` of the repo the copy was cloned from) effectively
+decides what every volunteer's click does. Keep push access to that branch limited, and review changes before
+they reach it.
 
 On Ubuntu it also builds any missing notch filter plugins and makes sure the OBS Flatpak can find them. On
 Windows it copies them to `C:\Program Files\VSTPlugins` when run as administrator, and otherwise prints the

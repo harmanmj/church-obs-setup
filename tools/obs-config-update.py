@@ -44,7 +44,19 @@ parser.add_argument("--list", action="store_true",
                     help="only list the collections, in menu order, as FOLDER<tab>NAME<tab>current-or-empty, then stop")
 args = parser.parse_args()
 
-if not args.list and subprocess.run(["pgrep", "-f", "com.obsproject.Studio"], capture_output=True).returncode == 0:
+def obs_running():
+    """Flatpak's own list of running apps; pgrep only where that isn't available (it can also match helper
+    processes that mention the app id)."""
+    try:
+        ps = subprocess.run(["flatpak", "ps", "--columns=application"], capture_output=True, text=True, timeout=20)
+        if ps.returncode == 0:
+            return "com.obsproject.Studio" in ps.stdout.split()
+    except (OSError, subprocess.SubprocessError):
+        pass
+    return subprocess.run(["pgrep", "-f", "com.obsproject.Studio"], capture_output=True).returncode == 0
+
+
+if not args.list and obs_running():
     sys.exit("Close OBS first, then run this again.")
 # Which collection OBS opens on: the same menu, in the same order, as setup-obs-flatpak.sh.
 found = sorted(p.name for p in (REPO / "obs-configuration").iterdir() if p.is_dir())

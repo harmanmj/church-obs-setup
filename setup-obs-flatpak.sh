@@ -508,11 +508,15 @@ fi
 if [ -f "$DOCK_SCHEMA_FILE" ]; then
   DOCK_APPS=(com.obsproject.Studio.desktop)
   [ -f /usr/share/applications/church-obs-config-update.desktop ] && DOCK_APPS+=(church-obs-config-update.desktop)
+  SCHEMA_CHANGED=no
   for app in "${DOCK_APPS[@]}"; do
-    grep -q "$app" "$DOCK_SCHEMA_FILE" \
-      || sed -i "s/'org.gnome.Terminal.desktop'\\]/'$app', 'org.gnome.Terminal.desktop']/" "$DOCK_SCHEMA_FILE"
+    if ! grep -q "$app" "$DOCK_SCHEMA_FILE"; then
+      sed -i "s/'org.gnome.Terminal.desktop'\\]/'$app', 'org.gnome.Terminal.desktop']/" "$DOCK_SCHEMA_FILE"
+      SCHEMA_CHANGED=yes
+    fi
   done
-  glib-compile-schemas /usr/share/glib-2.0/schemas/
+  # Recompile only when the default dock changed.
+  if [ "$SCHEMA_CHANGED" = yes ]; then glib-compile-schemas /usr/share/glib-2.0/schemas/; fi
 fi
 
 echo "==> Done. Start OBS from the app menu or: flatpak run $OBS_ID"
