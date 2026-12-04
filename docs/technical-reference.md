@@ -60,7 +60,11 @@ What it sets up:
   fix; it is to be confirmed with the next update on that computer.
   There, setup installs `wmctrl` and `tools/set-obs-launcher.py` writes the user's own copy of OBS's app-menu
   entry (`~/.local/share/applications/com.obsproject.Studio.desktop`, so the dock icon, the menu and search use
-  it) to start OBS through `tools/obs-launch.sh`, which waits for OBS's window and maximizes it where it is. An
+  it) to start OBS through `tools/obs-launch.sh`. The launcher runs OBS's own command unchanged, waits (up to about
+  2 minutes) for OBS's window, moves it onto the laptop's own screen (the one GNOME names `eDP-*`, `LVDS-*` or
+  `DSI-*`; the Independence computer is a laptop with more screens plugged in, and OBS belongs on the laptop's) and
+  maximizes it there. With no laptop screen in use, it maximizes OBS where it opened. This runs on every launch on
+  purpose: with several screens, a window that isn't maximized is easy to lose. An
   autostart entry for OBS, if there is one, is pointed at it too, keeping its original command so it can be put
   back. On every other computer nothing is installed or changed, and a launcher left from an earlier run (if the
   computer went back to Wayland) is removed. The configuration update does the same.

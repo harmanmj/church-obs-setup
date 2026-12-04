@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""On computers where OBS runs under X11, start OBS through tools/obs-launch.sh, which maximizes it.
+"""On computers where OBS runs under X11, start OBS through tools/obs-launch.sh, which maximizes it on the laptop's
+own screen.
 
 Usage: set-obs-launcher.py   (as the person who uses OBS; no sudo)
 The OBS Flatpak is "converted to X11" when its overrides (user or system) contain sockets=x11;!wayland or
@@ -50,9 +51,11 @@ def with_launcher(entry_text):
     out = []
     for line in entry_text.splitlines():
         if line.startswith("Exec=") and APP in line:
-            args = line.split(APP, 1)[1].strip()   # whatever came after the app id, e.g. %U
-            out.append(ORIGINAL + line[len("Exec="):])
-            line = f'Exec=bash "{LAUNCHER}"' + (f" {args}" if args else "")
+            # The launcher runs OBS's own command unchanged (its Flatpak options and its file-forwarding
+            # @@u %U @@ arguments, which only work together), then maximizes the window.
+            command = line[len("Exec="):]
+            out.append(ORIGINAL + command)
+            line = f'Exec=bash "{LAUNCHER}" {command}'
         out.append(line)
         if line.strip() == "[Desktop Entry]":
             out.append(MARK)
