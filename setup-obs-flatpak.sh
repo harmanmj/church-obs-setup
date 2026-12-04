@@ -445,6 +445,47 @@ if [ "$CONFIG_CHOICE" != none ]; then
   echo "speakers (never 'OBS Monitoring (not for Zoom)'), and Original sound for musicians on; see docs/technical-reference.md."
 fi
 
+# No popups on the desktop: one could land on top of OBS, a projector or the stream mid-meeting.
+# Notifications and Software Updater (tools/set-gnome-notifications.py, no sudo). It also adds itself to the user's
+# login programs, so it runs again at every login. Notifications need the user's desktop session; if they aren't
+# logged in, the next login does those.
+NOTIFY_RT="/run/user/$(id -u "$TARGET_USER")"
+if [ -S "$NOTIFY_RT/bus" ]; then
+  as_user env XDG_RUNTIME_DIR="$NOTIFY_RT" DBUS_SESSION_BUS_ADDRESS="unix:path=$NOTIFY_RT/bus" \
+    python3 -I "$SCRIPT_DIR/tools/set-gnome-notifications.py" || echo "WARNING: could not turn off popups." >&2
+else
+  as_user python3 -I "$SCRIPT_DIR/tools/set-gnome-notifications.py" || echo "WARNING: could not turn off popups." >&2
+fi
+# The popups that need root to turn off, put back at every boot by a small service (it holds the commands
+# itself, so nothing in the user's repo copy runs as root):
+# - never offer an upgrade to a new Ubuntu release (Prompt=never; this setup is built for the installed release;
+#   security and other updates still install by themselves through unattended-upgrades);
+# - no crash-report popups ("System program problem detected"): apport off.
+NO_POPUPS_UNIT=/etc/systemd/system/church-no-popups.service
+NO_POPUPS_NEW=$(cat <<'UNIT'
+[Unit]
+Description=Church OBS computer: no Ubuntu release upgrade offers or crash-report popups (church-obs-setup)
+After=local-fs.target
+
+[Service]
+Type=oneshot
+ExecStart=-/usr/bin/sed -i "s/^Prompt=.*/Prompt=never/" /etc/update-manager/release-upgrades
+ExecStart=-/usr/bin/sed -i "s/^enabled=1/enabled=0/" /etc/default/apport
+ExecStart=-/usr/bin/systemctl disable --now apport.service
+
+[Install]
+WantedBy=multi-user.target
+UNIT
+)
+if [ "$(cat "$NO_POPUPS_UNIT" 2>/dev/null)" != "$NO_POPUPS_NEW" ]; then
+  printf '%s\n' "$NO_POPUPS_NEW" > "$NO_POPUPS_UNIT"
+  systemctl daemon-reload
+fi
+systemctl enable church-no-popups.service >/dev/null 2>&1 || true
+systemctl start church-no-popups.service \
+  && echo "Ubuntu release upgrade offers and crash-report popups are off (and turned off again at every boot)." \
+  || echo "WARNING: could not turn off Ubuntu release upgrade offers and crash-report popups; see $NO_POPUPS_UNIT" >&2
+
 # Sacrament scene music: piano accompaniments of church hymns (free for home and church use),
 # played as a looping playlist. Not stored in the repo. Failure here is not fatal.
 echo "==> [6/6] Installing the sacrament graphic and building the sacrament music playlist"
