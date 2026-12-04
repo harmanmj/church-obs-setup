@@ -61,7 +61,7 @@ else:
             gsettings("set", f"{APP_SCHEMA}:{APP_PATH.format(app)}", "enable", "false")
         gsettings("set", SCHEMA, "application-children", str(apps))
         print(f"GNOME notifications are off ({len(apps)} apps).")
-    except (subprocess.SubprocessError, OSError):
+    except (subprocess.SubprocessError, OSError, ValueError, SyntaxError):
         print("Could not change GNOME's notification settings; notification popups were not turned off.")
 
 # Software Updater: hide update-notifier's autostart entry for this user.
