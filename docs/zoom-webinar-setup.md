@@ -9,6 +9,7 @@ This guide walks through setting up a Zoom webinar for a broadcast, such as a we
 - You need the Zoom account username (email) and password for your unit.
 - **Need help with your account?** Contact the **State Technology Specialist**.
 - Zoom has two web layouts: the **classic** layout and the **new experience**. You switch between them with the **Try new experience** switch at the top of the page. This guide covers both. Where the steps differ, expand the section for the layout you're using.
+- In the screenshots, **red boxes** show where to click. Names, meeting IDs and links are blurred on purpose.
 
 > **Note:** Zoom is rolling out the new web layout and will eventually replace the classic one. Screens may change.
 
