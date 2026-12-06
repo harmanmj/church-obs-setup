@@ -26,6 +26,7 @@ One camera, at 192.168.111.245. Its video comes into OBS over NDI. Audio Comes i
 **Sacrament - Alkire and Quail Building**
 - Scenes: P0 to P8, Sacrament.
 - Multiview: Pulpit - P0 and Sacrament.
+- The camera's NDI source (PTZ Camera - NDI) has **Timeout: Clear/reset the last received content (3sec)**, so when the camera goes into standby the scenes go black instead of holding its last picture.
 
 **Stake Meeting - Alkire and Quail Building**
 - Scenes: Camera, P0 to P8, Sacrament, Lower Thirds - Lyrics, Lower Thirds - Speakers, Lower Thirds - Camera.
