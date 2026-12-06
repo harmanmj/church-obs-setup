@@ -177,6 +177,19 @@ A preset scene moves the camera while it is live, so **viewers see the camera mo
 
 <img src="images/s20-sacrament-scene.png" width="700" alt="The Sacrament scene: the sacrament picture with its message, and only Sacrament Music in the Audio Mixer">
 
+### What's in a camera scene
+
+Click a preset scene and look at the **Sources** list. Every camera scene has the same four sources:
+
+- **PTZ Camera** (in Independence, **PTZ House Left** or **PTZ House Right**): greyed out with a crossed-out eye. It's hidden on purpose; leave it that way.
+- **USB Audio**: the sound from the pulpit.
+- **Preset - …**: moves the camera to this scene's preset when the scene goes live.
+- **The camera picture** (outlined): **PTZ Camera - NDI** in Alkire and Quail (the picture comes over the network); **House Left - USB3.0 Video** or **House Right - ATEM Mini** in Independence (the picture comes through a USB capture device).
+
+<img src="images/src-camera-scene.png" width="240" alt="Sources for an Alkire and Quail camera scene: PTZ Camera (hidden), USB Audio, Preset - Piano and Pulpit, and PTZ Camera - NDI outlined"> <img src="images/src-ind-camera-scenes.png" width="480" alt="Sources for Independence Left and Right camera scenes, with House Left - USB3.0 Video and House Right - ATEM Mini outlined">
+
+Don't change these during a meeting. The troubleshooting below says when to open one.
+
 ### Independence: two cameras
 
 Independence has two cameras, so **Sacrament - Independence Building** has **twice the preset scenes**: each one comes as a **Left** and a **Right** version, one for each camera (as seen from the pews). Pick the version for the camera you want: **Left Pulpit - P0** moves and shows the House Left camera, **Right Pulpit - P0** the House Right camera. **Sacrament** is the same as in the other buildings.
@@ -317,7 +330,9 @@ Use this when the camera picture hasn't appeared **60 seconds** after turning th
 
 1. **Check Camera Power.** If it doesn't say **On**, click **Turn on** again and wait another 30 seconds. (Or, in the **PTZ Controls** dock, right-click the camera and choose **Power On**.)
 2. **Check the laptop's network cable.** The laptop steers the cameras over the network.
-3. **Alkire and Quail:** the camera's picture also comes over the network, so the network cable carries both. TODO: anything else to check.
+3. **Alkire and Quail:** the camera's picture also comes over the network (NDI), so the network cable carries both. If the picture is still black, double-click **PTZ Camera - NDI** in the Sources list (see [What's in a camera scene](#whats-in-a-camera-scene)). **Source name** should show the camera, **UHD CAMERA (NDI HX3, …)**. If it's blank or shows something else, pick the camera from that list and click **OK**. Otherwise click **Cancel**.
+
+   <img src="images/ndi-source-properties.png" width="520" alt="Properties for PTZ Camera - NDI: the chapel picture, and Source name set to UHD CAMERA (NDI HX3, address blurred), outlined">
 4. **Independence:**
    - **Is the pulpit turned on?** The pulpit powers the video rack. If it was off, turn it on and wait about a minute for the rack to start up.
    - **Are both USB video capture devices plugged in** to the laptop?
@@ -355,7 +370,8 @@ TODO: the checklist (to be drafted, then tried at the church).
 | CP5 | Close OBS first | 4 | **Done** (`cp5-close-obs-first.png`) |
 | CP6 | Camera Power: going into standby | 4 | **Done** (`cp6-camera-power-turning-off.png`) |
 | S4 | Back on Full Room - P3 after the camera check | 1.3b | **Done** (`s4-full-room.png`) |
-| S5 | Capture source properties, Device list open | No camera picture | Any building |
+| S5 | Capture source properties, Device list open | No camera picture | Independence (Alkire/Quail NDI version **Done**: `ndi-source-properties.png`) |
+| S28 | Sources list of a camera scene | 3 | **Done** (`src-camera-scene.png`, `src-ind-camera-scenes.png`) |
 | S6 | Audio Mixer, USB Audio at a good level | 1.4 | **Done** (`s6-audio-mixer.png`) |
 | S7 | Controls dock: Start Virtual Camera | Zoom 1 | **Done** (`s7-controls-virtual-camera.png`) |
 | S8 | Finding and joining the meeting | Zoom 2 | **Done** (`zoom1-home.png`) |
