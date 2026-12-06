@@ -27,24 +27,19 @@ This guide walks through setting up a Zoom webinar for a broadcast, such as a we
 
 After you sign in, Zoom opens the **My Profile** page by default. Look at the **Try new experience** switch at the top to see which layout you're in.
 
-<details>
-<summary><b>Classic layout</b> (switch off)</summary>
+**Classic layout** (switch off)
 
 ![My Profile page in the classic layout](images/zoom-webinar-setup/01-my-profile-classic.png)
 
-</details>
 
-<details>
-<summary><b>New experience</b> (switch on)</summary>
+**New experience** (switch on)
 
 ![My Profile page in the new experience](images/zoom-webinar-setup/01-my-profile-new.png)
 
-</details>
 
 ### 3. Open Webinars
 
-<details>
-<summary><b>Classic layout</b></summary>
+**Classic layout**
 
 In the left sidebar, click **Webinars**. It's below **Meetings** and above **Webinars Plus**.
 
@@ -52,10 +47,7 @@ The page has **Upcoming**, **Previous** and **Webinar Templates** tabs across th
 
 ![Webinars page in the classic layout](images/zoom-webinar-setup/02-my-webinars-classic.png)
 
-</details>
-
-<details>
-<summary><b>New experience</b></summary>
+**New experience**
 
 The new layout has no Webinars link in the left sidebar.
 
@@ -68,7 +60,6 @@ The new layout has no Webinars link in the left sidebar.
 
 ![Webinars page in the new experience](images/zoom-webinar-setup/02-my-webinars-new.png)
 
-</details>
 
 The page can take a while to load on a slow connection.
 
@@ -78,12 +69,10 @@ Click **+ Schedule a Webinar**, the blue button at the top right of the list. It
 
 This opens the **Schedule a Webinar** form. Wait for the loading spinner to finish. On a slow connection, such as a phone hotspot, this can take a minute or more.
 
-<details>
-<summary><b>Screenshot</b>: blank form (classic layout)</summary>
+**Screenshot**: blank form (classic layout)
 
 ![Blank Schedule a Webinar form](images/zoom-webinar-setup/03-schedule-form-empty-classic.png)
 
-</details>
 
 ### 5. Fill out the form
 
@@ -122,8 +111,7 @@ Use these settings. Replace anything in `<angle brackets>` with your own details
 
 > **Why 5 minutes on each end?** Starting 5 minutes early gives you time to get the broadcast running before people join. Adding 5 minutes at the end leaves room if the meeting runs a little long.
 
-<details>
-<summary><b>Screenshots of the completed form</b>: classic layout</summary>
+**Screenshots of the completed form**: classic layout
 
 > These were taken on the webinar's **Edit** page, which shows the same fields as the Schedule form. On the Schedule form, the button at the bottom says **Schedule** instead of **Save**.
 
@@ -133,10 +121,8 @@ Use these settings. Replace anything in `<angle brackets>` with your own details
 
 ![Remaining options](images/zoom-webinar-setup/03-schedule-form-3-classic.png)
 
-</details>
 
-<details>
-<summary><b>Screenshots of the completed form</b>: new experience</summary>
+**Screenshots of the completed form**: new experience
 
 ![Topic, time and recurrence settings](images/zoom-webinar-setup/03-schedule-form-1-new.png)
 
@@ -144,7 +130,6 @@ Use these settings. Replace anything in `<angle brackets>` with your own details
 
 ![Remaining options and the Schedule button](images/zoom-webinar-setup/03-schedule-form-3-new.png)
 
-</details>
 
 ### 6. Click Schedule
 
@@ -152,19 +137,15 @@ Scroll to the bottom of the form and click **Schedule**.
 
 Zoom opens the webinar's **Manage** page. Check that the **Time** line shows the right start time, the weekly schedule and the occurrence count, for example "Every week on Sun, until Dec 26, 2027, 52 occurrence(s)."
 
-<details>
-<summary><b>Classic layout</b></summary>
+**Classic layout**
 
 ![Manage page for the new webinar, classic layout](images/zoom-webinar-setup/04-webinar-created-classic.png)
 
-</details>
 
-<details>
-<summary><b>New experience</b></summary>
+**New experience**
 
 ![Manage page for the new webinar, new experience](images/zoom-webinar-setup/04-webinar-created-new.png)
 
-</details>
 
 ### 7. Copy the invite link and send it to unit leaders
 
