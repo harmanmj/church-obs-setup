@@ -58,7 +58,7 @@ The icon has one square per camera. With two cameras (Independence), the left sq
 | Green, power symbol | On |
 | Red, power symbol | Standby (off) |
 | Amber, wheel | Turning on or going into standby (a camera takes about 30 seconds to turn on) |
-| Purple, **!** | It didn't turn on (or go into standby) within 60 seconds of being asked |
+| Purple, **!** | It didn't turn on (or go into standby) within 120 seconds of being asked |
 | White, **?** | No answer: the camera is unplugged, has no power, or isn't on the network |
 | Grey, dots | Not checked yet |
 

@@ -180,7 +180,7 @@ puts them in standby, and keeps a dock icon showing each camera's power.
   or off, so a camera that stops answering while it starts up doesn't change the layout. With one shown, the
   window says that in Independence House Left isn't answering. Nothing is saved; each start finds out again.
 - **States:** on, standby, turning on / going into standby (after a command, until the camera reports the new
-  state), didn't change (still not in the requested state after 60 seconds; cleared by the next command, or when the
+  state), didn't change (still not in the requested state after 120 seconds; cleared by the next command, or when the
   camera gets there), no answer, power error (the camera's own `0x04` answer) and not checked yet. A power change
   made some other way (OBS's PTZ menu, the remote) shows as a straight change, without the turning-on state.
 - **The dock icon:** GNOME's dock shows the icon of the app's entry,

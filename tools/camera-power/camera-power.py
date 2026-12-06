@@ -18,7 +18,7 @@ Right, as seen from the pews looking at the pulpit:
   green with a power symbol      on
   red with a power symbol        standby (off)
   amber with a wheel             turning on or going into standby
-  purple with a !                it didn't turn on (or go into standby) within 60 seconds of being asked, or
+  purple with a !                it didn't turn on (or go into standby) within 120 seconds of being asked, or
                                  the camera reported a power error
   white with a ?                 no answer from the camera (unplugged, off at the wall, or not on the network)
   grey with three dots           not checked yet
@@ -56,7 +56,7 @@ DEFAULT_PORT = 5678
 TIMEOUT = 2.0  # seconds to wait for a camera's answer
 POLL = 5  # seconds between checks
 POLL_CHANGING = 2  # seconds between checks while a camera is turning on or off
-CHANGE_LIMIT = 60  # seconds a camera may take to turn on or off before it counts as not having done it
+CHANGE_LIMIT = 120  # seconds a camera may take to turn on or off before it counts as not having done it
 DROP_AFTER = 120  # seconds House Left must be silent before the app goes back to showing one camera
 
 POWER_INQ = bytes.fromhex("81090400ff")
@@ -73,7 +73,7 @@ STATES = {
     "noanswer": ("No answer", "#ffffff"),
     "error": ("Power error", "#8e44ad"),
     "unknown": ("Checking…", "#4a5260"),
-    "failed": ("Didn't change", "#8e44ad"),  # not on (or not in standby) 60 seconds after the command
+    "failed": ("Didn't change", "#8e44ad"),  # not on (or not in standby) 120 seconds after the command
 }
 
 
