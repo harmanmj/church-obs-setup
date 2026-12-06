@@ -6,10 +6,12 @@ background (it starts at login). Clicking the icon opens a small window with the
 
   camera-power.py                 open the window (starting the app if it is not running)
   camera-power.py --background    start without a window, only keeping the dock icon up to date (login)
-  camera-power.py --install [--default-cameras 1|2]
-                                  write the dock entry and the login entry for this user (no window, no
-                                  sudo); --default-cameras is how many cameras the building has, used only
-                                  when nobody has picked 1 or 2 in the window yet
+  camera-power.py --install       write the dock entry and the login entry for this user (no window, no sudo)
+
+It finds out how many cameras there are by itself: two when the camera only two-camera buildings have (House
+Left, 192.168.111.246) answers, otherwise one. Once two have been seen it keeps showing two, with House Left
+as not answering, until House Left has been silent for 2 minutes and no camera is turning on or off; so a
+camera that stops answering for a moment (while it starts up, say) doesn't change the layout.
 
 The icon has one square per camera; with two cameras the left square is House Left and the right one House
 Right, as seen from the pews looking at the pulpit:
@@ -46,7 +48,6 @@ CAMERAS_FILE = HERE / "cameras.json"
 HOME = pathlib.Path.home()
 CONFIG = pathlib.Path(os.environ.get("XDG_CONFIG_HOME") or HOME / ".config")
 DATA = pathlib.Path(os.environ.get("XDG_DATA_HOME") or HOME / ".local/share")
-SETTINGS = CONFIG / "church-camera-power" / "settings.json"
 ICON_DIR = DATA / "church-camera-power" / "icons"
 DESKTOP = DATA / "applications" / (APP_ID + ".desktop")
 AUTOSTART = CONFIG / "autostart" / (APP_ID + ".desktop")
@@ -56,6 +57,7 @@ TIMEOUT = 2.0  # seconds to wait for a camera's answer
 POLL = 5  # seconds between checks
 POLL_CHANGING = 2  # seconds between checks while a camera is turning on or off
 CHANGE_LIMIT = 60  # seconds a camera may take to turn on or off before it counts as not having done it
+DROP_AFTER = 120  # seconds House Left must be silent before the app goes back to showing one camera
 
 POWER_INQ = bytes.fromhex("81090400ff")
 ON, STANDBY = 0x02, 0x03
@@ -127,19 +129,7 @@ def set_power(cam, target):
             return False  # no acknowledgement; the next check shows whether it worked
 
 
-# ---------------------------------------------------------------- settings and files
-
-def read_count():
-    try:
-        return 2 if json.loads(SETTINGS.read_text())["cameras"] == 2 else 1
-    except (OSError, ValueError, KeyError, TypeError):
-        return 1
-
-
-def write_count(count):
-    SETTINGS.parent.mkdir(parents=True, exist_ok=True)
-    SETTINGS.write_text(json.dumps({"cameras": count}) + "\n")
-
+# ---------------------------------------------------------------- files
 
 def write_atomic(path, text):
     path.parent.mkdir(parents=True, exist_ok=True)
@@ -232,16 +222,12 @@ def icon_file(cams, states):
     return path
 
 
-def install(default_count=None):
+def install():
     """Write the dock entry and the login entry; no window"""
-    if default_count and not SETTINGS.exists():
-        write_count(default_count)
-    cams = load_cameras()[read_count()]
-    icon = icon_file(cams, ["unknown"] * len(cams))
+    icon = icon_file(load_cameras()[1], ["unknown"])
     write_atomic(DESKTOP, desktop_entry(icon))
     write_atomic(AUTOSTART, desktop_entry(icon, autostart=True))
-    print("Camera Power: dock entry %s, login entry %s, %d camera%s" % (DESKTOP, AUTOSTART, len(cams),
-                                                                       "" if len(cams) == 1 else "s"))
+    print("Camera Power: dock entry %s, login entry %s" % (DESKTOP, AUTOSTART))
 
 
 # ---------------------------------------------------------------- the app
@@ -267,8 +253,10 @@ def run_app():
     """)
 
     class Camera:
+        """One camera on the network (one address): what it said, and any command under way"""
+
         def __init__(self, cam):
-            self.cam = cam
+            self.cam = cam  # host and port (its name depends on whether one or two cameras are shown)
             self.reported = "unknown"  # what the camera last said: on, standby, error, noanswer, unknown
             self.target = None  # "on" or "standby" while a command is under way
             self.failed = None  # "on" or "standby": a command the camera hadn't carried out after CHANGE_LIMIT
@@ -292,7 +280,20 @@ def run_app():
             self.rows = []
             self.icon_path = None
             self.checked = None
-            self.set_count(read_count(), save=False)
+            # The cameras as shown for one camera and for two, and one Camera per address across both.
+            self.layouts = load_cameras()
+            self.by_addr = {}
+            for info in self.layouts[1] + self.layouts[2]:
+                self.by_addr.setdefault((info["host"], info["port"]), Camera(info))
+            one = {(c["host"], c["port"]) for c in self.layouts[1]}
+            # The camera(s) only two-camera buildings have: House Left. When it answers, show two.
+            self.extras = [(c["host"], c["port"]) for c in self.layouts[2] if (c["host"], c["port"]) not in one]
+            self.count = 1
+            self.extra_seen = 0.0
+
+        def view(self):
+            """[(Camera, how it is shown: name, label, host, port)] for the cameras shown now"""
+            return [(self.by_addr[(i["host"], i["port"])], i) for i in self.layouts[self.count]]
 
         # -- start up
 
@@ -307,7 +308,8 @@ def run_app():
             for name, target in (("turn-on", "on"), ("standby", "standby")):
                 action = Gio.SimpleAction.new(name, GLib.VariantType.new("i"))
                 action.connect("activate", lambda _a, n, t=target: self.command(
-                    list(self.cameras) if n.get_int32() < 0 else self.cameras[n.get_int32():n.get_int32() + 1], t))
+                    [c for c, _ in (self.view() if n.get_int32() < 0 else
+                                    self.view()[n.get_int32():n.get_int32() + 1])], t))
                 self.add_action(action)
             threading.Thread(target=self.poll_loop, daemon=True).start()
 
@@ -323,34 +325,41 @@ def run_app():
 
         # -- cameras
 
-        def set_count(self, count, save=True):
+        def check(self, cam):
+            try:
+                reported, problem = ask_power(cam.cam), ""
+            except (OSError, ConnectionError) as e:
+                reported, problem = "noanswer", str(e) or "timed out"
             with self.lock:
-                self.count = count
-                self.cameras = [Camera(c) for c in load_cameras()[count]]
-            if save:
-                write_count(count)
-            self.wake.set()
+                cam.reported = reported
+                cam.problem = problem
+                if cam.target and reported == cam.target:
+                    cam.target = None
+                elif cam.target and time.time() - cam.since > CHANGE_LIMIT:
+                    cam.failed, cam.target = cam.target, None
+                elif cam.failed and reported == cam.failed:
+                    cam.failed = None  # it got there in the end
 
         def poll_loop(self):
             while True:
+                cams = list(self.by_addr.values())
+                # Every address at once, so one with nothing on it (House Left at Quail) doesn't hold up the rest.
+                threads = [threading.Thread(target=self.check, args=(c,), daemon=True) for c in cams]
+                for t in threads:
+                    t.start()
+                for t in threads:
+                    t.join()
                 with self.lock:
-                    cams = list(self.cameras)
-                for cam in cams:
-                    try:
-                        reported, problem = ask_power(cam.cam), ""
-                    except (OSError, ConnectionError) as e:
-                        reported, problem = "noanswer", str(e) or "timed out"
-                    with self.lock:
-                        cam.reported = reported
-                        cam.problem = problem
-                        if cam.target and reported == cam.target:
-                            cam.target = None
-                        elif cam.target and time.time() - cam.since > CHANGE_LIMIT:
-                            cam.failed, cam.target = cam.target, None
-                        elif cam.failed and reported == cam.failed:
-                            cam.failed = None  # it got there in the end
+                    now = time.time()
+                    if any(self.by_addr[a].reported != "noanswer" for a in self.extras):
+                        self.extra_seen, count = now, 2
+                    elif self.count == 2 and (now - self.extra_seen < DROP_AFTER or any(c.target for c in cams)):
+                        count = 2  # House Left has only just gone quiet, or a camera is changing: keep both
+                    else:
+                        count = 1
+                    changed, self.count = count != self.count, count
                 self.checked = time.strftime("%H:%M:%S")
-                GLib.idle_add(self.refresh)
+                GLib.idle_add(self.layout_changed if changed else self.refresh)
                 changing = any(c.target for c in cams)
                 self.wake.wait(POLL_CHANGING if changing else POLL)
                 self.wake.clear()
@@ -373,9 +382,10 @@ def run_app():
 
         def update_icon(self):
             with self.lock:
-                cams = [c.cam for c in self.cameras]
-                states = [c.state for c in self.cameras]
-            path = icon_file(cams, states)
+                view = self.view()
+                infos = [i for _, i in view]
+                states = [c.state for c, _ in view]
+            path = icon_file(infos, states)
             if path != self.icon_path:
                 self.icon_path = path
                 write_atomic(DESKTOP, desktop_entry(path))
@@ -391,23 +401,16 @@ def run_app():
                 getattr(box, "set_margin_" + side)(18)
             win.set_child(box)
 
-            count_row = Gtk.Box(spacing=8)
-            count_row.append(Gtk.Label(label="Cameras in this building:"))
-            one = Gtk.ToggleButton(label="1")
-            two = Gtk.ToggleButton(label="2", group=one)
-            (two if self.count == 2 else one).set_active(True)
-            one.connect("toggled", lambda b: b.get_active() and self.change_count(1))
-            two.connect("toggled", lambda b: b.get_active() and self.change_count(2))
-            count_row.append(one)
-            count_row.append(two)
-            box.append(count_row)
+            self.found = Gtk.Label(xalign=0)
+            self.found.add_css_class("cam-name")
+            box.append(self.found)
 
             self.cam_box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=12)
             box.append(self.cam_box)
             self.all_row = Gtk.Box(spacing=8, homogeneous=True)
             for label, target in (("All on", "on"), ("All standby", "standby")):
                 b = Gtk.Button(label=label)
-                b.connect("clicked", lambda _b, t=target: self.command(list(self.cameras), t))
+                b.connect("clicked", lambda _b, t=target: self.command([c for c, _ in self.view()], t))
                 self.all_row.append(b)
             box.append(self.all_row)
 
@@ -415,8 +418,8 @@ def run_app():
             self.help.add_css_class("help")
             box.append(self.help)
 
-            # Where the cameras are on the network, for whoever is fixing a "No answer": the ones for the
-            # number of cameras picked above (filled in by build_rows).
+            # Where the cameras are on the network, for whoever is fixing a "No answer": the ones shown
+            # (filled in by build_rows).
             self.notes = Gtk.Label(xalign=0, wrap=True, max_width_chars=44, selectable=True, use_markup=True)
             self.notes.add_css_class("help")
             expander = Gtk.Expander(label="Camera addresses")
@@ -426,11 +429,11 @@ def run_app():
             self.build_rows()
             self.refresh()
 
-        def change_count(self, count):
-            if count != self.count:
-                self.set_count(count)
+        def layout_changed(self):
+            """One camera found where there were two, or the other way round"""
+            if self.window:
                 self.build_rows()
-                self.refresh()
+            return self.refresh()
 
         def build_rows(self):
             child = self.cam_box.get_first_child()
@@ -438,16 +441,17 @@ def run_app():
                 self.cam_box.remove(child)
                 child = self.cam_box.get_first_child()
             self.rows = []
-            for cam in self.cameras:
+            view = self.view()
+            for cam, info in view:
                 frame = Gtk.Frame()
                 inner = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=8)
                 for side in ("top", "bottom", "start", "end"):
                     getattr(inner, "set_margin_" + side)(12)
                 frame.set_child(inner)
                 head = Gtk.Box(spacing=8)
-                name = Gtk.Label(label=cam.cam["name"], xalign=0)
+                name = Gtk.Label(label=info["name"], xalign=0)
                 name.add_css_class("cam-name")
-                host = Gtk.Label(label=cam.cam["host"], xalign=0, hexpand=True)
+                host = Gtk.Label(label=info["host"], xalign=0, hexpand=True)
                 host.add_css_class("cam-host")
                 head.append(name)
                 head.append(host)
@@ -473,16 +477,16 @@ def run_app():
                 buttons.append(off)
                 inner.append(buttons)
                 self.cam_box.append(frame)
-                self.rows.append((cam, dot, spinner, text, problem, on, off))
-            self.all_row.set_visible(len(self.cameras) > 1)
+                self.rows.append((cam, info, dot, spinner, text, problem, on, off))
+            two = len(view) > 1
+            self.all_row.set_visible(two)
             esc = GLib.markup_escape_text
-            where = "Independence" if len(self.cameras) > 1 else "Alkire and Quail"
-            lines = ["<b>%s</b>" % esc("%s (%s)" % ("Two cameras" if len(self.cameras) > 1 else "One camera", where))]
-            lines += [esc("%s: %s" % (c.cam["name"], c.cam["host"])) for c in self.cameras]
+            lines = ["<b>%s</b>" % esc("Two cameras (Independence)" if two else "One camera (Alkire and Quail)")]
+            lines += [esc("%s: %s" % (i["name"], i["host"])) for _, i in view]
             lines += ["", esc("Each camera must be at its address, on port %d, for this app and for OBS to reach it. "
                               "The address is set on the camera itself. This app reads it from %s; if a camera's "
                               "address changes, change it there and in OBS (the PTZ device's settings)."
-                              % (self.cameras[0].cam["port"], CAMERAS_FILE))]
+                              % (view[0][1]["port"], CAMERAS_FILE))]
             self.notes.set_label("\n".join(lines))
 
         def refresh(self):
@@ -490,7 +494,7 @@ def run_app():
             if not self.window:
                 return False
             with self.lock:
-                for cam, dot, spinner, text, problem, on, off in self.rows:
+                for cam, info, dot, spinner, text, problem, on, off in self.rows:
                     state = cam.state
                     changing = state in ("starting", "stopping")
                     for cls in list(dot.get_css_classes()):
@@ -508,19 +512,29 @@ def run_app():
                         text.set_label("Didn't " + did)
                         problem.set_label("%s didn't %s within %d seconds. It is %s. Try again; if it still "
                                           "doesn't, check that the camera has power and is on the network."
-                                          % (cam.cam["name"], did, CHANGE_LIMIT, now))
+                                          % (info["name"], did, CHANGE_LIMIT, now))
                     elif state == "noanswer":
                         problem.set_label("Can't reach %s at %s. Check that it is plugged in and on the network."
-                                          % (cam.cam["name"], cam.cam["host"]))
+                                          % (info["name"], info["host"]))
                         problem.set_tooltip_text(cam.problem)  # the technical reason, for whoever is fixing it
                     else:
                         problem.set_label("")
                     problem.set_visible(state in ("noanswer", "failed"))
                     on.set_sensitive(not changing and cam.reported != "on")
                     off.set_sensitive(not changing and cam.reported != "standby")
-            sides = " Left and right are as seen from the pews, looking at the pulpit." if self.count == 2 else ""
+            two = self.count == 2
+            if not self.checked:
+                self.found.set_label("Looking for cameras…")
+            else:
+                self.found.set_label("2 cameras found (Independence)" if two else "1 camera found")
+            if two:
+                extra = " Left and right are as seen from the pews, looking at the pulpit."
+            else:
+                left = [i for i in self.layouts[2] if (i["host"], i["port"]) in self.extras]
+                extra = "".join(" Independence has two cameras: if this is Independence, %s (%s) isn't answering."
+                                % (i["name"], i["host"]) for i in left)
             self.help.set_label("A camera takes about 30 seconds to turn on.%s Checked %s." %
-                                (sides, self.checked or "…"))
+                                (extra, self.checked or "…"))
             return False
 
     return App().run(sys.argv)
@@ -529,13 +543,7 @@ def run_app():
 def main():
     args = sys.argv[1:]
     if "--install" in args:
-        count = None
-        if "--default-cameras" in args:
-            i = args.index("--default-cameras")
-            count = int(args[i + 1]) if i + 1 < len(args) and args[i + 1] in ("1", "2") else None
-            if count is None:
-                sys.exit("--default-cameras needs 1 or 2")
-        install(count)
+        install()
         return 0
     return run_app()
 

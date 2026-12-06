@@ -168,13 +168,17 @@ puts them in standby, and keeps a dock icon showing each camera's power.
 - **Talking to the cameras:** VISCA over TCP, port 5678, straight to the camera (OBS isn't used): the power inquiry
   `81 09 04 00 FF`, on `81 01 04 00 02 FF` and standby `81 01 04 00 03 FF`. The code comes from the earlier
   camera-status script (branch `camera-status-archive`). It checks every 5 seconds (every 2 while a camera is
-  changing), each time with its own short connection. OBS's obs-ptz keeps its own connection open at the same time;
+  changing), every address at once, each with its own short connection. OBS's obs-ptz keeps its own connection open at the same time;
   tested side by side with a simulated camera, preset recalls from OBS and power commands from the app both went
   through.
 - **Addresses:** `cameras.json` has a "one camera" list (PTZ Camera, 192.168.111.245) and a "two cameras" list
-  (House Left .246, House Right .245, in that order, so House Left is the left square of the icon). Which list is
-  used is the window's 1 / 2 switch, saved in `~/.config/church-camera-power/settings.json`. OBS has its own copy
-  of each address (the PTZ device's settings), so a camera that moves needs both changed.
+  (House Left .246, House Right .245, in that order, so House Left is the left square of the icon). OBS has its
+  own copy of each address (the PTZ device's settings), so a camera that moves needs both changed.
+- **One camera or two:** every address in both lists is checked. When an address only the two-camera list has
+  (House Left) answers, the two-camera list is shown; otherwise the one-camera list. Once two have been seen, two
+  stay shown (House Left as no answer) until House Left has been silent for 2 minutes and no camera is turning on
+  or off, so a camera that stops answering while it starts up doesn't change the layout. With one shown, the
+  window says that in Independence House Left isn't answering. Nothing is saved; each start finds out again.
 - **States:** on, standby, turning on / going into standby (after a command, until the camera reports the new
   state), didn't change (still not in the requested state after 60 seconds; cleared by the next command, or when the
   camera gets there), no answer, power error (the camera's own `0x04` answer) and not checked yet. A power change
@@ -191,9 +195,8 @@ puts them in standby, and keeps a dock icon showing each camera's power.
   `gapplication action church.obs.CameraPower turn-on N` or `standby N` (N: 0 the first camera, 1 the second, -1
   all of them).
 - **Setup:** `setup-obs-flatpak.sh` runs `camera-power.py --install` as the user, from the same user-owned copy as
-  the OBS Configuration Reset button, with `--default-cameras 2` for an Independence collection and 1 for the
-  others (used only while there is no settings file). It starts the app straight away with `systemd-run --user`
-  when the user is logged in. `tools/set-obs-dock-pin.py` pins it after the button. There is no Windows version.
+  the OBS Configuration Reset button, and starts it straight away with `systemd-run --user` when the user is
+  logged in. `tools/set-obs-dock-pin.py` pins it after the button. There is no Windows version.
 
 ## Audio, Zoom and remote control
 

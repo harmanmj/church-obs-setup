@@ -62,7 +62,7 @@ The icon has one square per camera. With two cameras (Independence), the left sq
 | White, **?** | No answer: the camera is unplugged, has no power, or isn't on the network |
 | Grey, dots | Not checked yet |
 
-* The window has a **1 / 2** switch for the number of cameras in the building. Setup picks 2 for Independence and 1 elsewhere, until someone changes it.
+* It finds the cameras by itself: one in Alkire and Quail, two in Independence. If only one shows up in Independence, House Left (192.168.111.246) isn't answering; the window says so.
 * The icon updates about 5 to 10 seconds after a camera changes. It keeps updating while the window is closed: Camera Power starts at login and runs in the background.
 * **Camera addresses**, at the bottom of the window, lists where each camera should be on the network. The addresses are in `tools/camera-power/cameras.json`.
 

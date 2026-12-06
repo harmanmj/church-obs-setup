@@ -30,7 +30,7 @@ Setup scripts and OBS configuration for broadcasting church meetings over Zoom o
 - **Ready to use:** a set window layout with the PTZ Controls dock, a multiview per collection, and
   1920x1080 video at 30 fps.
 - **Camera Power (Ubuntu):** a dock icon that shows at a glance whether each PTZ camera is on, and opens a small
-  window to turn them on or put them in standby, for buildings with one or two cameras.
+  window to turn them on or put them in standby. It finds out by itself whether the building has one camera or two.
 - **Repairable:** the update script puts the scenes, layout and OBS settings back to this repo's predefined settings, without requiring an admin password.
 
 ## Scene collections

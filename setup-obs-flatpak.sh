@@ -533,16 +533,10 @@ fi
 
 # Camera Power (tools/camera-power/camera-power.py): turns the PTZ cameras on or puts them in standby, and its dock
 # icon shows whether each one is on. It runs as the user from the same copy as the button, and starts at every
-# login (without a window) to keep the icon up to date. The number of cameras is guessed from the chosen
-# collection (two in Independence) only until someone picks 1 or 2 in its window.
+# login (without a window) to keep the icon up to date. It finds out by itself whether there are one or two cameras.
 if [ -n "$BUTTON_DIR" ] && [ -f "$BUTTON_DIR/tools/camera-power/camera-power.py" ]; then
   echo "==> Adding Camera Power (runs $BUTTON_DIR/tools/camera-power/camera-power.py)"
-  CAMERAS_GUESS=()
-  case "$CONFIG_CHOICE" in
-    *independence*) CAMERAS_GUESS=(--default-cameras 2) ;;
-    sacrament-*|stake-*) CAMERAS_GUESS=(--default-cameras 1) ;;
-  esac
-  if as_user python3 -I "$BUTTON_DIR/tools/camera-power/camera-power.py" --install "${CAMERAS_GUESS[@]}"; then
+  if as_user python3 -I "$BUTTON_DIR/tools/camera-power/camera-power.py" --install; then
     # Start it now when the user is logged in, so the icon is right before their next login.
     CAM_RT="/run/user/$(id -u "$TARGET_USER")"
     if [ -S "$CAM_RT/bus" ]; then
