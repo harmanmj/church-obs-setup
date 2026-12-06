@@ -90,8 +90,9 @@ def load_cameras():
     return out
 
 
-def packets(sock):
-    """The camera's replies, one VISCA packet (ending in FF) at a time"""
+def packets(sock, errors=False):
+    """The camera's replies, one VISCA packet (ending in FF) at a time; an error reply raises ConnectionError,
+    or is passed on when errors is True"""
     buf = b""
     while True:
         while b"\xff" not in buf:
@@ -101,7 +102,7 @@ def packets(sock):
             buf += chunk
         end = buf.index(b"\xff") + 1
         packet, buf = buf[:end], buf[end:]
-        if len(packet) >= 3 and packet[1] & 0xF0 == 0x60:  # y0 6z ee FF: an error
+        if len(packet) >= 3 and packet[1] & 0xF0 == 0x60 and not errors:  # y0 6z ee FF: an error
             raise ConnectionError("the camera answered with VISCA error " + packet.hex(" "))
         yield packet
 
@@ -111,9 +112,28 @@ def ask_power(cam):
     with socket.create_connection((cam["host"], cam["port"]), timeout=TIMEOUT) as sock:
         sock.settimeout(TIMEOUT)
         sock.sendall(POWER_INQ)
-        for packet in packets(sock):
+        for packet in packets(sock, errors=True):
             if len(packet) == 4 and packet[1] == 0x50:  # y0 50 0p FF: the inquiry's answer
                 return CODES.get(packet[2], "error")
+            if len(packet) >= 3 and packet[1] & 0xF0 == 0x60:  # y0 6z ee FF: an error
+                if packet[2] == 0x41:
+                    # "Command not executable": the Quail camera (and likely others) answers the power
+                    # inquiry with this, never with "standby", the whole time it is in standby (tested
+                    # 2026-12-06). It is there and answering, so it is in standby.
+                    return "standby"
+                raise ConnectionError("the camera answered with VISCA error " + packet.hex(" "))
+
+
+def obs_running():
+    """True when OBS is open on this computer (the Flatpak's process is called obs too)"""
+    for proc in pathlib.Path("/proc").iterdir():
+        if proc.name.isdigit():
+            try:
+                if (proc / "comm").read_text().strip() == "obs":
+                    return True
+            except OSError:
+                pass
+    return False
 
 
 def set_power(cam, target):
@@ -365,6 +385,9 @@ def run_app():
                 self.wake.clear()
 
         def command(self, cams, target):
+            if target == "standby" and obs_running():
+                return  # never turn a camera off under OBS (the actions other programs send come here too)
+
             def run():
                 for cam in cams:
                     try:
@@ -379,10 +402,31 @@ def run_app():
             threading.Thread(target=run, daemon=True).start()
 
         def toggle(self, cams):
-            """The button: turn the camera(s) off if they are all on, else turn them on"""
+            """The button: turn the camera(s) off if they are all on, else turn them on. Turning off is
+            refused while OBS is open, and otherwise asks first."""
             with self.lock:
                 target = "standby" if all(c.reported == "on" for c in cams) else "on"
-            self.command(cams, target)
+            if target == "on":
+                self.command(cams, target)
+                return
+            names = " and ".join(i["name"] for c, i in self.view() if c in cams)
+            if obs_running():
+                Gtk.AlertDialog(message="Close OBS first",
+                                detail="OBS is open, so %s can't be turned off from here: the stream would lose "
+                                       "its picture. Close OBS, then turn the camera off." % names).show(self.window)
+                return
+            ask = Gtk.AlertDialog(message="Turn off %s?" % names,
+                                  detail="The camera goes into standby and its picture stops. Turning it back on "
+                                         "takes about 30 seconds.",
+                                  buttons=["Cancel", "Turn off"], cancel_button=0, default_button=0)
+
+            def answered(dialog, result):
+                try:
+                    if dialog.choose_finish(result) == 1:
+                        self.command(cams, "standby")
+                except GLib.Error:
+                    pass  # closed without choosing
+            ask.choose(self.window, None, answered)
 
         # -- the dock icon
 
