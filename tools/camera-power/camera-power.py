@@ -168,7 +168,10 @@ def desktop_entry(icon, autostart=False):
         "Icon=" + str(icon),
         "Terminal=false",
         "Categories=AudioVideo;",
-        "StartupNotify=false",
+        # true for the dock: GNOME then hands the click's activation token to the app, without which it opens
+        # the window behind the one in front (OBS) and, with notifications off, says nothing. The login entry
+        # opens no window, so it has no token to use.
+        "StartupNotify=" + ("false" if autostart else "true"),
     ]
     if autostart:
         lines += ["NoDisplay=true", "X-GNOME-Autostart-enabled=true"]
@@ -322,6 +325,13 @@ def run_app():
             Gtk.StyleContext.add_provider_for_display(Gdk.Display.get_default(), css,
                                                       Gtk.STYLE_PROVIDER_PRIORITY_APPLICATION)
             self.hold()  # keep running with no window, to keep the dock icon up to date
+            # Open the window in the middle of the screen. An app can't place its own window under Wayland, so
+            # this is GNOME's setting, which centres every new window (OBS opens maximized either way).
+            if Gio.SettingsSchemaSource.get_default().lookup("org.gnome.mutter", True):
+                mutter = Gio.Settings.new("org.gnome.mutter")
+                if not mutter.get_boolean("center-new-windows"):
+                    mutter.set_boolean("center-new-windows", True)
+                    Gio.Settings.sync()
             self.update_icon()  # "not checked yet" until the first answers, not what was shown before
             # Actions other programs can send: gapplication action church.obs.CameraPower turn-on -1
             # (the number is the camera: 0 the first, 1 the second, -1 all of them).

@@ -199,6 +199,11 @@ puts them in standby, and keeps a dock icon showing each camera's power.
   Clicking the dock icon opens the window, and closing the window leaves it running. Other programs can send it
   `gapplication action church.obs.CameraPower turn-on N` or `standby N` (N: 0 the first camera, 1 the second, -1
   all of them).
+- **The window in front, in the middle:** the dock entry has `StartupNotify=true`, so GNOME hands the click's
+  activation token to the app (through the second process to the running one); without it GNOME opened the window
+  behind OBS, and with notifications off it said nothing (found on the Quail laptop). An app can't place its own
+  window under Wayland, so the app turns on GNOME's `org.gnome.mutter center-new-windows` when it starts, which
+  centres every new window on that computer.
 - **Setup:** `setup-obs-flatpak.sh` runs `camera-power.py --install` as the user, from the same user-owned copy as
   the OBS Configuration Reset button, and starts it straight away with `systemd-run --user` when the user is
   logged in. `tools/set-obs-dock-pin.py` pins it after the button. There is no Windows version.
