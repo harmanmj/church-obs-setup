@@ -10,7 +10,7 @@ You need to know three things:
 
 - **Which building:** Alkire and Quail, or Independence (Stake Center).
 - **Which meeting:** almost always a **sacrament meeting**. The Stake Meeting collections are only for specific stake meetings.
-- **Where it's going:** Zoom or YouTube. Setting up the Zoom meeting or the YouTube event is not covered in this document.
+- **Where it's going:** Zoom or YouTube. Setting up the YouTube event is not covered in this document. To create the Zoom webinar, see [Creating a Zoom Webinar for a Broadcast](zoom-webinar-setup.md).
 
 The building and the meeting decide which **scene collection** OBS should be on:
 
