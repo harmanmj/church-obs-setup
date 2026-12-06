@@ -378,6 +378,12 @@ def run_app():
                 self.wake.set()
             threading.Thread(target=run, daemon=True).start()
 
+        def toggle(self, cams):
+            """The button: turn the camera(s) off if they are all on, else turn them on"""
+            with self.lock:
+                target = "standby" if all(c.reported == "on" for c in cams) else "on"
+            self.command(cams, target)
+
         # -- the dock icon
 
         def update_icon(self):
@@ -407,11 +413,9 @@ def run_app():
 
             self.cam_box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=12)
             box.append(self.cam_box)
-            self.all_row = Gtk.Box(spacing=8, homogeneous=True)
-            for label, target in (("All on", "on"), ("All standby", "standby")):
-                b = Gtk.Button(label=label)
-                b.connect("clicked", lambda _b, t=target: self.command([c for c, _ in self.view()], t))
-                self.all_row.append(b)
+            # One button for every camera: "Turn all off" when they are all on, else "Turn all on".
+            self.all_row = Gtk.Button()
+            self.all_row.connect("clicked", lambda _b: self.toggle([c for c, _ in self.view()]))
             box.append(self.all_row)
 
             self.help = Gtk.Label(xalign=0, wrap=True, max_width_chars=44)
@@ -468,16 +472,12 @@ def run_app():
                 problem = Gtk.Label(xalign=0, wrap=True, max_width_chars=44)
                 problem.add_css_class("problem")
                 inner.append(problem)
-                buttons = Gtk.Box(spacing=8, homogeneous=True)
-                on = Gtk.Button(label="Turn on")
-                off = Gtk.Button(label="Standby")
-                on.connect("clicked", lambda _b, c=cam: self.command([c], "on"))
-                off.connect("clicked", lambda _b, c=cam: self.command([c], "standby"))
-                buttons.append(on)
-                buttons.append(off)
-                inner.append(buttons)
+                # One button: "Turn off" when the camera is on, else "Turn on".
+                button = Gtk.Button()
+                button.connect("clicked", lambda _b, c=cam: self.toggle([c]))
+                inner.append(button)
                 self.cam_box.append(frame)
-                self.rows.append((cam, info, dot, spinner, text, problem, on, off))
+                self.rows.append((cam, info, dot, spinner, text, problem, button))
             two = len(view) > 1
             self.all_row.set_visible(two)
             esc = GLib.markup_escape_text
@@ -494,7 +494,7 @@ def run_app():
             if not self.window:
                 return False
             with self.lock:
-                for cam, info, dot, spinner, text, problem, on, off in self.rows:
+                for cam, info, dot, spinner, text, problem, button in self.rows:
                     state = cam.state
                     changing = state in ("starting", "stopping")
                     for cls in list(dot.get_css_classes()):
@@ -520,8 +520,15 @@ def run_app():
                     else:
                         problem.set_label("")
                     problem.set_visible(state in ("noanswer", "failed"))
-                    on.set_sensitive(not changing and cam.reported != "on")
-                    off.set_sensitive(not changing and cam.reported != "standby")
+                    if changing:
+                        button.set_label("Turning on…" if state == "starting" else "Turning off…")
+                    else:
+                        button.set_label("Turn off" if cam.reported == "on" else "Turn on")
+                    button.set_sensitive(not changing)
+                cams = [c for c, _ in self.view()]
+                busy = any(c.target for c in cams)
+                self.all_row.set_label("Turn all off" if all(c.reported == "on" for c in cams) else "Turn all on")
+                self.all_row.set_sensitive(not busy)
             two = self.count == 2
             if not self.checked:
                 self.found.set_label("Looking for cameras…")
