@@ -23,16 +23,19 @@ The building and the meeting decide which **scene collection** OBS should be on:
 
 ## Before the broadcast
 
-Plan to be there **30 minutes before** the meeting starts, so there's time to make sure everything is set up properly. It is best practice to start the stream ~ 5 minutes before the meeting start time to allow people to join and any last minute connection troubleshooting or delay in getting things underway.
+Plan to be there **20-30 minutes before** the meeting starts, so there's time to make sure everything is set up properly. It is best practice to start the stream ~ 5 minutes before the meeting start time to allow people to join and any last minute connection troubleshooting or delay in getting things underway.
 
 1. **Find the laptop.** It's kept in the building's AV closet:
    - **Quail:** the closet on the left side of the rostrum.
    - **Alkire:** the AV closet in the southwest hallway.
    - **Independence:** Stake workroom in southwest hallway, connected to Building Video Distribution rack.
-2. **Start the laptop.** It logs in by itself.
+2. **Start the laptop.** It logs in by itself. *You should see:* the desktop, with the dock down the left side: Chrome, Zoom, OBS, OBS Config Reset and Camera Power.
+
+   <img src="images/s0-desktop.png" width="700" alt="The desktop after login, with the dock down the left side">
 3. **Check the cables are plugged in:**
    - **All buildings:** the network cable and the USB audio capture device.
-   - **Independence:** also both USB video capture devices: **USB3.0 Video** (the House Left camera) and the **ATEM Mini** (House Right). Note the video will only be sent when the pulpit is turned on. Turning the pulpit off shuts down the video rack and it takes almost a minute to fully power sequence on. 
+   - **Independence:** also both USB video capture devices: **USB3.0 Video** (the House Left camera) and the **ATEM Mini** (House Right). Note the video will only be sent when the pulpit is turned on. Turning the pulpit off shuts down the video rack and it takes almost a minute to fully power sequence on. All cables are already plugged in **LEAVE THEM ALONE**
+      The Alkire Building has a permenent location of rhte laptop so cables will already be connected. The quail building currently is setup and taken down each week. This may change in the future
 
 ## 1. Get OBS ready
 
@@ -40,26 +43,34 @@ A quick checklist. Each item ends with what you should see.
 
 1. **Open OBS Studio.** *You should see:* one large picture in the middle. That picture is exactly what viewers will see. Note: the picture will likely be black if the camera(s) are not turned on. We will fix that in a future step.
 
-   > **[Screenshot S1]** The whole OBS window just after it opens.
+   <img src="images/s1-obs-opened.png" width="700" alt="OBS just after it opens: the picture is black because the camera is still off">
 
 2. **Scene collection.** Verify that the correct **Scene Collection** is open. *You should see:* its name in the OBS title bar. If you need to change it, use the **Scene Collection** menu.
 
-   > **[Screenshot S2]** The Scene Collection menu open, with the right collection ticked.
+   <img src="images/s2-title-bar.png" width="700" alt="The OBS title bar showing the scene collection: Sacrament - Alkire and Quail Building">
 
 3. **Cameras.**
 
-   **3A. Camera power.** In the **PTZ Controls** dock, right-click the camera in the list and choose **Power on**. The cameras are listed as:
-   - **Alkire and Quail:** **PTZ Camera**.
-   - **Independence:** **PTZ House Left** and **PTZ House Right**. Turn on both.
+   **3A. Camera power.** Click **Camera Power** in the dock (the CAMERA icon, below OBS Config Reset). Its icon shows whether the camera is on: **red** is off, **green** is on. In the window that opens, click **Turn on**. Thic can be done before OBS is open as wit works comepletely independently of OBS:
+   - **Alkire and Quail:** one camera, **PTZ Camera**.
+   - **Independence:** two cameras, **PTZ House Left** and **PTZ House Right**. Click **Turn all on**.
+      The plugin will select the appropriate option depending on how many cameras it finds on the network 
+   <img src="images/cp1-camera-power-standby.png" width="360" alt="Camera Power with the camera in standby and the Turn on button"> <img src="images/cp1b-icon-off.png" width="70" alt="The Camera Power dock icon, red: off">
 
-   *You should see:* the camera picture appear in OBS after about **30 seconds**. The camera takes that long to fully initialize, so wait before going on. **if you dont have an picture after 60 seconds?** Go to [No camera picture](#no-camera-picture).
+   While the camera starts up, the button says **Turning on…** and the icon turns **amber** with a wheel. *You should see:* after about **30 seconds**, the window says **On**, the icon turns **green**, and the camera picture appears in OBS. **No picture after 60 seconds?** Go to [No camera picture](#no-camera-picture).
 
-   > **[Screenshot S3]** The PTZ Controls dock, with the camera's right-click menu open and **Power on** highlighted.
+   <img src="images/cp2-camera-power-turning-on.png" width="360" alt="Camera Power while the camera is turning on"> <img src="images/cp2b-icon-turning-on.png" width="70" alt="The Camera Power dock icon, amber with a wheel: turning on">
+
+   <img src="images/cp3-camera-power-on.png" width="360" alt="Camera Power with the camera on and the Turn off button"> <img src="images/cp3b-icon-on.png" width="70" alt="The Camera Power dock icon, green: on">
+
+   *Another way:* in OBS's **PTZ Controls** dock, right-click the camera (**PTZ Camera**) and choose **Power On**. The same menu item says **Power Off** while the camera is on, as here. Unlike Camera Power, OBS doesn't ask before turning the camera off, so take care not to click it during a meeting.
+
+   <img src="images/s3-ptz-right-click-menu.png" width="420" alt="The PTZ Controls dock with PTZ Camera right-clicked: Power Off at the top of the menu">
 
    **3B. Camera control.** OBS opens on the last scene that was used. Pick a different preset scene, such as **Pulpit - P0**, and check that the camera moves to it. Then pick **Full Room - P3** (in Independence, **Left Full Room - P3**) to set it back. *You should see:* the camera move to each preset, and end on the full room view. Each
       Each scene contains a source that triggers the camera to move. This is controlled over the network and we want to verify that this is working. **If this is not working and you see a picture** go to [No Camera Control](#no-camera-control)
 
-   > **[Screenshot S4]** The camera back on Full Room - P3 after the check, with the room in the main picture.
+   <img src="images/s4-full-room.png" width="700" alt="OBS on Full Room - P3, with the chapel in the picture">
 
 4. **Sound.** Make sure the pulpit audio is turned on and that the volume is set appropriately for in the room. The computer receives this audio through an output and brings it in via a USB audio card to a audio cpature source embeded in each scene *You should see:* the **USB Audio** bar in the Audio Mixer moving, and staying out of the red. 
    >By default this is set to -8.0 db which after testing has been shown to be the right combination of loud enough to be well heard and soft enough to not to have peaking and clipping. OBS also applies a series of filters to temper the audio and remove most of the intorduced noise
@@ -77,7 +88,7 @@ OBS sends its picture to Zoom as a camera, and its sound as a microphone.
 
 1. In OBS, click **Start Virtual Camera** (in the **Controls** dock).
 
-   > **[Screenshot S7]** The Controls dock, with Start Virtual Camera highlighted.
+   <img src="images/s7-controls-dock.png" width="420" alt="The Controls dock: Start Streaming, Start Recording, Start Virtual Camera">
 
 2. Open **Zoom** and join the meeting. TODO: where the meeting link and login are kept.
 
@@ -115,7 +126,7 @@ OBS sends the stream to YouTube itself. Nothing else needs to be open.
 
 3. In OBS, click **Start Streaming** (in the **Controls** dock).
 
-   > **[Screenshot S15]** The Controls dock, with Start Streaming highlighted.
+   <img src="images/s7-controls-dock.png" width="420" alt="The Controls dock: Start Streaming, Start Recording, Start Virtual Camera">
 
 4. Open **YouTube Studio** (TODO: link and login) and check the stream preview there.
 
@@ -133,7 +144,7 @@ Click a scene in the **Scenes** list. It goes **live straight away**: viewers se
 
 A preset scene moves the camera while it is live, so **viewers see the camera move**. TODO: how to keep this from being distracting (for example, waiting for a pause, or which presets are close enough together to move smoothly).
 
-> **[Screenshot S18]** The Scenes list, with a scene picked and showing in the main picture.
+<img src="images/s18-scenes-list.png" width="240" alt="The Scenes list, with Full Room - P3 picked">
 
 ### The scenes
 
@@ -143,8 +154,8 @@ A preset scene moves the camera while it is live, so **viewers see the camera mo
 - **Blackmagic** (Independence stake broadcast only) shows whatever the ATEM Mini is switched to, such as the rostrum HDMI or video from the work room.
 - **Lower Thirds** scenes (stake broadcasts only) show lyrics and speaker names from FreeShow. They need the **Downstream Keyer** dock (open it from the **Docks** menu). TODO: whether these are used, and how.
 
-> **[Screenshot S19]** The PTZ Controls dock.
->
+<img src="images/s19-ptz-controls.png" width="420" alt="The PTZ Controls dock: the arrows, zoom, the presets and the camera">
+
 > **[Screenshot S20]** The Sacrament scene live.
 
 ### A typical meeting
@@ -204,7 +215,21 @@ TODO: when to end (for example, after the closing prayer), and what to show befo
 >
 > **[Screenshot S25]** YouTube Studio after the stream ends, if anything needs doing there.
 
-Then close OBS. TODO: turning off the cameras, putting away the equipment, shutting down the laptop.
+### Turn off the cameras
+
+1. **Close OBS first.** Camera Power won't turn a camera off while OBS is open, because the stream would lose its picture. If you try, it says so:
+
+   <img src="images/cp5-close-obs-first.png" width="480" alt="Close OBS first: OBS is open, so PTZ Camera can't be turned off from here">
+
+2. **Click Camera Power in the dock**, then **Turn off** (in Independence, **Turn all off**). It asks first; click **Turn off** again:
+
+   <img src="images/cp4-turn-off-confirm.png" width="480" alt="Turn off PTZ Camera? Cancel or Turn off">
+
+3. The window says **Going into standby…** for a few seconds, then **Standby (off)**, and the dock icon turns **red**.
+
+   <img src="images/cp6-camera-power-turning-off.png" width="360" alt="Camera Power while the camera goes into standby"> <img src="images/cp1b-icon-off.png" width="70" alt="The Camera Power dock icon, red: off">
+
+TODO: putting away the equipment, shutting down the laptop.
 
 ## If something goes wrong
 
@@ -252,13 +277,20 @@ TODO: who to contact when something isn't working.
 
 | # | Shot | Section | Where |
 |---|---|---|---|
-| S1 | OBS window just opened | 1.1 | VM |
-| S2 | Scene Collection menu open, right one ticked | 1.2 | VM |
-| S3 | PTZ Controls dock: right-click menu, Power on | 1.3a | VM |
-| S4 | Back on Full Room - P3 after the camera check | 1.3b | Sunday |
+| S0 | The desktop after login, with the dock | Before the broadcast 2 | **Done** (`s0-desktop.png`) |
+| S1 | OBS window just opened | 1.1 | **Done** (`s1-obs-opened.png`) |
+| S2 | Scene collection in the OBS title bar | 1.2 | **Done** (`s2-title-bar.png`) |
+| S3 | PTZ Controls right-click menu (Power On / Power Off) | 1.3A another way | **Done** (`s3-ptz-right-click-menu.png`) |
+| CP1 | Camera Power window: standby, Turn on | 1.3A | **Done** (`cp1-camera-power-standby.png`) |
+| CP2 | Camera Power window: Turning on… | 1.3A | **Done** (`cp2-camera-power-turning-on.png`) |
+| CP3 | Camera Power window: On, green dock icon | 1.3A | **Done** (`cp3-camera-power-on.png`) |
+| CP4 | Turn-off confirmation | 4 | **Done** (`cp4-turn-off-confirm.png`) |
+| CP5 | Close OBS first | 4 | **Done** (`cp5-close-obs-first.png`) |
+| CP6 | Camera Power: going into standby | 4 | **Done** (`cp6-camera-power-turning-off.png`) |
+| S4 | Back on Full Room - P3 after the camera check | 1.3b | **Done** (`s4-full-room.png`) |
 | S5 | Capture source properties, Device list open | No camera picture | Independence |
 | S6 | Audio Mixer, USB Audio at a good level | 1.4 | Sunday |
-| S7 | Controls dock: Start Virtual Camera | Zoom 1 | VM |
+| S7 | Controls dock: Start Virtual Camera | Zoom 1 | **Done** (`s7-controls-dock.png`) |
 | S8 | Finding and joining the meeting | Zoom 2 | Sunday |
 | S9 | Zoom camera menu: OBS Virtual Camera | Zoom 3 | VM |
 | S10 | Zoom audio settings: Microphone and Speaker | Zoom 4 | VM |
@@ -266,11 +298,11 @@ TODO: who to contact when something isn't working.
 | S12 | Zoom showing the OBS picture | Zoom check | Sunday |
 | S13 | OBS Settings > Stream | YouTube 1 | Sunday |
 | S14 | YouTube Studio: live event setup | YouTube 2 | Sunday |
-| S15 | Controls dock: Start Streaming | YouTube 3 | VM |
+| S15 | Controls dock: Start Streaming | YouTube 3 | **Done** (`s7-controls-dock.png`) |
 | S16 | OBS status bar while streaming | YouTube check | Sunday |
 | S17 | YouTube Studio: stream preview and Go Live | YouTube check | Sunday |
-| S18 | Scenes list, a scene picked and live | 3 | VM |
-| S19 | PTZ Controls dock | 3 | VM |
+| S18 | Scenes list, a scene picked and live | 3 | **Done** (`s18-scenes-list.png`) |
+| S19 | PTZ Controls dock | 3 | **Done** (`s19-ptz-controls.png`) |
 | S20 | Sacrament scene live | 3 | VM |
 | S21 | Control laptop's OBS with the LIVE outline | 3 | Independence |
 | S22 | OBS Blade: connection screen | OBS Blade | Sunday (phone or tablet) |
