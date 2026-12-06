@@ -63,6 +63,7 @@ The icon has one square per camera. With two cameras (Independence), the left sq
 | Grey, dots | Not checked yet |
 
 * It finds the cameras by itself: one in Alkire and Quail, two in Independence. If only one shows up in Independence, House Left (192.168.111.246) isn't answering; the window says so.
+* **Turning a camera off:** the app asks first, and refuses while OBS is open (the stream would lose its picture). Close OBS, then turn the camera off.
 * The icon updates about 5 to 10 seconds after a camera changes. It keeps updating while the window is closed: Camera Power starts at login and runs in the background.
 * **Camera addresses**, at the bottom of the window, lists where each camera should be on the network. The addresses are in `tools/camera-power/cameras.json`.
 

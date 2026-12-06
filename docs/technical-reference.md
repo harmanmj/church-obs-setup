@@ -166,7 +166,10 @@ command to do it. Collections that aren't in the repo (made in OBS, or retired o
 puts them in standby, and keeps a dock icon showing each camera's power.
 
 - **Talking to the cameras:** VISCA over TCP, port 5678, straight to the camera (OBS isn't used): the power inquiry
-  `81 09 04 00 FF`, on `81 01 04 00 02 FF` and standby `81 01 04 00 03 FF`. The code comes from the earlier
+  `81 09 04 00 FF`, on `81 01 04 00 02 FF` and standby `81 01 04 00 03 FF`. The Quail camera never answers the
+  inquiry with "standby": in standby it answers VISCA error 41 (command not executable), so that error counts as
+  standby. After Turn on it is off the network for about 13 seconds and silent for about 12 more before it answers
+  "on" (about 33 seconds in all); the turning-on state covers that. The code comes from the earlier
   camera-status script (branch `camera-status-archive`). It checks every 5 seconds (every 2 while a camera is
   changing), every address at once, each with its own short connection. OBS's obs-ptz keeps its own connection open at the same time;
   tested side by side with a simulated camera, preset recalls from OBS and power commands from the app both went
@@ -183,6 +186,8 @@ puts them in standby, and keeps a dock icon showing each camera's power.
   state), didn't change (still not in the requested state after 120 seconds; cleared by the next command, or when the
   camera gets there), no answer, power error (the camera's own `0x04` answer) and not checked yet. A power change
   made some other way (OBS's PTZ menu, the remote) shows as a straight change, without the turning-on state.
+- **Turning off:** refused while OBS is open (a process named `obs`), for the window and the `standby` action alike,
+  and the window asks for confirmation first.
 - **The dock icon:** GNOME's dock shows the icon of the app's entry,
   `~/.local/share/applications/church.obs.CameraPower.desktop`. On each change of look the app writes an SVG to
   `~/.local/share/church-camera-power/icons/` (named after the states and a fingerprint of the picture) and points
