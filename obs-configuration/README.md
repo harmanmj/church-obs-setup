@@ -28,8 +28,15 @@ One camera, at 192.168.111.245. Its video comes into OBS over NDI. Audio Comes i
 - Multiview: Pulpit - P0 and Sacrament.
 
 **Stake Meeting - Alkire and Quail Building**
-- Scenes: Camera, P0 to P8, Sacrament, Lower Thirds - Lyrics, Lower Thirds - Speakers, Lower Thirds - Camera.
-- Multiview: Camera, Sacrament and the three Lower Thirds.
+- Two cameras: the mounted camera above (its scenes are Mounted Camera and P0 to P8) and a **movable** PTZ camera on a stand, placed wherever the meeting needs it.
+- Scenes: Mounted Camera, Movable Camera, P0 to P8, Sacrament, Lower Thirds - Lyrics, Lower Thirds - Speakers, Lower Thirds - Camera.
+- **Movable Camera** shows the movable camera, steered with the PTZ Controls dock. It has no preset scenes, because the camera points somewhere different each time it's moved.
+- Multiview: Mounted Camera, Movable Camera, Sacrament and the three Lower Thirds.
+- Both cameras' NDI sources have **Timeout: Clear/reset the last received content (3sec)**, so a camera in standby shows black instead of its last picture.
+
+**Setting up the movable camera** (once per computer; a collections update keeps both choices):
+1. Double-click **Movable Camera - NDI** (in the Movable Camera scene) and pick the camera under **Source name**.
+2. In the PTZ Controls dock, select **Movable PTZ Camera**, open its settings (the gear) and type the camera's IP address. If the camera gets its address by DHCP and it changes, type the new one here.
 
 ## Independence Building (Stake Center)
 
