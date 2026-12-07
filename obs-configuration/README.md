@@ -6,7 +6,7 @@ This folder holds every OBS scene collection, one folder each, and the OBS windo
 |---|---|---|----|
 | 1 | `sacrament-alkire-and-quail` | Sacrament - Alkire and Quail Building | Weekly sacrament meetings |
 | 2 | `sacrament-independence` | Sacrament - Independence Building | Weekly sacrament meetings |
-| 3 | `stake-meeting-alkire-and-quail` | Stake Meeting - Alkire and Quail Building | Stake broadcasts, run on its own |
+| 3 | `stake-meeting-alkire-and-quail-single-camera` | Stake Meeting - Alkire and Quail Building - Single Camera | Stake broadcasts, run on its own |
 | 4 | `stake-meeting-alkire-and-quail-two-cameras` | Stake Meeting - Alkire and Quail Building - Two Cameras | Stake broadcasts with a second, movable camera |
 | 5 | `stake-meeting-independence` | Stake Meeting - Independence Building | Stake broadcasts, with the control laptop |
 | 6 | `stake-meeting-independence-control` | Stake Meeting - Independence Building - Control | The control laptop at a stake broadcast. Used in collaboration with the stake-meeting-independece scene collection to control the cameras |
@@ -28,13 +28,14 @@ One camera, at 192.168.111.245. Its video comes into OBS over NDI. Audio Comes i
 - Scenes: P0 to P8, Sacrament.
 - Multiview: Pulpit - P0 and Sacrament.
 
-**Stake Meeting - Alkire and Quail Building**
+**Stake Meeting - Alkire and Quail Building - Single Camera**
 - Scenes: Camera, P0 to P8, Sacrament, Lower Thirds - Lyrics, Lower Thirds - Speakers, Lower Thirds - Camera.
 - Multiview: Camera, Sacrament and the three Lower Thirds.
+- This collection used to be called **Stake Meeting - Alkire and Quail Building** (folder `stake-meeting-alkire-and-quail`). Computers set up before the rename still list the old one in OBS as well; it is safe to remove it (**Scene Collection** menu, open the old one, then **Remove**).
 
 **Stake Meeting - Alkire and Quail Building - Two Cameras**
 For a stake meeting with a second, **movable** PTZ camera on a stand, placed wherever the meeting needs it, as well as the mounted camera.
-- Scenes: Mounted Camera, Movable Camera, P0 to P8, Sacrament, Lower Thirds - Lyrics, Lower Thirds - Speakers, Lower Thirds - Camera. Mounted Camera is the one-camera collection's Camera scene; the P0 to P8 presets and Lower Thirds - Camera use the mounted camera.
+- Scenes: Mounted Camera, Movable Camera, P0 to P8, Sacrament, Lower Thirds - Lyrics, Lower Thirds - Speakers, Lower Thirds - Camera. Mounted Camera is the Single Camera collection's Camera scene; the P0 to P8 presets and Lower Thirds - Camera use the mounted camera.
 - **Movable Camera** shows the movable camera, steered with the PTZ Controls dock. It has no preset scenes, because the camera points somewhere different each time it's moved.
 - Multiview: Mounted Camera, Movable Camera, Sacrament and the three Lower Thirds.
 - Both cameras' NDI sources have **Timeout: Clear/reset the last received content (3sec)**, so a camera in standby shows black instead of its last picture.
