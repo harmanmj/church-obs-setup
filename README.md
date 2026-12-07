@@ -19,6 +19,7 @@ those back to the `@HOME@` and `@AUDIO_DEVICE@` placeholders the current collect
 | `dual-camera/` | The general two-camera collection (Independence) that Stake Conference was based on | 2026-11-06 |
 | `alkire-and-quail/` | The Alkire and Quail collection before the November split into Sacrament and Stake Meeting collections | 2026-11-15 |
 | `independence-building/` | The Independence collection before the November split (see its README) | 2026-11-15 |
+| `stake-meeting-independence-control/` | The Independence control laptop: watched and steered both cameras from the main OBS over its WebSocket; retired 2026-12-06 (see its README) | 2026-11-17 |
 
 They were retired when `main` moved to the five current collections (Sacrament and Stake Meeting for each
 building, plus the Independence control collection) in November 2026.
