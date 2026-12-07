@@ -387,46 +387,7 @@
                 "ndi_fix_alpha_blending": false,
                 "ndi_source_name": "UHD CAMERA (NDI HX3, 192.168.111.245)",
                 "ndi_behavior": 0,
-                "web_control_url": "http://192.168.111.245/",
-                "ndi_behavior_timeout": 0
-            },
-            "mixers": 0,
-            "sync": 0,
-            "flags": 0,
-            "volume": 1.0,
-            "balance": 0.5,
-            "enabled": true,
-            "muted": false,
-            "push-to-mute": false,
-            "push-to-mute-delay": 0,
-            "push-to-talk": false,
-            "push-to-talk-delay": 0,
-            "hotkeys": {
-                "libobs.mute": [],
-                "libobs.unmute": [],
-                "libobs.monitor-on": [],
-                "libobs.monitor-off": [],
-                "libobs.push-to-mute": [],
-                "libobs.push-to-talk": []
-            },
-            "deinterlace_mode": 0,
-            "deinterlace_field_order": 0,
-            "monitoring_type": 0,
-            "monitoring_enabled": false,
-            "private_settings": {}
-        },
-        {
-            "prev_ver": 553648128,
-            "name": "Movable Camera - NDI",
-            "uuid": "094f82f5-1c4a-4aa1-83a8-5e9f8dbe0c20",
-            "id": "ndi_source",
-            "versioned_id": "ndi_source",
-            "settings": {
-                "ndi_fix_alpha_blending": false,
-                "ndi_source_name": "",
-                "ndi_behavior": 0,
-                "web_control_url": "",
-                "ndi_behavior_timeout": 0
+                "web_control_url": "http://192.168.111.245/"
             },
             "mixers": 0,
             "sync": 0,
@@ -574,88 +535,6 @@
                                 "id": "camera:8"
                             }
                         ],
-                        "visca_pan_range": 5120,
-                        "visca_tilt_range": 1280,
-                        "visca_zoom_range": 31424,
-                        "visca_focus_far": 4096,
-                        "visca_focus_near": 61440
-                    },
-                    "mixers": 0,
-                    "sync": 0,
-                    "flags": 0,
-                    "volume": 1.0,
-                    "balance": 0.5,
-                    "enabled": true,
-                    "muted": false,
-                    "push-to-mute": false,
-                    "push-to-mute-delay": 0,
-                    "push-to-talk": false,
-                    "push-to-talk-delay": 0,
-                    "hotkeys": {},
-                    "deinterlace_mode": 0,
-                    "deinterlace_field_order": 0,
-                    "monitoring_type": 0,
-                    "monitoring_enabled": false,
-                    "private_settings": {}
-                }
-            ]
-        },
-        {
-            "prev_ver": 553648128,
-            "name": "Movable PTZ Camera",
-            "uuid": "5aba0bb4-9f55-457b-a635-66726d85c7e3",
-            "id": "color_source",
-            "versioned_id": "color_source_v3",
-            "settings": {
-                "color": 4280295456,
-                "width": 1920,
-                "height": 1080
-            },
-            "mixers": 0,
-            "sync": 0,
-            "flags": 0,
-            "volume": 1.0,
-            "balance": 0.5,
-            "enabled": true,
-            "muted": false,
-            "push-to-mute": false,
-            "push-to-mute-delay": 0,
-            "push-to-talk": false,
-            "push-to-talk-delay": 0,
-            "hotkeys": {},
-            "deinterlace_mode": 0,
-            "deinterlace_field_order": 0,
-            "monitoring_type": 0,
-            "monitoring_enabled": false,
-            "private_settings": {},
-            "filters": [
-                {
-                    "prev_ver": 553648128,
-                    "name": "VISCA PTZ Control",
-                    "uuid": "ff7b5f6d-74db-4c9c-8569-4c165705d575",
-                    "id": "ca.secretlab.obs-ptz.visca",
-                    "versioned_id": "ca.secretlab.obs-ptz.visca",
-                    "settings": {
-                        "presets": [],
-                        "host": "",
-                        "port": 5678,
-                        "type": "visca-over-tcp",
-                        "pantilt_speed_max": 1.0,
-                        "zoom_speed_max": 1.0,
-                        "focus_speed_max": 1.0,
-                        "pan_invert": false,
-                        "tilt_invert": false,
-                        "zoom_invert": false,
-                        "focus_invert": false,
-                        "preset_max": 16,
-                        "visca_pan_speed_max": 10,
-                        "visca_tilt_speed_max": 10,
-                        "visca_zoom_speed_max": 7,
-                        "visca_focus_speed_max": 7,
-                        "protocol_trace": false,
-                        "power_on_at_startup": false,
-                        "power_off_at_shutdown": false,
-                        "preset_order": [],
                         "visca_pan_range": 5120,
                         "visca_tilt_range": 1280,
                         "visca_zoom_range": 31424,
@@ -3290,7 +3169,7 @@
         },
         {
             "prev_ver": 553648128,
-            "name": "Mounted Camera",
+            "name": "Camera",
             "uuid": "106421f3-fa5d-4cb2-8f0a-1d89e322fc46",
             "id": "scene",
             "versioned_id": "scene",
@@ -3411,210 +3290,6 @@
                     {
                         "name": "PTZ Camera",
                         "source_uuid": "98d297e9-75b1-423d-89ee-f784394b5090",
-                        "visible": false,
-                        "locked": false,
-                        "rot": 0.0,
-                        "scale_ref": {
-                            "x": 1920.0,
-                            "y": 1080.0
-                        },
-                        "align": 5,
-                        "bounds_type": 0,
-                        "bounds_align": 0,
-                        "bounds_crop": false,
-                        "crop_left": 0,
-                        "crop_top": 0,
-                        "crop_right": 0,
-                        "crop_bottom": 0,
-                        "id": 3,
-                        "group_item_backup": false,
-                        "pos": {
-                            "x": 0.0,
-                            "y": 0.0
-                        },
-                        "pos_rel": {
-                            "x": -1.7777777910232544,
-                            "y": -1.0
-                        },
-                        "scale": {
-                            "x": 1.0,
-                            "y": 1.0
-                        },
-                        "scale_rel": {
-                            "x": 1.0,
-                            "y": 1.0
-                        },
-                        "bounds": {
-                            "x": 0.0,
-                            "y": 0.0
-                        },
-                        "bounds_rel": {
-                            "x": 0.0,
-                            "y": 0.0
-                        },
-                        "scale_filter": "disable",
-                        "blend_method": "default",
-                        "blend_type": "normal",
-                        "show_transition": {
-                            "duration": 300
-                        },
-                        "hide_transition": {
-                            "duration": 300
-                        },
-                        "private_settings": {}
-                    }
-                ]
-            },
-            "mixers": 0,
-            "sync": 0,
-            "flags": 0,
-            "volume": 1.0,
-            "balance": 0.5,
-            "enabled": true,
-            "muted": false,
-            "push-to-mute": false,
-            "push-to-mute-delay": 0,
-            "push-to-talk": false,
-            "push-to-talk-delay": 0,
-            "hotkeys": {
-                "OBSBasic.SelectScene": [],
-                "libobs.show_scene_item.1": [],
-                "libobs.hide_scene_item.1": [],
-                "libobs.show_scene_item.2": [],
-                "libobs.hide_scene_item.2": [],
-                "libobs.show_scene_item.3": [],
-                "libobs.hide_scene_item.3": []
-            },
-            "deinterlace_mode": 0,
-            "deinterlace_field_order": 0,
-            "monitoring_type": 0,
-            "monitoring_enabled": false,
-            "canvas_uuid": "6c69626f-6273-4c00-9d88-c5136d61696e",
-            "private_settings": {}
-        },
-        {
-            "prev_ver": 553648128,
-            "name": "Movable Camera",
-            "uuid": "f40a601d-21d1-4c07-a4c1-4af78d94a67c",
-            "id": "scene",
-            "versioned_id": "scene",
-            "settings": {
-                "custom_size": false,
-                "id_counter": 3,
-                "items": [
-                    {
-                        "name": "Movable Camera - NDI",
-                        "source_uuid": "094f82f5-1c4a-4aa1-83a8-5e9f8dbe0c20",
-                        "visible": true,
-                        "locked": false,
-                        "rot": 0.0,
-                        "scale_ref": {
-                            "x": 1920.0,
-                            "y": 1080.0
-                        },
-                        "align": 5,
-                        "bounds_type": 2,
-                        "bounds_align": 0,
-                        "bounds_crop": false,
-                        "crop_left": 0,
-                        "crop_top": 0,
-                        "crop_right": 0,
-                        "crop_bottom": 0,
-                        "id": 1,
-                        "group_item_backup": false,
-                        "pos": {
-                            "x": 0.0,
-                            "y": 0.0
-                        },
-                        "pos_rel": {
-                            "x": -1.7777777910232544,
-                            "y": -1.0
-                        },
-                        "scale": {
-                            "x": 1.0,
-                            "y": 1.0
-                        },
-                        "scale_rel": {
-                            "x": 1.0,
-                            "y": 1.0
-                        },
-                        "bounds": {
-                            "x": 1920.0,
-                            "y": 1080.0
-                        },
-                        "bounds_rel": {
-                            "x": 3.555555582046509,
-                            "y": 2.0
-                        },
-                        "scale_filter": "disable",
-                        "blend_method": "default",
-                        "blend_type": "normal",
-                        "show_transition": {
-                            "duration": 300
-                        },
-                        "hide_transition": {
-                            "duration": 300
-                        },
-                        "private_settings": {}
-                    },
-                    {
-                        "name": "USB Audio",
-                        "source_uuid": "78adae18-09c5-4bdb-b46f-7180be524275",
-                        "visible": true,
-                        "locked": false,
-                        "rot": 0.0,
-                        "scale_ref": {
-                            "x": 1920.0,
-                            "y": 1080.0
-                        },
-                        "align": 5,
-                        "bounds_type": 0,
-                        "bounds_align": 0,
-                        "bounds_crop": false,
-                        "crop_left": 0,
-                        "crop_top": 0,
-                        "crop_right": 0,
-                        "crop_bottom": 0,
-                        "id": 2,
-                        "group_item_backup": false,
-                        "pos": {
-                            "x": 0.0,
-                            "y": 0.0
-                        },
-                        "pos_rel": {
-                            "x": -1.7777777910232544,
-                            "y": -1.0
-                        },
-                        "scale": {
-                            "x": 1.0,
-                            "y": 1.0
-                        },
-                        "scale_rel": {
-                            "x": 1.0,
-                            "y": 1.0
-                        },
-                        "bounds": {
-                            "x": 0.0,
-                            "y": 0.0
-                        },
-                        "bounds_rel": {
-                            "x": 0.0,
-                            "y": 0.0
-                        },
-                        "scale_filter": "disable",
-                        "blend_method": "default",
-                        "blend_type": "normal",
-                        "show_transition": {
-                            "duration": 300
-                        },
-                        "hide_transition": {
-                            "duration": 300
-                        },
-                        "private_settings": {}
-                    },
-                    {
-                        "name": "Movable PTZ Camera",
-                        "source_uuid": "5aba0bb4-9f55-457b-a635-66726d85c7e3",
                         "visible": false,
                         "locked": false,
                         "rot": 0.0,
@@ -4148,7 +3823,7 @@
                 "custom_size": false,
                 "items": [
                     {
-                        "name": "Mounted Camera",
+                        "name": "Camera",
                         "source_uuid": "106421f3-fa5d-4cb2-8f0a-1d89e322fc46",
                         "visible": true,
                         "locked": false,
@@ -4233,10 +3908,7 @@
     "groups": [],
     "scene_order": [
         {
-            "name": "Mounted Camera"
-        },
-        {
-            "name": "Movable Camera"
+            "name": "Camera"
         },
         {
             "name": "Pulpit - P0"
@@ -4414,9 +4086,6 @@
         "ptz_camera_order": [
             {
                 "uuid": "1200bad1-6c44-4381-b504-19b41a1b50c6"
-            },
-            {
-                "uuid": "ff7b5f6d-74db-4c9c-8569-4c165705d575"
             }
         ]
     },

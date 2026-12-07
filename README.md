@@ -33,14 +33,15 @@ Setup scripts and OBS configuration for broadcasting church meetings over Zoom o
 
 ## Scene collections
 
-The setup installs all five collections. The setup asks which one OBS opens on, and any of them can be opened
+The setup installs all six collections. The setup asks which one OBS opens on, and any of them can be opened
 later from OBS's **Scene Collection** menu.
 
 | Collection (name in OBS) | Building | For |
 |---|---|---|
 | Sacrament - Alkire and Quail Building | Alkire and Quail: one PTZ camera, video over NDI | Weekly sacrament meetings: the P0 to P8 preset scenes and Sacrament |
 | Sacrament - Independence Building | Independence: two PTZ cameras, video over USB capture devices from the video rack | Weekly sacrament meetings: Left and Right P0 to P8 and Sacrament |
-| Stake Meeting - Alkire and Quail Building | Alkire and Quail | Stake broadcasts, run on its own: adds Mounted Camera and Movable Camera scenes (a second, movable PTZ camera) and the lower thirds |
+| Stake Meeting - Alkire and Quail Building | Alkire and Quail | Stake broadcasts, run on its own: adds a Camera scene and the lower thirds |
+| Stake Meeting - Alkire and Quail Building - Two Cameras | Alkire and Quail, plus a movable PTZ camera on a stand (NDI) | Stake broadcasts with a second camera: the same scenes, with Mounted Camera and Movable Camera in place of Camera |
 | Stake Meeting - Independence Building | Independence | Stake broadcasts, as the main OBS: Left and Right Camera, Pulpit and Full Room, Sacrament, Blackmagic and the lower thirds Control Laptop highly recomended (see next scene collection) |
 | Stake Meeting - Independence Building - Control | Independence | A second laptop at stake broadcasts: shows both cameras from the main OBS and steers them |
 

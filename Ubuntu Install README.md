@@ -5,8 +5,9 @@
     1) sacrament-alkire-and-quail (Sacrament - Alkire and Quail Building)
     2) sacrament-independence (Sacrament - Independence Building)
     3) stake-meeting-alkire-and-quail (Stake Meeting - Alkire and Quail Building)
-    4) stake-meeting-independence (Stake Meeting - Independence Building)
-    5) stake-meeting-independence-control (Stake Meeting - Independence Building - Control)
+    4) stake-meeting-alkire-and-quail-two-cameras (Stake Meeting - Alkire and Quail Building - Two Cameras)
+    5) stake-meeting-independence (Stake Meeting - Independence Building)
+    6) stake-meeting-independence-control (Stake Meeting - Independence Building - Control)
   Any of them can be opened later from OBS's Scene Collection menu.
 
   What is in each collection, which building and meeting it is for, and how to set up the cameras and the control laptop are all in the **[OBS Configuration guide](obs-configuration/README.md)**.

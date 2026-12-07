@@ -7,8 +7,9 @@ This folder holds every OBS scene collection, one folder each, and the OBS windo
 | 1 | `sacrament-alkire-and-quail` | Sacrament - Alkire and Quail Building | Weekly sacrament meetings |
 | 2 | `sacrament-independence` | Sacrament - Independence Building | Weekly sacrament meetings |
 | 3 | `stake-meeting-alkire-and-quail` | Stake Meeting - Alkire and Quail Building | Stake broadcasts, run on its own |
-| 4 | `stake-meeting-independence` | Stake Meeting - Independence Building | Stake broadcasts, with the control laptop |
-| 5 | `stake-meeting-independence-control` | Stake Meeting - Independence Building - Control | The control laptop at a stake broadcast. Used in collaboration with the stake-meeting-independece scene collection to control the cameras |
+| 4 | `stake-meeting-alkire-and-quail-two-cameras` | Stake Meeting - Alkire and Quail Building - Two Cameras | Stake broadcasts with a second, movable camera |
+| 5 | `stake-meeting-independence` | Stake Meeting - Independence Building | Stake broadcasts, with the control laptop |
+| 6 | `stake-meeting-independence-control` | Stake Meeting - Independence Building - Control | The control laptop at a stake broadcast. Used in collaboration with the stake-meeting-independece scene collection to control the cameras |
 
 Any of them can be opened later from OBS's **Scene Collection** menu. The Sacrament and Stake Meeting collections open on Full Room - P3 (Left Full Room - P3 in Independence).
 
@@ -28,15 +29,19 @@ One camera, at 192.168.111.245. Its video comes into OBS over NDI. Audio Comes i
 - Multiview: Pulpit - P0 and Sacrament.
 
 **Stake Meeting - Alkire and Quail Building**
-- Two cameras: the mounted camera above (its scenes are Mounted Camera and P0 to P8) and a **movable** PTZ camera on a stand, placed wherever the meeting needs it.
-- Scenes: Mounted Camera, Movable Camera, P0 to P8, Sacrament, Lower Thirds - Lyrics, Lower Thirds - Speakers, Lower Thirds - Camera.
+- Scenes: Camera, P0 to P8, Sacrament, Lower Thirds - Lyrics, Lower Thirds - Speakers, Lower Thirds - Camera.
+- Multiview: Camera, Sacrament and the three Lower Thirds.
+
+**Stake Meeting - Alkire and Quail Building - Two Cameras**
+For a stake meeting with a second, **movable** PTZ camera on a stand, placed wherever the meeting needs it, as well as the mounted camera.
+- Scenes: Mounted Camera, Movable Camera, P0 to P8, Sacrament, Lower Thirds - Lyrics, Lower Thirds - Speakers, Lower Thirds - Camera. Mounted Camera is the one-camera collection's Camera scene; the P0 to P8 presets and Lower Thirds - Camera use the mounted camera.
 - **Movable Camera** shows the movable camera, steered with the PTZ Controls dock. It has no preset scenes, because the camera points somewhere different each time it's moved.
 - Multiview: Mounted Camera, Movable Camera, Sacrament and the three Lower Thirds.
 - Both cameras' NDI sources have **Timeout: Clear/reset the last received content (3sec)**, so a camera in standby shows black instead of its last picture.
 
 **Setting up the movable camera** (once per computer; a collections update keeps both choices):
 1. Double-click **Movable Camera - NDI** (in the Movable Camera scene) and pick the camera under **Source name**.
-2. In the PTZ Controls dock, select **Movable PTZ Camera**, open its settings (the gear) and type the camera's IP address. If the camera gets its address by DHCP and it changes, type the new one here.
+2. In the PTZ Controls dock, select **Movable PTZ Camera**, open its settings (the gear) and type the camera's IP address. Give the camera a fixed address (or a DHCP reservation) if you can; if its address changes, type the new one here.
 
 ## Independence Building (Stake Center)
 
