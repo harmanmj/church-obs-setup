@@ -187,11 +187,22 @@ A preset scene moves the camera while it is live, so **viewers see the camera mo
 
 <img src="images/s18-scenes-list.png" width="240" alt="The Scenes list, with Full Room - P3 picked">
 
-### The scenes
+### Camera Presets and Scenes
+   >Preset Scenes trigger the camera to move to the preset assigned to a scene. The Independence Building has a left and a right for each scene listed. The Sacrament scene is designed to comply with the General Handbook, by not transmitting the Camera video or system audio. This scene shows a picutre of Jesus Christ with an instrumental music playlist of scarament hymns in place of the camera and microphone audio
 
+| #Preset Number | Camera Preset Name <br> Listed in PTZ Control only | OBS Scene Name|
+| :-: |:-:|:-:|
+|0|Pulpit - P0|
+|1|Chorister - P1|Chorister - P1|
+|2|Rostrum - P2|Rostrum - P2|
+|3|Full Room - P3|Full Room - P3|
+|4|Piano - P4|Piano - P4|
+|5|Speaker Close-up - P5|Speaker Close-up - P5|
+|6|Piano and Pulpit - P6|Piano and Pulpit - P6|
+|7|Organ - P7|Organ - P7|
+|8|Choir - P8|Choir - P8|
+|NONE|NONE|Sacrament|
 
-- **Preset scenes** move the camera to a saved shot: **Pulpit - P0**, **Chorister - P1**, **Rostrum - P2**, **Full Room - P3**, **Piano - P4**, **Speaker Close-up - P5**, **Piano and Pulpit - P6**, **Organ - P7**, **Choir - P8**. In Independence, each one comes in a **Left** and a **Right** version, one for each camera.
-- **Sacrament** shows the sacrament picture with music, and turns the microphone off. Changing back to any camera scene turns the microphone on again.
 
 <img src="images/s19-ptz-controls.png" width="420" alt="The PTZ Controls dock: the arrows, zoom, the presets and the camera">
 
@@ -199,7 +210,7 @@ A preset scene moves the camera while it is live, so **viewers see the camera mo
 
 ### What's in a camera scene
 
-Click a preset scene and look at the **Sources** list. Every camera scene has the same four sources:
+Every camera scene has the same four sources:
 
 - **PTZ Camera** (in Independence, **PTZ House Left** or **PTZ House Right**): greyed out with a crossed-out eye. It's hidden on purpose; leave it that way.
 - **USB Audio**: the sound from the pulpit.
@@ -212,7 +223,7 @@ Don't change these during a meeting. The troubleshooting below says when to open
 
 ### Independence: two cameras
 
-Independence has two cameras, so **Sacrament - Independence Building** has **twice the preset scenes**: each one comes as a **Left** and a **Right** version, one for each camera (as seen from the pews). Pick the version for the camera you want: **Left Pulpit - P0** moves and shows the House Left camera, **Right Pulpit - P0** the House Right camera. **Sacrament** is the same as in the other buildings.
+Independence has two cameras, so **Sacrament - Independence Building** has **twice the preset scenes**: each one comes as a **Left** and a **Right** version, one for each camera (as seen from the pews). Pick the version for the camera you want: **Left Pulpit - P0** moves and shows the House Left camera, **Right Pulpit - P0** the House Right camera. **Sacrament** is not duplicated and works the same as in the other buildings.
 
 <img src="images/ind-scenes-list.png" width="240" alt="The Independence Scenes list: Left and Right versions of every preset, P0 to P8, then Sacrament">
 
@@ -235,8 +246,6 @@ It runs on the **operator's own phone**. It's free; install it once:
 
 - **iPhone or iPad:** [OBS Blade on the App Store](https://apps.apple.com/app/obs-blade/id1523915884)
 - **Android:** [OBS Blade on Google Play](https://play.google.com/store/apps/details?id=com.kounex.obsBlade)
-
-The first time, add a connection for each building's laptop (below). After that, it's saved on your phone.
 
 ### First time: add the laptop
 
@@ -267,7 +276,7 @@ Do this once for each building's laptop. Your phone must already be on **Lehi** 
 
 1. Make sure OBS is open on the laptop.
 2. Put your phone on the building's **Lehi** or **Liahona** Wi-Fi.
-   > ⚠ **Quail:** the Wi-Fi doesn't reach the chapel reliably, so OBS Blade isn't a stable option there yet. Change scenes on the laptop instead.
+   > ⚠ **Quail:** the Wi-Fi doesn't reach the chapel **reliably**, so OBS Blade isn't a stable option there yet. Change scenes on the laptop instead.
 3. Open **OBS Blade**. Under **Saved Connections**, find the one for this laptop (for example **Quail Broadcast**). When it says **Online**, tap **Connect**. (Swipe sideways if there is more than one saved connection.)
 
    <img src="images/blade3-connect.png" width="300" alt="OBS Blade home screen: the Quail Broadcast saved connection shows Online, with the Connect button outlined">
@@ -294,7 +303,7 @@ Do this once for each building's laptop. Your phone must already be on **Lehi** 
 
 ## 4. End the stream
 
-TODO: when to end (for example, after the closing prayer), and what to show before ending.
+End the meeting after the closing prayer is over. 
 
 - **Zoom:**
   1. Click **End** (bottom right of the meeting), then **always** click **End webinar for all**. Never pick **Leave webinar**: that leaves the webinar running without you.
