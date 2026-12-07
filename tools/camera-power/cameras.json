@@ -1,0 +1,9 @@
+{
+    "one camera": [
+        { "name": "PTZ Camera", "label": "", "host": "192.168.111.245", "port": 5678 }
+    ],
+    "two cameras": [
+        { "name": "PTZ House Left", "label": "L", "host": "192.168.111.246", "port": 5678 },
+        { "name": "PTZ House Right", "label": "R", "host": "192.168.111.245", "port": 5678 }
+    ]
+}
