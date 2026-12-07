@@ -12,7 +12,7 @@ This folder holds every OBS scene collection, one folder each, and the OBS windo
 
 Any of them can be opened later from OBS's **Scene Collection** menu. The Sacrament and Stake Meeting collections open on Full Room - P3 (Left Full Room - P3 in Independence).
 
-The control laptop's collection (**Stake Meeting - Independence Building - Control**) is no longer installed. It is kept, with its `monitor.html`, on the `scene-collection-archive` branch. Computers set up before then still list it in OBS; it is safe to remove it (**Scene Collection** menu, open it, then **Remove**).
+The control laptop's collection (**Stake Meeting - Independence Building - Control**) is no longer installed. It is kept, with its `monitor.html`, on the [`scene-collection-archive` branch](https://github.com/harmanmj/church-obs-setup/tree/scene-collection-archive/stake-meeting-independence-control) of harmanmj/church-obs-setup. Computers set up before then still list it in OBS; it is safe to remove it (**Scene Collection** menu, open it, then **Remove**).
 
 ## What every collection has
 
