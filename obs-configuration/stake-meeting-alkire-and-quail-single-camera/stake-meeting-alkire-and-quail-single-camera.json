@@ -2,17 +2,17 @@
     "name": "Stake Meeting - Alkire and Quail Building - Single Camera",
     "sources": [
         {
-            "prev_ver": 553648128,
-            "name": "Freeshow Lower Thirds - Lyrics",
-            "uuid": "5a7c3e91-2b4d-4f68-9c1a-7e3d8b0f6a24",
-            "id": "ndi_source",
-            "versioned_id": "ndi_source",
+            "prev_ver": 553648129,
+            "name": "Lower Thirds - Lyrics (Browser)",
+            "uuid": "3b6f2d84-9a51-4c7e-b0d3-6e8f1a2c5d97",
+            "id": "browser_source",
+            "versioned_id": "browser_source",
             "settings": {
-                "ndi_fix_alpha_blending": false,
-                "ndi_source_name": "",
-                "ndi_behavior": 0
+                "url": "http://127.0.0.1:8080/static/lyrics.html",
+                "width": 1920,
+                "height": 1080
             },
-            "mixers": 0,
+            "mixers": 255,
             "sync": 0,
             "flags": 0,
             "volume": 1.0,
@@ -29,7 +29,8 @@
                 "libobs.monitor-on": [],
                 "libobs.monitor-off": [],
                 "libobs.push-to-mute": [],
-                "libobs.push-to-talk": []
+                "libobs.push-to-talk": [],
+                "ObsBrowser.Refresh": []
             },
             "deinterlace_mode": 0,
             "deinterlace_field_order": 0,
@@ -38,17 +39,17 @@
             "private_settings": {}
         },
         {
-            "prev_ver": 553648128,
-            "name": "Freeshow Lower Thirds - Speakers",
-            "uuid": "e8f1b242-b327-4261-b938-939cf23601b3",
-            "id": "ndi_source",
-            "versioned_id": "ndi_source",
+            "prev_ver": 553648129,
+            "name": "Lower Thirds - Speakers (Browser)",
+            "uuid": "0fd3e683-fc71-4d36-981c-992a77dac8e3",
+            "id": "browser_source",
+            "versioned_id": "browser_source",
             "settings": {
-                "ndi_fix_alpha_blending": false,
-                "ndi_source_name": "",
-                "ndi_behavior": 0
+                "url": "http://127.0.0.1:8080/static/speaker.html",
+                "width": 1920,
+                "height": 1080
             },
-            "mixers": 0,
+            "mixers": 255,
             "sync": 0,
             "flags": 0,
             "volume": 1.0,
@@ -65,7 +66,8 @@
                 "libobs.monitor-on": [],
                 "libobs.monitor-off": [],
                 "libobs.push-to-mute": [],
-                "libobs.push-to-talk": []
+                "libobs.push-to-talk": [],
+                "ObsBrowser.Refresh": []
             },
             "deinterlace_mode": 0,
             "deinterlace_field_order": 0,
@@ -3640,11 +3642,11 @@
             "versioned_id": "scene",
             "settings": {
                 "custom_size": false,
-                "id_counter": 1,
+                "id_counter": 2,
                 "items": [
                     {
-                        "name": "Freeshow Lower Thirds - Lyrics",
-                        "source_uuid": "5a7c3e91-2b4d-4f68-9c1a-7e3d8b0f6a24",
+                        "name": "Lower Thirds - Lyrics (Browser)",
+                        "source_uuid": "3b6f2d84-9a51-4c7e-b0d3-6e8f1a2c5d97",
                         "visible": true,
                         "locked": false,
                         "rot": 0.0,
@@ -3660,7 +3662,7 @@
                         "crop_top": 0,
                         "crop_right": 0,
                         "crop_bottom": 0,
-                        "id": 1,
+                        "id": 2,
                         "group_item_backup": false,
                         "pos": {
                             "x": 0.0,
@@ -3690,10 +3692,10 @@
                         "blend_method": "default",
                         "blend_type": "normal",
                         "show_transition": {
-                            "duration": 300
+                            "duration": 0
                         },
                         "hide_transition": {
-                            "duration": 300
+                            "duration": 0
                         },
                         "private_settings": {}
                     }
@@ -3712,8 +3714,8 @@
             "push-to-talk-delay": 0,
             "hotkeys": {
                 "OBSBasic.SelectScene": [],
-                "libobs.show_scene_item.1": [],
-                "libobs.hide_scene_item.1": []
+                "libobs.show_scene_item.2": [],
+                "libobs.hide_scene_item.2": []
             },
             "deinterlace_mode": 0,
             "deinterlace_field_order": 0,
@@ -3730,11 +3732,11 @@
             "versioned_id": "scene",
             "settings": {
                 "custom_size": false,
-                "id_counter": 1,
+                "id_counter": 2,
                 "items": [
                     {
-                        "name": "Freeshow Lower Thirds - Speakers",
-                        "source_uuid": "e8f1b242-b327-4261-b938-939cf23601b3",
+                        "name": "Lower Thirds - Speakers (Browser)",
+                        "source_uuid": "0fd3e683-fc71-4d36-981c-992a77dac8e3",
                         "visible": true,
                         "locked": false,
                         "rot": 0.0,
@@ -3750,7 +3752,7 @@
                         "crop_top": 0,
                         "crop_right": 0,
                         "crop_bottom": 0,
-                        "id": 1,
+                        "id": 2,
                         "group_item_backup": false,
                         "pos": {
                             "x": 0.0,
@@ -3780,10 +3782,10 @@
                         "blend_method": "default",
                         "blend_type": "normal",
                         "show_transition": {
-                            "duration": 300
+                            "duration": 0
                         },
                         "hide_transition": {
-                            "duration": 300
+                            "duration": 0
                         },
                         "private_settings": {}
                     }
@@ -3802,100 +3804,8 @@
             "push-to-talk-delay": 0,
             "hotkeys": {
                 "OBSBasic.SelectScene": [],
-                "libobs.show_scene_item.1": [],
-                "libobs.hide_scene_item.1": []
-            },
-            "deinterlace_mode": 0,
-            "deinterlace_field_order": 0,
-            "monitoring_type": 0,
-            "monitoring_enabled": false,
-            "canvas_uuid": "6c69626f-6273-4c00-9d88-c5136d61696e",
-            "private_settings": {}
-        },
-        {
-            "prev_ver": 553648128,
-            "name": "Lower Thirds - Camera",
-            "uuid": "eea9df92-e100-4729-b2c0-51ec4c0dcd43",
-            "id": "scene",
-            "versioned_id": "scene",
-            "settings": {
-                "id_counter": 4,
-                "custom_size": false,
-                "items": [
-                    {
-                        "name": "Camera",
-                        "source_uuid": "106421f3-fa5d-4cb2-8f0a-1d89e322fc46",
-                        "visible": true,
-                        "locked": false,
-                        "rot": 0.0,
-                        "scale_ref": {
-                            "x": 1920.0,
-                            "y": 1080.0
-                        },
-                        "align": 5,
-                        "bounds_type": 0,
-                        "bounds_align": 0,
-                        "bounds_crop": false,
-                        "crop_left": 0,
-                        "crop_top": 0,
-                        "crop_right": 0,
-                        "crop_bottom": 0,
-                        "id": 3,
-                        "group_item_backup": false,
-                        "pos": {
-                            "x": 1440.0,
-                            "y": 810.0
-                        },
-                        "pos_rel": {
-                            "x": 0.8888888955116272,
-                            "y": 0.5
-                        },
-                        "scale": {
-                            "x": 0.25,
-                            "y": 0.25
-                        },
-                        "scale_rel": {
-                            "x": 0.25,
-                            "y": 0.25
-                        },
-                        "bounds": {
-                            "x": 0.0,
-                            "y": 0.0
-                        },
-                        "bounds_rel": {
-                            "x": 0.0,
-                            "y": 0.0
-                        },
-                        "scale_filter": "disable",
-                        "blend_method": "default",
-                        "blend_type": "normal",
-                        "show_transition": {
-                            "duration": 300
-                        },
-                        "hide_transition": {
-                            "duration": 300
-                        },
-                        "private_settings": {}
-                    }
-                ]
-            },
-            "mixers": 0,
-            "sync": 0,
-            "flags": 0,
-            "volume": 1.0,
-            "balance": 0.5,
-            "enabled": true,
-            "muted": false,
-            "push-to-mute": false,
-            "push-to-mute-delay": 0,
-            "push-to-talk": false,
-            "push-to-talk-delay": 0,
-            "hotkeys": {
-                "OBSBasic.SelectScene": [],
-                "libobs.show_scene_item.3": [],
-                "libobs.hide_scene_item.3": [],
-                "Show on Video Overlay": [],
-                "Hide on Video Overlay": []
+                "libobs.show_scene_item.2": [],
+                "libobs.hide_scene_item.2": []
             },
             "deinterlace_mode": 0,
             "deinterlace_field_order": 0,
@@ -3945,9 +3855,6 @@
         },
         {
             "name": "Lower Thirds - Speakers"
-        },
-        {
-            "name": "Lower Thirds - Camera"
         }
     ],
     "current_scene": "Full Room - P3",
@@ -4026,7 +3933,7 @@
                 "exclude_scenes": []
             },
             {
-                "name": "Speaker Names",
+                "name": "Speakers",
                 "transition": "",
                 "transition_duration": 300,
                 "show_transition": "",
@@ -4038,28 +3945,6 @@
                 "scenes": [
                     {
                         "name": "Lower Thirds - Speakers",
-                        "checked": true
-                    }
-                ],
-                "scene": "",
-                "null_hotkey": [],
-                "enable_tie_hotkey": [],
-                "disable_tie_hotkey": [],
-                "exclude_scenes": []
-            },
-            {
-                "name": "Video Overlay",
-                "transition": "",
-                "transition_duration": 300,
-                "show_transition": "",
-                "show_transition_duration": 300,
-                "hide_transition": "",
-                "hide_transition_duration": 300,
-                "hide_after": 0,
-                "tie": false,
-                "scenes": [
-                    {
-                        "name": "Lower Thirds - Camera",
                         "checked": true
                     }
                 ],
