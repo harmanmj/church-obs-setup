@@ -1,44 +1,61 @@
 # Stream Setup Documentation
 
-How to get a **sacrament meeting** streaming from OBS, run the stream, and end it, on Zoom or YouTube. It covers the two Sacrament scene collections. Stake meetings are set up differently and will have their own guide.
+How to get a **sacrament meeting** streaming from OBS, run the stream, and end it, on Zoom or YouTube. It covers the two Sacrament scene collections. Stake meetings are set up differently and will have their own series of guides. This guide also works for utilizing the Sacrament Meeting Scene Collections to run other meetings that do not need the power of the Stake Meeting Collections
 
 > **Draft.** Lines marked **TODO** still need the real details from someone who runs the broadcast. Lines marked **[Screenshot S#]** are where a picture goes; see the [shot list](#shot-list) at the end.
 
-> **About the screenshots:** they were taken in one building, for one ward's meeting. Ward and meeting names, dates, addresses and passwords are blurred on purpose. Your screen will show the details for **your** ward, meeting and building: use those. **Red boxes** show what to click.
+> **About the screenshots:** they were taken in the Quail Building, for one ward's meeting. Ward and meeting names, dates, addresses and passwords are blurred on purpose. Your screen will show the details for **your** ward, meeting and building: use those. **Red boxes** show what to click to take the described action.
 
 ## Before you start
 
 You need to know two things:
 
-- **Which building:** Alkire and Quail, or Independence (Stake Center).
-- **Where it's going:** Zoom or YouTube. Setting up the YouTube event is not yet covered in this document. To create the Zoom webinar, see [Creating a Zoom Webinar for a Broadcast](zoom-webinar-setup.md).
+- **Which building:** Alkire and Quail, or Independence (Stake Center) your are working in.
+- **Where are you sending the broadcast:** Zoom or YouTube. Setting up the YouTube event is not yet covered in this document. To create the Zoom webinar, see [Creating a Zoom Webinar for a Broadcast](zoom-webinar-setup.md). To create the Youtube Live, see *[Creating a Youtube Live for a Broadcast]*(Not Yet Written)
 
-The building decides which **scene collection** OBS should be on:
+Your Building camera setup determines which  which **scene collection** OBS should be on:
 
+- Alkire and Quail have **one mounted camera**
+- Independence has **Two Mounted Cameras**
+
+### Table of Scene Collections
 | Building | Scene collection |
 |---|---|
 | Alkire and Quail | Sacrament - Alkire and Quail Building |
 | Independence | Sacrament - Independence Building |
 
+   >These are the sacrament Scene collections. the scene collection menu will have three additional scene collections that are used for **Stake Broadcasts**   >If you are missing a scene collection or would like to reset it to the standard collection, you can retreive it using the update only script [Update Scene Collections](<../Ubuntu Install README.md#updating-only-the-scene-collections-and-obs-configuration>) or the OBS Config Reset Button
+
 > **Independence: left and right.** Independence has two cameras, and everything there (cameras, sources and scenes) is named **House Left** or **House Right**, or just **Left** or **Right**. These are as seen **from the pews, looking at the pulpit**.
 
-## Before the broadcast
+# Before the broadcast
 
-Plan to be there **20-30 minutes before** the meeting starts, so there's time to make sure everything is set up properly. Start the stream about **5 minutes before** the meeting starts, so people have time to join and there's room for last-minute connection troubleshooting.
+1. Configure and share the requested broadcast link with the Presiding Athouraty for distribution. 
+2. Plan to arrive **20-30 minutes before the meeting starts**, to ensure there's time to make sure the technology is set up properly and to troubleshoot any issues you may run into without being rushed. Start the stream about **5 minutes before** the meeting starts, so people have time to join prior to the meeting beginning.
 
-1. **Find the laptop.** It's kept in the building's AV closet:
+### Hardware setup
+
+1. **Find the laptop.** It's kept in the building's AV rack closet:
+   >Closet locations in each building.
    - **Quail:** the closet on the left side of the rostrum.
-   - **Alkire:** the AV closet in the southwest hallway.
-   - **Independence:** Stake workroom in southwest hallway, connected to Building Video Distribution rack.
-2. **Start the laptop.** It logs in by itself. *You should see:* the desktop, with the dock down the left side: Chrome, Zoom, OBS, OBS Config Reset and Camera Power.
+   - **Alkire:** the AV closet in the southwest hallway. 
+   - **Independence:** Stake workroom in southwest hallway, Laptop is connected to Building Video Distribution rack.
+      >The Pulpit audio needs to be on for the video rack to turn on so you can receive video signal from the cameras. Instruct whoever is presiding to not turn the pulpit off immediately after the final amen is said to give the broadcast team time to end the broadcast correctly. 60 seconds is sufficent time for us to end the stream and then they can turn the pulpit off.
 
-   <img src="images/s0-desktop.png" width="700" alt="The desktop after login, with the dock down the left side">
+2. **Power on the laptop.** It logs in by itself. *You should see:* the desktop, with the dock down the left side: Chrome, Zoom, OBS, OBS Config Reset and Camera Power.
+
+      <img src="images/s0-desktop.png" width="700" alt="The desktop after login, with the dock down the left side">
 
 3. **Check the cables are plugged in:**
-   - **All buildings:** the network cable and the USB audio capture device.
-   - **Independence:** also both USB video capture devices: **USB3.0 Video** (the House Left camera) and the **ATEM Mini** (House Right). The cables are already plugged in: **leave them alone**. The video is only sent while the **pulpit is turned on**: turning the pulpit off shuts down the video rack, and it takes almost a minute to power back up.
+   - **Alkire and Quail Building:** the network cable and the USB audio capture device.
+      > The **Alkire** has a permanent place for the laptop in the AV Closet, so the cables should already be connected. 
+         
+      > The **Quail** Building is currently set up and taken down each time it is used. This may change in the future and this guide will be updated if/when that occurs.
 
-   > **Alkire** has a permanent place for the laptop, so the cables are already connected. **Quail** is currently set up and taken down each week. This may change in the future.
+   - **Independence:** has the network cable and USB Audio Capture Device, it also has the follwing: **USB3.0 Video** (the House Left camera) and the **ATEM Mini** (House Right). The cables are already plugged in: **leave them alone**. The video is only sent while the **pulpit is turned on**: turning the pulpit off shuts down the video rack, and it takes almost a minute to power back up via automatic sequence. 
+      >Video is run this way due to differnt opperational requirements in the Independence building
+
+      
 
 ## 1. Get OBS ready
 
@@ -60,18 +77,19 @@ A quick checklist. Each item ends with what you should see.
 
 3. **Cameras.**
 
-   **3A. Camera power.** Click **Camera Power** in the dock (the CAMERA icon, below OBS Config Reset). Its icon shows whether the camera is on: **red** is off, **green** is on. In the window that opens, click **Turn on**. This can be done before OBS is open: Camera Power works completely independently of OBS. It shows one or two cameras depending on how many it finds on the network:
+   **3A. Camera power.** Click **Camera Power** in the dock (the CAMERA icon, below OBS Config Reset). Its icon shows whether the camera is on: **red** is off, **green** is on. In the window that opens, click **Turn on**. This can be done before or after OBS is open: *Camera Power works completely independently of OBS.* It shows one or two cameras depending on how many it finds when scanning the network:
    - **Alkire and Quail:** one camera, **PTZ Camera**.
 
      <img src="images/cp1-camera-power-standby.png" width="360" alt="Camera Power with the camera in standby and the Turn on button"> <img src="images/cp1b-icon-off.png" width="70" alt="The Camera Power dock icon, red: off">
 
    - **Independence:** two cameras, **PTZ House Left** and **PTZ House Right**. Click **Turn all on**. The dock icon has two squares, **L** and **R**, as seen from the pews:
+      >if one is on and one is off you can turn them on individually
 
      <img src="images/cp-two-standby.png" width="300" alt="Camera Power in Independence: 2 cameras found, both in standby, with Turn all on"> <img src="images/cp-two-on.png" width="300" alt="Camera Power in Independence: both cameras on, with Turn all off">
 
      <img src="images/cp-two-icon-off.png" width="60" alt="Two-camera dock icon, both red: off"> <img src="images/cp-two-icon-turning-on.png" width="60" alt="Two-camera dock icon, both amber: turning on"> <img src="images/cp-two-icon-on.png" width="60" alt="Two-camera dock icon, both green: on">
 
-   While the camera starts up, the button says **Turning on…** and the icon turns **amber** with a wheel. *You should see:* after about **30 seconds**, the window says **On**, the icon turns **green**, and the camera picture appears in OBS. **No picture after 60 seconds?** Go to [No camera picture](#no-camera-picture).
+   While the camera starts up, the button says **Turning on…** and the icon turns **amber** with a wheel. *You should see:* after about **30 seconds**, the window says **On**, the icon turns **green**, and the camera picture appears in OBS if open. **No picture after 60 seconds?** Go to [No camera picture](#no-camera-picture) to troubleshoot
 
    <img src="images/cp2-camera-power-turning-on.png" width="360" alt="Camera Power while the camera is turning on"> <img src="images/cp2b-icon-turning-on.png" width="70" alt="The Camera Power dock icon, amber with a wheel: turning on">
 
@@ -83,17 +101,18 @@ A quick checklist. Each item ends with what you should see.
 
    **3B. Camera control.** OBS opens on the last scene that was used. Pick a different preset scene, such as **Pulpit - P0**, and check that the camera moves to it. Then pick **Full Room - P3** (in Independence, **Left Full Room - P3**) to set it back. *You should see:* the camera move to each preset, and end on the full room view.
 
-   Each preset scene contains a source that tells the camera to move. This happens over the network, and this step checks that it's working. **If you see a picture but the camera doesn't move**, go to [No Camera Control](#no-camera-control).
+   Each preset scene contains a source that tells the camera to move. This happens over the network, and this step checks that it's working. **If you see a picture but the camera doesn't move**, go to [No Camera Control](#no-camera-control) to troubleshoot.
 
-   <img src="images/s4-full-room.png" width="700" alt="OBS on Full Room - P3, with the chapel in the picture">
+   
 
 4. **Sound.** Make sure the pulpit audio is turned on and the volume is right for the room. The laptop gets this sound from an output on the building's sound system, through a USB audio card, into the **USB Audio** source in each scene. *You should see:* the **USB Audio** bar in the Audio Mixer moving, and staying out of the red.
 
-   > **USB Audio** is set to **-8.0 dB** by default. Testing showed this is loud enough to hear well, and soft enough not to peak or clip. OBS also applies a series of filters to even out the sound and remove most of the noise picked up along the way.
+   > **USB Audio** is set to **-8.0 dB** by default. Testing showed this is loud enough to hear well, and soft enough not to peak or clip when there are loud moments. OBS also applies a series of filters to even out the sound and remove most of the noise picked up along the way.
 
    <img src="images/s6-audio-mixer.png" width="520" alt="The Audio Mixer: USB Audio at -8.0 dB, its bar moving in the green around -20">
 
 5. **OBS Blade** (if you're using a phone or tablet to change scenes): connect it now. See [OBS Blade](#obs-blade-changing-scenes-from-a-phone-or-tablet).
+   >Due to Currnet Wireless coverage this option is not recomended in the Quail Building
 
 ## 2. Go live
 
@@ -105,7 +124,7 @@ OBS sends its picture to Zoom as a camera, and its sound as a microphone.
 
    <img src="images/s7-controls-virtual-camera.png" width="420" alt="The Controls dock with Start Virtual Camera outlined">
 
-2. Open **Zoom Workplace**. It is signed in to the ward's Zoom account. The meeting is in the list on the right of the **Home** screen: open it and start it. TODO: confirm the click (the meeting, or its **...** menu).
+2. Open **Zoom Workplace**. It is signed in to the unit's Zoom account. The meeting is in the list on the right of the **Home** screen: open it and start it. TODO: confirm the click (the meeting, or its **...** menu).
 
    <img src="images/zoom1-home.png" width="640" alt="Zoom Workplace Home screen with the ward's weekly meeting outlined in the list on the right">
 
@@ -164,11 +183,12 @@ OBS sends the stream to YouTube itself. Nothing else needs to be open.
 
 Click a scene in the **Scenes** list. It goes **live straight away**: viewers see it as soon as you click.
 
-A preset scene moves the camera while it is live, so **viewers see the camera move**. TODO: how to keep this from being distracting (for example, waiting for a pause, or which presets are close enough together to move smoothly).
+A preset scene moves the camera while it is live, so **viewers see the camera move**.
 
 <img src="images/s18-scenes-list.png" width="240" alt="The Scenes list, with Full Room - P3 picked">
 
 ### The scenes
+
 
 - **Preset scenes** move the camera to a saved shot: **Pulpit - P0**, **Chorister - P1**, **Rostrum - P2**, **Full Room - P3**, **Piano - P4**, **Speaker Close-up - P5**, **Piano and Pulpit - P6**, **Organ - P7**, **Choir - P8**. In Independence, each one comes in a **Left** and a **Right** version, one for each camera.
 - **Sacrament** shows the sacrament picture with music, and turns the microphone off. Changing back to any camera scene turns the microphone on again.
