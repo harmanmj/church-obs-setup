@@ -182,12 +182,17 @@ puts them in standby, and keeps a dock icon showing each camera's power.
   stay shown (House Left as no answer) until House Left has been silent for 2 minutes and no camera is turning on
   or off, so a camera that stops answering while it starts up doesn't change the layout. With one shown, the
   window says that in Independence House Left isn't answering. Nothing is saved; each start finds out again.
+  Until every address has been checked once (up to 2 seconds), the icon is one grey square with a ? and the
+  window lists no camera, so it never shows one camera where there are two.
 - **States:** on, standby, turning on / going into standby (after a command, until the camera reports the new
   state), didn't change (still not in the requested state after 120 seconds; cleared by the next command, or when the
-  camera gets there), no answer, power error (the camera's own `0x04` answer) and not checked yet. A power change
+  camera gets there), no answer, power error (the camera's own `0x04` answer, or any VISCA error reply other
+  than 41: it answered, so it isn't shown as no answer) and looking for the cameras (grey ?). A power change
   made some other way (OBS's PTZ menu, the remote) shows as a straight change, without the turning-on state.
 - **Turning off:** refused while OBS is open (a process named `obs`), for the window and the `standby` action alike,
-  and the window asks for confirmation first.
+  and the window asks for confirmation first. A refusal opens the window with a "Close OBS first" dialog (a
+  `standby` action sent by another program too) and is logged to the app's standard error
+  (the journal).
 - **The dock icon:** GNOME's dock shows the icon of the app's entry,
   `~/.local/share/applications/church.obs.CameraPower.desktop`. On each change of look the app writes an SVG to
   `~/.local/share/church-camera-power/icons/` (named after the states and a fingerprint of the picture) and points
@@ -199,14 +204,15 @@ puts them in standby, and keeps a dock icon showing each camera's power.
   Clicking the dock icon opens the window, and closing the window leaves it running. Other programs can send it
   `gapplication action church.obs.CameraPower turn-on N` or `standby N` (N: 0 the first camera, 1 the second, -1
   all of them).
-- **The window in front, in the middle:** the dock entry has `StartupNotify=true`, so GNOME hands the click's
-  activation token to the app (through the second process to the running one); without it GNOME opened the window
-  behind OBS, and with notifications off it said nothing (found on the Quail laptop). An app can't place its own
-  window under Wayland, so the app turns on GNOME's `org.gnome.mutter center-new-windows` when it starts, which
-  centres every new window on that computer.
+- **The window in front:** the dock entry has `StartupNotify=true`, so GNOME hands the click's activation token to
+  the app (through the second process to the running one); without it GNOME opened the window behind OBS, and with
+  notifications off it said nothing (found on the Quail laptop). With the token, the window opens in front of OBS
+  where GNOME places it (top left, beside the dock, on the test VM). The app doesn't change GNOME's
+  `center-new-windows` setting; an earlier version turned it on, so computers that ran it may still have it on.
 - **Setup:** `setup-obs-flatpak.sh` runs `camera-power.py --install` as the user, from the same user-owned copy as
   the OBS Configuration Reset button, and starts it straight away with `systemd-run --user` when the user is
-  logged in. `tools/set-obs-dock-pin.py` pins it after the button. There is no Windows version.
+  logged in; a copy already running is stopped first, so it doesn't keep the old code. `tools/set-obs-dock-pin.py`
+  pins it after the button. There is no Windows version.
 
 ## Audio, Zoom and remote control
 

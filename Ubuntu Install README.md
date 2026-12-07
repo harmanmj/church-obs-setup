@@ -58,9 +58,9 @@ The icon has one square per camera. With two cameras (Independence), the left sq
 | Green, power symbol | On |
 | Red, power symbol | Standby (off) |
 | Amber, wheel | Turning on or going into standby (a camera takes about 30 seconds to turn on) |
-| Purple, **!** | It didn't turn on (or go into standby) within 120 seconds of being asked |
+| Purple, **!** | It didn't turn on (or go into standby) within 120 seconds of being asked, or the camera answered with an error. Try again; if it keeps happening, turn the camera off at the wall and back on |
 | White, **?** | No answer: the camera is unplugged, has no power, or isn't on the network |
-| Grey, dots | Not checked yet |
+| Grey, **?** | Looking for the cameras (for up to 2 seconds after the app starts) |
 
 * It finds the cameras by itself: one in Alkire and Quail, two in Independence. If only one shows up in Independence, House Left (192.168.111.246) isn't answering; the window says so.
 * **Turning a camera off:** the app asks first, and refuses while OBS is open (the stream would lose its picture). Close OBS, then turn the camera off.

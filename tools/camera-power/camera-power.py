@@ -21,11 +21,12 @@ Right, as seen from the pews looking at the pulpit:
   purple with a !                it didn't turn on (or go into standby) within 120 seconds of being asked, or
                                  the camera reported a power error
   white with a ?                 no answer from the camera (unplugged, off at the wall, or not on the network)
-  grey with three dots           not checked yet
+  grey with a ?                  looking for the cameras (one grey square until every address has been checked
+                                 once, so the icon never shows one camera where there are two)
 
 The cameras are asked over the network with VISCA (power inquiry 81 09 04 00 FF, on 81 01 04 00 02 FF, standby
-81 01 04 00 03 FF) on TCP port 5678, as in the camera-status script this came from. Their addresses are in
-cameras.json, next to this file. OBS does not need to be open.
+81 01 04 00 03 FF) on TCP port 5678. Their addresses are in cameras.json, next to this file. OBS does not
+need to be open.
 
 GNOME's dock shows the icon named by the app's entry in ~/.local/share/applications, so a change of state is
 shown by pointing that entry at another picture. The dock picks it up about 5 seconds later. A dock icon is a
@@ -36,6 +37,7 @@ import json
 import math
 import os
 import pathlib
+import re
 import socket
 import sys
 import threading
@@ -90,8 +92,12 @@ def load_cameras():
     return out
 
 
+class ViscaError(Exception):
+    """The camera answered, but with a VISCA error (y0 6z ee FF)"""
+
+
 def packets(sock, errors=False):
-    """The camera's replies, one VISCA packet (ending in FF) at a time; an error reply raises ConnectionError,
+    """The camera's replies, one VISCA packet (ending in FF) at a time; an error reply raises ViscaError,
     or is passed on when errors is True"""
     buf = b""
     while True:
@@ -103,12 +109,13 @@ def packets(sock, errors=False):
         end = buf.index(b"\xff") + 1
         packet, buf = buf[:end], buf[end:]
         if len(packet) >= 3 and packet[1] & 0xF0 == 0x60 and not errors:  # y0 6z ee FF: an error
-            raise ConnectionError("the camera answered with VISCA error " + packet.hex(" "))
+            raise ViscaError("the camera answered with VISCA error " + packet.hex(" "))
         yield packet
 
 
 def ask_power(cam):
-    """"on", "standby" or "error" (the camera's answer to the power inquiry); OSError if it doesn't answer"""
+    """"on", "standby" or "error" (the camera's answer to the power inquiry); OSError if it doesn't answer,
+    ViscaError if it answers with an error other than "command not executable"."""
     with socket.create_connection((cam["host"], cam["port"]), timeout=TIMEOUT) as sock:
         sock.settimeout(TIMEOUT)
         sock.sendall(POWER_INQ)
@@ -121,7 +128,7 @@ def ask_power(cam):
                     # inquiry with this, never with "standby", the whole time it is in standby (tested
                     # 2026-12-06). It is there and answering, so it is in standby.
                     return "standby"
-                raise ConnectionError("the camera answered with VISCA error " + packet.hex(" "))
+                raise ViscaError("the camera answered with VISCA error " + packet.hex(" "))
 
 
 def obs_running():
@@ -137,14 +144,21 @@ def obs_running():
 
 
 def set_power(cam, target):
-    """Send the camera the command to turn on or go into standby; True once it has taken the command"""
+    """Send the camera the command to turn on or go into standby; True once it has taken the command.
+    OSError if it can't be reached, ViscaError if it refuses the command."""
     with socket.create_connection((cam["host"], cam["port"]), timeout=TIMEOUT) as sock:
         sock.settimeout(TIMEOUT)
         sock.sendall(POWER_SET[target])
         try:
-            for packet in packets(sock):
+            for packet in packets(sock, errors=True):
                 if len(packet) == 3 and packet[1] & 0xF0 in (0x40, 0x50):  # taken (4z) or done (5z)
                     return True
+                if len(packet) >= 3 and packet[1] & 0xF0 == 0x60:  # y0 6z ee FF: an error
+                    if packet[2] == 0x41:
+                        # "Command not executable": likely already in that state, so nothing to do. Not taken
+                        # as a fault; the next check shows where the camera is.
+                        return False
+                    raise ViscaError("the camera answered with VISCA error " + packet.hex(" "))
         except socket.timeout:
             return False  # no acknowledgement; the next check shows whether it worked
 
@@ -158,13 +172,20 @@ def write_atomic(path, text):
     os.replace(tmp, path)
 
 
+def exec_arg(path):
+    """A path quoted for a .desktop file's Exec= line: the spec's quoting (a backslash before " ` $ and \\
+    inside double quotes), then the string escape that doubles every backslash, and %% for a %"""
+    quoted = '"' + re.sub(r'(["`$\\])', r'\\\1', str(path)) + '"'
+    return quoted.replace("\\", "\\\\").replace("%", "%%")
+
+
 def desktop_entry(icon, autostart=False):
     lines = [
         "[Desktop Entry]",
         "Type=Application",
         "Name=" + APP_NAME,
         "Comment=Turn the PTZ cameras on or put them in standby, and see whether they are on",
-        "Exec=python3 \"%s\"%s" % (pathlib.Path(__file__).resolve(), " --background" if autostart else ""),
+        "Exec=python3 -I %s%s" % (exec_arg(pathlib.Path(__file__).resolve()), " --background" if autostart else ""),
         "Icon=" + str(icon),
         "Terminal=false",
         "Categories=AudioVideo;",
@@ -216,12 +237,8 @@ def tile(x, y, w, h, rx, state, label, big):
         out.append(wheel(cx, cy, r, sw))
     elif state in ("failed", "error"):
         out.append(mark % "!")
-    elif state == "noanswer":
+    else:  # noanswer (dark ? on white) or unknown (white ? on grey)
         out.append(mark % "?")
-    else:  # unknown
-        for dx in (-1, 0, 1):
-            out.append('<circle cx="%.2f" cy="%.2f" r="%.2f" fill="#ffffff" fill-opacity="0.8"/>'
-                       % (cx + dx * (8 if big else 6), cy, 2.6 if big else 2.1))
     return "".join(out)
 
 
@@ -313,9 +330,13 @@ def run_app():
             self.extras = [(c["host"], c["port"]) for c in self.layouts[2] if (c["host"], c["port"]) not in one]
             self.count = 1
             self.extra_seen = 0.0
+            self.scanned = False  # every address checked once: until then it isn't known whether there are 1 or 2
 
         def view(self):
-            """[(Camera, how it is shown: name, label, host, port)] for the cameras shown now"""
+            """[(Camera, how it is shown: name, label, host, port)] for the cameras shown now; none until every
+            address has been checked once"""
+            if not self.scanned:
+                return []
             return [(self.by_addr[(i["host"], i["port"])], i) for i in self.layouts[self.count]]
 
         # -- start up
@@ -325,14 +346,7 @@ def run_app():
             Gtk.StyleContext.add_provider_for_display(Gdk.Display.get_default(), css,
                                                       Gtk.STYLE_PROVIDER_PRIORITY_APPLICATION)
             self.hold()  # keep running with no window, to keep the dock icon up to date
-            # Open the window in the middle of the screen. An app can't place its own window under Wayland, so
-            # this is GNOME's setting, which centres every new window (OBS opens maximized either way).
-            if Gio.SettingsSchemaSource.get_default().lookup("org.gnome.mutter", True):
-                mutter = Gio.Settings.new("org.gnome.mutter")
-                if not mutter.get_boolean("center-new-windows"):
-                    mutter.set_boolean("center-new-windows", True)
-                    Gio.Settings.sync()
-            self.update_icon()  # "not checked yet" until the first answers, not what was shown before
+            self.update_icon()  # grey ? until every address has answered or timed out, not what was shown before
             # Actions other programs can send: gapplication action church.obs.CameraPower turn-on -1
             # (the number is the camera: 0 the first, 1 the second, -1 all of them).
             for name, target in (("turn-on", "on"), ("standby", "standby")):
@@ -358,7 +372,9 @@ def run_app():
         def check(self, cam):
             try:
                 reported, problem = ask_power(cam.cam), ""
-            except (OSError, ConnectionError) as e:
+            except ViscaError as e:
+                reported, problem = "error", str(e)  # it answered, so it is on the network
+            except OSError as e:
                 reported, problem = "noanswer", str(e) or "timed out"
             with self.lock:
                 cam.reported = reported
@@ -387,7 +403,8 @@ def run_app():
                         count = 2  # House Left has only just gone quiet, or a camera is changing: keep both
                     else:
                         count = 1
-                    changed, self.count = count != self.count, count
+                    changed = count != self.count or not self.scanned
+                    self.count, self.scanned = count, True
                 self.checked = time.strftime("%H:%M:%S")
                 GLib.idle_add(self.layout_changed if changed else self.refresh)
                 changing = any(c.target for c in cams)
@@ -396,17 +413,30 @@ def run_app():
 
         def command(self, cams, target):
             if target == "standby" and obs_running():
-                return  # never turn a camera off under OBS (the actions other programs send come here too)
+                # Never turn a camera off under OBS (the actions other programs send come here too).
+                print("Camera Power: not putting %s into standby, because OBS is open"
+                      % ", ".join(c.cam["host"] for c in cams), file=sys.stderr, flush=True)
+                self.refuse_standby(cams)
+                return
+            # Mark them as changing before anything is sent, so the buttons are greyed out at once and a second
+            # click can't send the command again. A camera already there (one that is on, for Turn all on) is
+            # left alone.
+            with self.lock:
+                cams = [c for c in cams if c.reported != target]
+                for cam in cams:
+                    cam.target, cam.since, cam.problem, cam.failed = target, time.time(), "", None
+            self.refresh()
 
             def run():
                 for cam in cams:
                     try:
                         set_power(cam.cam, target)
+                    except ViscaError as e:
                         with self.lock:
-                            cam.target, cam.since, cam.problem, cam.failed = target, time.time(), "", None
-                    except (OSError, ConnectionError) as e:
+                            cam.target, cam.reported, cam.problem = None, "error", str(e)
+                    except OSError as e:
                         with self.lock:
-                            cam.reported, cam.problem = "noanswer", str(e) or "timed out"
+                            cam.target, cam.reported, cam.problem = None, "noanswer", str(e) or "timed out"
                     GLib.idle_add(self.refresh)
                 self.wake.set()
             threading.Thread(target=run, daemon=True).start()
@@ -416,15 +446,10 @@ def run_app():
             refused while OBS is open, and otherwise asks first."""
             with self.lock:
                 target = "standby" if all(c.reported == "on" for c in cams) else "on"
-            if target == "on":
-                self.command(cams, target)
+            if target == "on" or obs_running():
+                self.command(cams, target)  # refuses standby while OBS is open, and says why
                 return
             names = " and ".join(i["name"] for c, i in self.view() if c in cams)
-            if obs_running():
-                Gtk.AlertDialog(message="Close OBS first",
-                                detail="OBS is open, so %s can't be turned off from here: the stream would lose "
-                                       "its picture. Close OBS, then turn the camera off." % names).show(self.window)
-                return
             ask = Gtk.AlertDialog(message="Turn off %s?" % names,
                                   detail="The camera goes into standby and its picture stops. Turning it back on "
                                          "takes about 30 seconds.",
@@ -438,6 +463,15 @@ def run_app():
                     pass  # closed without choosing
             ask.choose(self.window, None, answered)
 
+        def refuse_standby(self, cams):
+            """Say, in the app's window, that the camera(s) can't be turned off while OBS is open: for the button
+            and for a standby action sent by another program alike (a dialog, as notifications are off)"""
+            names = " and ".join(i["name"] for c, i in self.view() if c in cams) or "the camera"
+            self.activate()  # opens the window if it isn't open
+            Gtk.AlertDialog(message="Close OBS first",
+                            detail="OBS is open, so %s can't be turned off from here: the stream would lose "
+                                   "its picture. Close OBS, then turn the camera off." % names).show(self.window)
+
         # -- the dock icon
 
         def update_icon(self):
@@ -445,6 +479,8 @@ def run_app():
                 view = self.view()
                 infos = [i for _, i in view]
                 states = [c.state for c, _ in view]
+            if not view:  # still looking: one grey square with a ?
+                infos, states = self.layouts[1], ["unknown"]
             path = icon_file(infos, states)
             if path != self.icon_path:
                 self.icon_path = path
@@ -535,6 +571,9 @@ def run_app():
             two = len(view) > 1
             self.all_row.set_visible(two)
             esc = GLib.markup_escape_text
+            if not view:
+                self.notes.set_label(esc("Looking for the cameras…"))
+                return
             lines = ["<b>%s</b>" % esc("Two cameras (Independence)" if two else "One camera (Alkire and Quail)")]
             lines += [esc("%s: %s" % (i["name"], i["host"])) for _, i in view]
             lines += ["", esc("Each camera must be at its address, on port %d, for this app and for OBS to reach it. "
@@ -567,13 +606,17 @@ def run_app():
                         problem.set_label("%s didn't %s within %d seconds. It is %s. Try again; if it still "
                                           "doesn't, check that the camera has power and is on the network."
                                           % (info["name"], did, CHANGE_LIMIT, now))
+                    elif state == "error":
+                        problem.set_label("%s answered, but with an error. Try again; if it keeps happening, "
+                                          "turn the camera off at the wall and back on." % info["name"])
+                        problem.set_tooltip_text(cam.problem)  # the camera's error code
                     elif state == "noanswer":
                         problem.set_label("Can't reach %s at %s. Check that it is plugged in and on the network."
                                           % (info["name"], info["host"]))
                         problem.set_tooltip_text(cam.problem)  # the technical reason, for whoever is fixing it
                     else:
                         problem.set_label("")
-                    problem.set_visible(state in ("noanswer", "failed"))
+                    problem.set_visible(state in ("noanswer", "failed", "error"))
                     if changing:
                         button.set_label("Turning on…" if state == "starting" else "Turning off…")
                     else:
@@ -584,8 +627,10 @@ def run_app():
                 self.all_row.set_label("Turn all off" if all(c.reported == "on" for c in cams) else "Turn all on")
                 self.all_row.set_sensitive(not busy)
             two = self.count == 2
-            if not self.checked:
+            if not self.scanned:
                 self.found.set_label("Looking for cameras…")
+                self.help.set_label("Checking every camera address; this takes up to %d seconds." % TIMEOUT)
+                return False
             else:
                 self.found.set_label("2 cameras found (Independence)" if two else "1 camera found")
             if two:
