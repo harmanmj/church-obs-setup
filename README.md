@@ -28,6 +28,8 @@ Setup scripts and OBS configuration for broadcasting church meetings over Zoom o
 - **Clean microphone:** four notch filters (mains hum, a high whine and two steady tones) on the USB microphone.
 - **Ready to use:** a set window layout with the PTZ Controls dock, a multiview per collection, and
   1920x1080 video at 30 fps.
+- **Camera Power (Ubuntu):** a dock icon that shows at a glance whether each PTZ camera is on, and opens a small
+  window to turn them on or put them in standby. It finds out by itself whether the building has one camera or two.
 - **Repairable:** the update script puts the scenes, layout and OBS settings back to this repo's predefined settings, without requiring an admin password.
 
 ## Scene collections
@@ -104,6 +106,7 @@ What it resets and what it keeps, in detail: [technical reference](docs/technica
 | `setup-obs-windows.ps1` | The Windows setup script (backup) |
 | `obs-configuration/` | The scene collections, one folder each, and the OBS window layout ([guide](obs-configuration/README.md)) |
 | `tools/` | The update script (`obs-config-update`) and the smaller tools the setup scripts use, each as a `.py` (Ubuntu) and `.ps1` (Windows) pair |
+| `tools/camera-power/` | Camera Power, the dock app that turns the PTZ cameras on or puts them in standby (Ubuntu), and the camera addresses (`cameras.json`) |
 | `tools/hum-notch-vst/` | The notch filter plugins: C source, the Linux build script, and prebuilt Windows DLLs |
 | `audio/` | PipeWire files for the Zoom microphone, and the sacrament playlist |
 | `autoinstall/` | A template for installing Ubuntu on a new computer, unattended |

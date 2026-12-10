@@ -531,6 +531,32 @@ else
     "so the OBS Configuration Reset button was not added." >&2
 fi
 
+# Camera Power (tools/camera-power/camera-power.py): turns the PTZ cameras on or puts them in standby, and its dock
+# icon shows whether each one is on. It runs as the user from the same copy as the button, and starts at every
+# login (without a window) to keep the icon up to date. It finds out by itself whether there are one or two cameras.
+if [ -n "$BUTTON_DIR" ] && [ -f "$BUTTON_DIR/tools/camera-power/camera-power.py" ]; then
+  echo "==> Adding Camera Power (runs $BUTTON_DIR/tools/camera-power/camera-power.py)"
+  if as_user python3 -I "$BUTTON_DIR/tools/camera-power/camera-power.py" --install; then
+    # Start it now when the user is logged in, so the icon is right before their next login. A copy already
+    # running would only be handed the start and keep its old code, so stop it first. (The [r] keeps the
+    # pattern from matching a command line that contains it.)
+    CAM_RT="/run/user/$(id -u "$TARGET_USER")"
+    if pkill -u "$TARGET_USER" -f "tools/camera-power/camera-powe[r].py"; then
+      for _ in 1 2 3 4 5 6 7 8 9 10; do
+        pgrep -u "$TARGET_USER" -f "tools/camera-power/camera-powe[r].py" >/dev/null || break
+        sleep 0.5
+      done
+    fi
+    if [ -S "$CAM_RT/bus" ]; then
+      as_user env XDG_RUNTIME_DIR="$CAM_RT" DBUS_SESSION_BUS_ADDRESS="unix:path=$CAM_RT/bus" \
+        systemd-run --user --quiet --collect python3 -I "$BUTTON_DIR/tools/camera-power/camera-power.py" --background \
+        || echo "Camera Power will start at the next login."
+    fi
+  else
+    echo "WARNING: could not add Camera Power." >&2
+  fi
+fi
+
 # OBS is always pinned to the GNOME dock, with the OBS Configuration Reset button next to it: in the user's own
 # favourites (tools/set-obs-dock-pin.py, which needs their desktop session), and in the system default where a
 # schema override sets one (the church autoinstall creates it), for when nobody is logged in yet.

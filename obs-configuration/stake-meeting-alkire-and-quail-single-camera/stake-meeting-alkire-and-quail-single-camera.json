@@ -389,7 +389,8 @@
                 "ndi_fix_alpha_blending": false,
                 "ndi_source_name": "UHD CAMERA (NDI HX3, 192.168.111.245)",
                 "ndi_behavior": 0,
-                "web_control_url": "http://192.168.111.245/"
+                "web_control_url": "http://192.168.111.245/",
+                "ndi_behavior_timeout": 0
             },
             "mixers": 0,
             "sync": 0,

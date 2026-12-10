@@ -48,6 +48,25 @@ The setup script adds an **OBS Configuration Reset** button to the app menu and 
 * It updates the copy in `~/church-obs-setup`, on the branch it is on.
 * If files in `~/church-obs-setup` were edited by hand (uncommon) and that stops the download, it asks whether to **set them aside** (`git stash`: they are kept, not deleted, and `git stash list` shows them) and update, or keep them and carry on with the version already there. Changes made in OBS never cause this: OBS keeps its scenes in its own folder.
 
+# Camera Power (turning the cameras on and off)
+The setup script adds **Camera Power** to the dock, after the OBS Configuration Reset button. Its icon shows each camera's power at a glance, and clicking it opens a window to turn the cameras on or put them in standby. OBS doesn't need to be open.
+
+The icon has one square per camera. With two cameras (Independence), the left square is **House Left** and the right one **House Right**, as seen from the pews looking at the pulpit.
+
+| Square | Means |
+|---|---|
+| Green, power symbol | On |
+| Red, power symbol | Standby (off) |
+| Amber, wheel | Turning on or going into standby (a camera takes about 30 seconds to turn on) |
+| Purple, **!** | It didn't turn on (or go into standby) within 120 seconds of being asked, or the camera answered with an error. Try again; if it keeps happening, turn the camera off at the wall and back on |
+| White, **?** | No answer: the camera is unplugged, has no power, or isn't on the network |
+| Grey, **?** | Looking for the cameras (for up to 2 seconds after the app starts) |
+
+* It finds the cameras by itself: one in Alkire and Quail, two in Independence. If only one shows up in Independence, House Left (192.168.111.246) isn't answering; the window says so.
+* **Turning a camera off:** the app asks first, and refuses while OBS is open (the stream would lose its picture). Close OBS, then turn the camera off.
+* The icon updates about 5 to 10 seconds after a camera changes. It keeps updating while the window is closed: Camera Power starts at login and runs in the background.
+* **Camera addresses**, at the bottom of the window, lists where each camera should be on the network. The addresses are in `tools/camera-power/cameras.json`.
+
 # Updating Only the Scene Collections and OBS Configuration
 The **OBS Configuration Reset** button does this in one click. To do it in a terminal instead:
 

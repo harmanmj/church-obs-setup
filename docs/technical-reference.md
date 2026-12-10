@@ -160,6 +160,60 @@ On Ubuntu it also builds any missing notch filter plugins and makes sure the OBS
 Windows it copies them to `C:\Program Files\VSTPlugins` when run as administrator, and otherwise prints the
 command to do it. Collections that aren't in the repo (made in OBS, or retired ones) are left alone.
 
+## Camera Power (`tools/camera-power/`, Ubuntu)
+
+`camera-power.py` is a small GTK 4 app (Python, no extra packages on Ubuntu 24.04) that turns the PTZ cameras on or
+puts them in standby, and keeps a dock icon showing each camera's power.
+
+- **Talking to the cameras:** VISCA over TCP, port 5678, straight to the camera (OBS isn't used): the power inquiry
+  `81 09 04 00 FF`, on `81 01 04 00 02 FF` and standby `81 01 04 00 03 FF`. The Quail camera never answers the
+  inquiry with "standby": in standby it answers VISCA error 41 (command not executable), so that error counts as
+  standby. After Turn on it is off the network for about 13 seconds and silent for about 12 more before it answers
+  "on" (about 33 seconds in all); the turning-on state covers that. The code comes from the earlier
+  camera-status script (branch `camera-status-archive`). It checks every 5 seconds (every 2 while a camera is
+  changing), every address at once, each with its own short connection. OBS's obs-ptz keeps its own connection open at the same time;
+  tested side by side with a simulated camera, preset recalls from OBS and power commands from the app both went
+  through.
+- **Addresses:** `cameras.json` has a "one camera" list (PTZ Camera, 192.168.111.245) and a "two cameras" list
+  (House Left .246, House Right .245, in that order, so House Left is the left square of the icon). OBS has its
+  own copy of each address (the PTZ device's settings), so a camera that moves needs both changed.
+- **One camera or two:** every address in both lists is checked. When an address only the two-camera list has
+  (House Left) answers, the two-camera list is shown; otherwise the one-camera list. Once two have been seen, two
+  stay shown (House Left as no answer) until House Left has been silent for 2 minutes and no camera is turning on
+  or off, so a camera that stops answering while it starts up doesn't change the layout. With one shown, the
+  window says that in Independence House Left isn't answering. Nothing is saved; each start finds out again.
+  Until every address has been checked once (up to 2 seconds), the icon is one grey square with a ? and the
+  window lists no camera, so it never shows one camera where there are two.
+- **States:** on, standby, turning on / going into standby (after a command, until the camera reports the new
+  state), didn't change (still not in the requested state after 120 seconds; cleared by the next command, or when the
+  camera gets there), no answer, power error (the camera's own `0x04` answer, or any VISCA error reply other
+  than 41: it answered, so it isn't shown as no answer) and looking for the cameras (grey ?). A power change
+  made some other way (OBS's PTZ menu, the remote) shows as a straight change, without the turning-on state.
+- **Turning off:** refused while OBS is open (a process named `obs`), for the window and the `standby` action alike,
+  and the window asks for confirmation first. A refusal opens the window with a "Close OBS first" dialog (a
+  `standby` action sent by another program too) and is logged to the app's standard error
+  (the journal).
+- **The dock icon:** GNOME's dock shows the icon of the app's entry,
+  `~/.local/share/applications/church.obs.CameraPower.desktop`. On each change of look the app writes an SVG to
+  `~/.local/share/church-camera-power/icons/` (named after the states and a fingerprint of the picture) and points
+  the entry's `Icon=` at it. The dock picks that up about 4 to 6 seconds later. Dock icons are still pictures, so
+  the turning-on wheel only spins in the window. If the app isn't running, the icon keeps its last state until the
+  next login.
+- **Running:** one instance (`Gtk.Application` id `church.obs.CameraPower`). The login entry
+  (`~/.config/autostart/church.obs.CameraPower.desktop`) starts it with `--background`: no window, only the icon.
+  Clicking the dock icon opens the window, and closing the window leaves it running. Other programs can send it
+  `gapplication action church.obs.CameraPower turn-on N` or `standby N` (N: 0 the first camera, 1 the second, -1
+  all of them).
+- **The window in front:** the dock entry has `StartupNotify=true`, so GNOME hands the click's activation token to
+  the app (through the second process to the running one); without it GNOME opened the window behind OBS, and with
+  notifications off it said nothing (found on the Quail laptop). With the token, the window opens in front of OBS
+  where GNOME places it (top left, beside the dock, on the test VM). The app doesn't change GNOME's
+  `center-new-windows` setting; an earlier version turned it on, so computers that ran it may still have it on.
+- **Setup:** `setup-obs-flatpak.sh` runs `camera-power.py --install` as the user, from the same user-owned copy as
+  the OBS Configuration Reset button, and starts it straight away with `systemd-run --user` when the user is
+  logged in; a copy already running is stopped first, so it doesn't keep the old code. `tools/set-obs-dock-pin.py`
+  pins it after the button. There is no Windows version.
+
 ## Audio, Zoom and remote control
 
 - **Microphone:** video comes from the cameras (their own audio is not used). Audio comes from the "USB Audio"
