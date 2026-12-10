@@ -11,7 +11,9 @@ How to get a **sacrament meeting** streaming from OBS, run the stream, and end i
 You need to know two things:
 
 - **Which building:** Alkire and Quail, or Independence (Stake Center) your are working in.
-- **Where are you sending the broadcast:** Zoom or YouTube. Setting up the YouTube event is not yet covered in this document. To create the Zoom webinar, see [Creating a Zoom Webinar for a Broadcast](zoom-webinar-setup.md). To create the Youtube Live, see *[Creating a Youtube Live for a Broadcast]*(Not Yet Written)
+- **Where are you sending the broadcast:** Zoom or Youtube. Setting up the Zoom webinar or YouTube Live is not covered in this document. 
+  - To create the Zoom webinar, see [Creating a Zoom Webinar for a Broadcast](zoom-webinar-setup.md). 
+  - To create the Youtube Live, see *[Creating a Youtube Live for a Broadcast]*(Not Yet Written)
 
 Your Building camera setup determines which  which **scene collection** OBS should be on:
 
@@ -40,7 +42,7 @@ Your Building camera setup determines which  which **scene collection** OBS shou
    - **Quail:** the closet on the left side of the rostrum.
    - **Alkire:** the AV closet in the southwest hallway. 
    - **Independence:** Stake workroom in southwest hallway, Laptop is connected to Building Video Distribution rack.
-      >The Pulpit audio needs to be on for the video rack to turn on so you can receive video signal from the cameras. Instruct whoever is presiding to not turn the pulpit off immediately after the final amen is said to give the broadcast team time to end the broadcast correctly. 60 seconds is sufficent time for us to end the stream and then they can turn the pulpit off.
+      >In the Independence Building, the Pulpit audio needs to be on for the video rack to turn on so you can receive video signal from the cameras. Instruct whoever is presiding to not turn the pulpit off immediately after the closing prayer is completed to give the broadcast team time to end the broadcast correctly. 60 seconds is sufficent. 
 
 2. **Power on the laptop.** It logs in by itself. *You should see:* the desktop, with the dock down the left side: Chrome, Zoom, OBS, OBS Config Reset and Camera Power.
 
@@ -52,8 +54,8 @@ Your Building camera setup determines which  which **scene collection** OBS shou
          
       > The **Quail** Building is currently set up and taken down each time it is used. This may change in the future and this guide will be updated if/when that occurs.
 
-   - **Independence:** has the network cable and USB Audio Capture Device, it also has the follwing: **USB3.0 Video** (the House Left camera) and the **ATEM Mini** (House Right). The cables are already plugged in: **leave them alone**. The video is only sent while the **pulpit is turned on**: turning the pulpit off shuts down the video rack, and it takes almost a minute to power back up via automatic sequence. 
-      >Video is run this way due to differnt opperational requirements in the Independence building
+   - **Independence:** has the network cable and USB Audio Capture Device, it also has the following: **USB3.0 Video** (the House Left camera) and the **ATEM Mini** (House Right). The cables are already plugged in: **leave them alone**. The video is only sent while the **pulpit is turned on**: turning the pulpit off shuts down the video rack, and it takes almost a minute to power back up via automatic sequence. 
+      >Video is run this way due to different operational requirements in the Independence building 
 
       
 
@@ -63,15 +65,15 @@ A quick checklist. Each item ends with what you should see.
 
 1. **Open OBS Studio.** *You should see:* one large picture in the middle. That picture is exactly what viewers will see. The picture will likely be **black** if the camera isn't on yet; step 3 fixes that. If you've already started turning the camera on, be patient. If **Camera Power** says the camera is on but there's still no picture, see [No camera picture](#no-camera-picture).
 
-   <img src="images/s1-obs-opened.png" width="700" alt="OBS just after it opens: the picture is black because the camera is still off">
+   <img src="images/Stream-Setup/s1-obs-opened.png" width="700" alt="OBS just after it opens: the picture is black because the camera is still off">
 
 2. **Scene collection.** Verify that the correct **Scene Collection** is open. *You should see:* its name in the OBS title bar. If you need to change it, use the **Scene Collection** menu.
 
-   <img src="images/s2-title-bar.png" width="700" alt="The OBS title bar showing the scene collection: Sacrament - Alkire and Quail Building">
+   <img src="images/Stream-Setup/s2-title-bar.png" width="700" alt="The OBS title bar showing the scene collection: Sacrament - Alkire and Quail Building">
 
    To change it, open the **Scene Collection** menu and pick the Sacrament one for your building. The one in use is ticked:
 
-   <img src="images/s2-scene-collection-menu.png" width="380" alt="The Scene Collection menu: Sacrament - Alkire and Quail Building ticked, Sacrament - Independence Building below it">
+   <img src="images/Stream-Setup/s2-scene-collection-menu.png" width="380" alt="The Scene Collection menu: Sacrament - Alkire and Quail Building ticked, Sacrament - Independence Building below it">
 
    > ⚠ **Don't use the Stake Meeting scene collections** in this menu. They are for stake meetings only, need a more complex setup to work, and are not covered by this guide.
 
@@ -80,24 +82,24 @@ A quick checklist. Each item ends with what you should see.
    **3A. Camera power.** Click **Camera Power** in the dock (the CAMERA icon, below OBS Config Reset). Its icon shows whether the camera is on: **red** is off, **green** is on. In the window that opens, click **Turn on**. This can be done before or after OBS is open: *Camera Power works completely independently of OBS.* It shows one or two cameras depending on how many it finds when scanning the network:
    - **Alkire and Quail:** one camera, **PTZ Camera**.
 
-     <img src="images/cp1-camera-power-standby.png" width="360" alt="Camera Power with the camera in standby and the Turn on button"> <img src="images/cp1b-icon-off.png" width="70" alt="The Camera Power dock icon, red: off">
+     <img src="images/Stream-Setup/cp1-camera-power-standby.png" width="360" alt="Camera Power with the camera in standby and the Turn on button"> <img src="images/cp1b-icon-off.png" width="70" alt="The Camera Power dock icon, red: off">
 
    - **Independence:** two cameras, **PTZ House Left** and **PTZ House Right**. Click **Turn all on**. The dock icon has two squares, **L** and **R**, as seen from the pews:
       >if one is on and one is off you can turn them on individually
 
-     <img src="images/cp-two-standby.png" width="300" alt="Camera Power in Independence: 2 cameras found, both in standby, with Turn all on"> <img src="images/cp-two-on.png" width="300" alt="Camera Power in Independence: both cameras on, with Turn all off">
+     <img src="images/Stream-Setup/cp-two-standby.png" width="300" alt="Camera Power in Independence: 2 cameras found, both in standby, with Turn all on"> <img src="images/cp-two-on.png" width="300" alt="Camera Power in Independence: both cameras on, with Turn all off">
 
-     <img src="images/cp-two-icon-off.png" width="60" alt="Two-camera dock icon, both red: off"> <img src="images/cp-two-icon-turning-on.png" width="60" alt="Two-camera dock icon, both amber: turning on"> <img src="images/cp-two-icon-on.png" width="60" alt="Two-camera dock icon, both green: on">
+     <img src="images/Stream-Setup/cp-two-icon-off.png" width="60" alt="Two-camera dock icon, both red: off"> <img src="images/cp-two-icon-turning-on.png" width="60" alt="Two-camera dock icon, both amber: turning on"> <img src="images/cp-two-icon-on.png" width="60" alt="Two-camera dock icon, both green: on">
 
    While the camera starts up, the button says **Turning on…** and the icon turns **amber** with a wheel. *You should see:* after about **30 seconds**, the window says **On**, the icon turns **green**, and the camera picture appears in OBS if open. **No picture after 60 seconds?** Go to [No camera picture](#no-camera-picture) to troubleshoot
 
-   <img src="images/cp2-camera-power-turning-on.png" width="360" alt="Camera Power while the camera is turning on"> <img src="images/cp2b-icon-turning-on.png" width="70" alt="The Camera Power dock icon, amber with a wheel: turning on">
+   <img src="images/Stream-Setup/cp2-camera-power-turning-on.png" width="360" alt="Camera Power while the camera is turning on"> <img src="images/cp2b-icon-turning-on.png" width="70" alt="The Camera Power dock icon, amber with a wheel: turning on">
 
-   <img src="images/cp3-camera-power-on.png" width="360" alt="Camera Power with the camera on and the Turn off button"> <img src="images/cp3b-icon-on.png" width="70" alt="The Camera Power dock icon, green: on">
+   <img src="images/Stream-Setup/cp3-camera-power-on.png" width="360" alt="Camera Power with the camera on and the Turn off button"> <img src="images/cp3b-icon-on.png" width="70" alt="The Camera Power dock icon, green: on">
 
    *Another way:* in OBS's **PTZ Controls** dock, right-click the camera (**PTZ Camera**) and choose **Power On**. The same menu item says **Power Off** while the camera is on, as here. Unlike Camera Power, OBS doesn't ask before turning the camera off, so take care not to click it during a meeting.
 
-   <img src="images/s3-ptz-right-click-menu.png" width="420" alt="The PTZ Controls dock with PTZ Camera right-clicked: Power Off at the top of the menu">
+   <img src="images/Stream-Setup/s3-ptz-right-click-menu.png" width="420" alt="The PTZ Controls dock with PTZ Camera right-clicked: Power Off at the top of the menu">
 
    **3B. Camera control.** OBS opens on the last scene that was used. Pick a different preset scene, such as **Pulpit - P0**, and check that the camera moves to it. Then pick **Full Room - P3** (in Independence, **Left Full Room - P3**) to set it back. *You should see:* the camera move to each preset, and end on the full room view.
 
@@ -109,7 +111,7 @@ A quick checklist. Each item ends with what you should see.
 
    > **USB Audio** is set to **-8.0 dB** by default. Testing showed this is loud enough to hear well, and soft enough not to peak or clip when there are loud moments. OBS also applies a series of filters to even out the sound and remove most of the noise picked up along the way.
 
-   <img src="images/s6-audio-mixer.png" width="520" alt="The Audio Mixer: USB Audio at -8.0 dB, its bar moving in the green around -20">
+   <img src="images/Stream-Setup/s6-audio-mixer.png" width="520" alt="The Audio Mixer: USB Audio at -8.0 dB, its bar moving in the green around -20">
 
 5. **OBS Blade** (if you're using a phone or tablet to change scenes): connect it now. See [OBS Blade](#obs-blade-changing-scenes-from-a-phone-or-tablet).
    >Due to Currnet Wireless coverage this option is not recomended in the Quail Building
@@ -122,15 +124,15 @@ OBS sends its picture to Zoom as a camera, and its sound as a microphone.
 
 1. In OBS, click **Start Virtual Camera** (in the **Controls** dock).
 
-   <img src="images/s7-controls-virtual-camera.png" width="420" alt="The Controls dock with Start Virtual Camera outlined">
+   <img src="images/Stream-Setup/s7-controls-virtual-camera.png" width="420" alt="The Controls dock with Start Virtual Camera outlined">
 
 2. Open **Zoom Workplace**. It is signed in to the unit's Zoom account. The meeting is in the list on the right of the **Home** screen: open it and start it. TODO: confirm the click (the meeting, or its **...** menu).
 
-   <img src="images/zoom1-home.png" width="640" alt="Zoom Workplace Home screen with the ward's weekly meeting outlined in the list on the right">
+   <img src="images/Stream-Setup/zoom1-home.png" width="640" alt="Zoom Workplace Home screen with the ward's weekly meeting outlined in the list on the right">
 
    **Zoom window won't show up?** Zoom may already be running in the background. Click the **Zoom** icon in the top bar (top right of the screen) and click **Open Zoom Workplace**.
 
-   <img src="images/zoom0-open-workplace.png" width="220" alt="Zoom's top-bar menu with Open Zoom Workplace outlined">
+   <img src="images/Stream-Setup/zoom0-open-workplace.png" width="220" alt="Zoom's top-bar menu with Open Zoom Workplace outlined">
 
 3. Zoom shows a preview window before the meeting starts:
    - In the **camera** list (on the right, under the picture), pick **OBS Virtual Camera**. The preview should show the same picture as OBS.
@@ -138,20 +140,20 @@ OBS sends its picture to Zoom as a camera, and its sound as a microphone.
    - Open the **audio** list (on the left) and check the next step's three settings.
    - Click **Start**.
 
-   <img src="images/zoom2-preview-camera.png" width="480" alt="Zoom preview window: the camera list set to OBS Virtual Camera and the Start button outlined; the preview shows the chapel">
+   <img src="images/Stream-Setup/zoom2-preview-camera.png" width="480" alt="Zoom preview window: the camera list set to OBS Virtual Camera and the Start button outlined; the preview shows the chapel">
 
 4. In the **audio** list (in the preview window, or the arrow next to **Audio** in the meeting), tick:
    - **Select a microphone:** **OBS Mic (for Zoom)**, picked by name (not "Same as System").
    - **Select a speaker:** the laptop's sound device (**Sound Blaster Play! 3** at Quail). **Never** pick "OBS Monitoring (not for Zoom)": that sends the meeting back into the microphone and makes a howl.
    - **Microphone modes:** **Original sound for musicians**. Without it, Zoom chops up the music. Check it at the start of every meeting.
 
-   <img src="images/zoom3-audio-menu.png" width="340" alt="Zoom audio list with OBS Mic (for Zoom), Sound Blaster Play! 3 Analog Stereo and Original sound for musicians ticked and outlined">
+   <img src="images/Stream-Setup/zoom3-audio-menu.png" width="340" alt="Zoom audio list with OBS Mic (for Zoom), Sound Blaster Play! 3 Analog Stereo and Original sound for musicians ticked and outlined">
 
 5. The meeting opens as a **practice session**: only the hosts and panelists can see and hear it, and it says **You are in a practice session** at the top. Use this time to check the picture and sound. About **5 minutes before** the meeting starts, click **Start webinar** to go live.
 
 *You should see:* the OBS picture in Zoom, **OBS Mic (for Zoom)** under **Microphone**, and **Original sound for musicians** picked. (Here the **Audio** panel is open on the right: click the arrow next to **Audio**, then **Audio settings**.)
 
-<img src="images/zoom4-in-meeting.png" width="900" alt="Zoom meeting in a practice session showing the OBS picture of the chapel; Start webinar, the OBS Mic (for Zoom) microphone, Original sound for musicians and the End button are outlined">
+<img src="images/Stream-Setup/zoom4-in-meeting.png" width="900" alt="Zoom meeting in a practice session showing the OBS picture of the chapel; Start webinar, the OBS Mic (for Zoom) microphone, Original sound for musicians and the End button are outlined">
 
 ### On YouTube
 
@@ -167,7 +169,7 @@ OBS sends the stream to YouTube itself. Nothing else needs to be open.
 
 3. In OBS, click **Start Streaming** (in the **Controls** dock).
 
-   <img src="images/s15-controls-start-streaming.png" width="420" alt="The Controls dock with Start Streaming outlined">
+   <img src="images/Stream-Setup/s15-controls-start-streaming.png" width="420" alt="The Controls dock with Start Streaming outlined">
 
 4. Open **YouTube Studio** (TODO: link and login) and check the stream preview there.
 
@@ -185,7 +187,7 @@ Click a scene in the **Scenes** list. It goes **live straight away**: viewers se
 
 A preset scene moves the camera while it is live, so **viewers see the camera move**.
 
-<img src="images/s18-scenes-list.png" width="240" alt="The Scenes list, with Full Room - P3 picked">
+<img src="images/Stream-Setup/s18-scenes-list.png" width="240" alt="The Scenes list, with Full Room - P3 picked">
 
 ### Camera Presets and Scenes
    >Preset Scenes trigger the camera to move to the preset assigned to a scene. The Independence Building has a left and a right for each scene listed. The Sacrament scene is designed to comply with the General Handbook, by not transmitting the Camera video or system audio. This scene shows a picutre of Jesus Christ with an instrumental music playlist of scarament hymns in place of the camera and microphone audio
@@ -204,9 +206,9 @@ A preset scene moves the camera while it is live, so **viewers see the camera mo
 |NONE|NONE|Sacrament|
 
 
-<img src="images/s19-ptz-controls.png" width="420" alt="The PTZ Controls dock: the arrows, zoom, the presets and the camera">
+<img src="images/Stream-Setup/s19-ptz-controls.png" width="420" alt="The PTZ Controls dock: the arrows, zoom, the presets and the camera">
 
-<img src="images/s20-sacrament-scene.png" width="700" alt="The Sacrament scene: the sacrament picture with its message, and only Sacrament Music in the Audio Mixer">
+<img src="images/Stream-Setup/s20-sacrament-scene.png" width="700" alt="The Sacrament scene: the sacrament picture with its message, and only Sacrament Music in the Audio Mixer">
 
 ### What's in a camera scene
 
@@ -217,7 +219,7 @@ Every camera scene has the same four sources:
 - **Preset - …**: moves the camera to this scene's preset when the scene goes live.
 - **The camera picture** (outlined): **PTZ Camera - NDI** in Alkire and Quail (the picture comes over the network); **House Left - USB3.0 Video** or **House Right - ATEM Mini** in Independence (the picture comes through a USB capture device).
 
-<img src="images/src-camera-scene.png" width="240" alt="Sources for an Alkire and Quail camera scene: PTZ Camera (hidden), USB Audio, Preset - Piano and Pulpit, and PTZ Camera - NDI outlined"> <img src="images/src-ind-camera-scenes.png" width="480" alt="Sources for Independence Left and Right camera scenes, with House Left - USB3.0 Video and House Right - ATEM Mini outlined">
+<img src="images/Stream-Setup/src-camera-scene.png" width="240" alt="Sources for an Alkire and Quail camera scene: PTZ Camera (hidden), USB Audio, Preset - Piano and Pulpit, and PTZ Camera - NDI outlined"> <img src="images/src-ind-camera-scenes.png" width="480" alt="Sources for Independence Left and Right camera scenes, with House Left - USB3.0 Video and House Right - ATEM Mini outlined">
 
 Don't change these during a meeting. The troubleshooting below says when to open one.
 
@@ -225,11 +227,11 @@ Don't change these during a meeting. The troubleshooting below says when to open
 
 Independence has two cameras, so **Sacrament - Independence Building** has **twice the preset scenes**: each one comes as a **Left** and a **Right** version, one for each camera (as seen from the pews). Pick the version for the camera you want: **Left Pulpit - P0** moves and shows the House Left camera, **Right Pulpit - P0** the House Right camera. **Sacrament** is not duplicated and works the same as in the other buildings.
 
-<img src="images/ind-scenes-list.png" width="240" alt="The Independence Scenes list: Left and Right versions of every preset, P0 to P8, then Sacrament">
+<img src="images/Stream-Setup/ind-scenes-list.png" width="240" alt="The Independence Scenes list: Left and Right versions of every preset, P0 to P8, then Sacrament">
 
 The **PTZ Controls** dock lists **both cameras**. The arrows, zoom and the preset list work on the **highlighted** camera only; click the other camera's name to switch. Picking a Left or Right scene also highlights its camera (that is **Auto Select Camera**, ticked in the dock's right-click menu).
 
-<img src="images/ind-ptz-controls.png" width="480" alt="PTZ Controls in Independence: PTZ House Left with a warning sign, PTZ House Right highlighted, and the Right presets">
+<img src="images/Stream-Setup/ind-ptz-controls.png" width="480" alt="PTZ Controls in Independence: PTZ House Left with a warning sign, PTZ House Right highlighted, and the Right presets">
 
 A **⚠** next to a camera means OBS can't reach it (here House Left, because this picture was taken at Quail, which has no House Left camera). In Independence, if you see the triangle, see [No Camera Control](#no-camera-control). **Camera Power** may also give you a clue about what's going on.
 
@@ -253,22 +255,22 @@ Do this once for each building's laptop. Your phone must already be on **Lehi** 
 
 1. **On the laptop**, in OBS, open the **Tools** menu and click **WebSocket Server Settings**, then click **Show Connect Info**. The **WebSocket Connect Info** window shows the laptop's address (**Server IP**), the **Server Password** and a **Connect QR** code. (They are blurred in these pictures because they hold the password.)
 
-   <img src="images/blade0a-tools-menu.png" width="220" alt="OBS Tools menu with WebSocket Server Settings outlined"> <img src="images/blade0b-websocket-settings.png" width="420" alt="WebSocket Server Settings with the Show Connect Info button outlined">
+   <img src="images/Stream-Setup/blade0a-tools-menu.png" width="220" alt="OBS Tools menu with WebSocket Server Settings outlined"> <img src="images/blade0b-websocket-settings.png" width="420" alt="WebSocket Server Settings with the Show Connect Info button outlined">
 
-   <img src="images/blade0c-connect-info.png" width="320" alt="WebSocket Connect Info window with the Connect QR outlined; the address, password and QR code are blurred">
+   <img src="images/Stream-Setup/blade0c-connect-info.png" width="320" alt="WebSocket Connect Info window with the Connect QR outlined; the address, password and QR code are blurred">
 
 2. **On your phone**, open OBS Blade and add the laptop one of two ways:
    - **Scan the QR code (easiest):** under **Quick Connect**, tap the **QR code** button, tap **Scan**, and point the phone at the **Connect QR** on the laptop screen. The address and password come from the code, so there's nothing to type.
 
-     <img src="images/blade1-quick-connect.png" width="300" alt="OBS Blade Quick Connect with the QR code tab picked and the Scan button outlined">
+     <img src="images/Stream-Setup/blade1-quick-connect.png" width="300" alt="OBS Blade Quick Connect with the QR code tab picked and the Scan button outlined">
 
    - **Autodiscover:** tap the **antenna** button. OBS Blade looks for OBS on the Wi-Fi and lists the laptop's address; check it matches **Server IP** in the Connect Info window and tap it. When it asks for the password, type the **Server Password** shown in the Connect Info window.
 
-     <img src="images/blade1b-autodiscover.png" width="300" alt="OBS Blade Autodiscover with the antenna tab picked and the found laptop address outlined (address blurred)">
+     <img src="images/Stream-Setup/blade1b-autodiscover.png" width="300" alt="OBS Blade Autodiscover with the antenna tab picked and the found laptop address outlined (address blurred)">
 
 3. OBS Blade connects and asks for a name. Type the building name (for example **Quail Broadcast**) and tap **Save**. Next time, it is in **Saved Connections**.
 
-   <img src="images/blade2-save-connection.png" width="300" alt="OBS Blade Save Connection box with Quail Broadcast typed in and the Save button outlined">
+   <img src="images/Stream-Setup/blade2-save-connection.png" width="300" alt="OBS Blade Save Connection box with Quail Broadcast typed in and the Save button outlined">
 
 4. **On the laptop**, close the **WebSocket Connect Info** window and **Cancel** the settings window. They show the password, so don't leave them on screen. Don't click **Generate Password**: that would disconnect every phone already set up.
 
@@ -279,7 +281,7 @@ Do this once for each building's laptop. Your phone must already be on **Lehi** 
    > ⚠ **Quail:** the Wi-Fi doesn't reach the chapel **reliably**, so OBS Blade isn't a stable option there yet. Change scenes on the laptop instead.
 3. Open **OBS Blade**. Under **Saved Connections**, find the one for this laptop (for example **Quail Broadcast**). When it says **Online**, tap **Connect**. (Swipe sideways if there is more than one saved connection.)
 
-   <img src="images/blade3-connect.png" width="300" alt="OBS Blade home screen: the Quail Broadcast saved connection shows Online, with the Connect button outlined">
+   <img src="images/Stream-Setup/blade3-connect.png" width="300" alt="OBS Blade home screen: the Quail Broadcast saved connection shows Online, with the Connect button outlined">
 
    If there is no saved connection for this laptop, add one first: see [First time: add the laptop](#first-time-add-the-laptop).
 
@@ -292,7 +294,7 @@ Do this once for each building's laptop. Your phone must already be on **Lehi** 
 - Scroll down and open **Current OBS scene preview** to see what's going out, without walking to the laptop.
 - **YouTube only:** OBS Blade can also **start and stop the stream**, the same as **Start Streaming** and **Stop Streaming** in OBS. (On Zoom it doesn't apply: Zoom uses the virtual camera, which is started on the laptop.) TODO: screenshot of the start/stop control, taken in a YouTube building.
 
-<img src="images/blade4-scenes.png" width="300" alt="OBS Blade Dashboard: a button for each scene, Pulpit - P0 to Choir - P8 and Sacrament, with Rostrum - P2 outlined in red as the live scene"> <img src="images/blade5-preview.png" width="300" alt="OBS Blade Dashboard scrolled down: Piano and Pulpit - P6 live, and the Current OBS scene preview showing the chapel">
+<img src="images/Stream-Setup/blade4-scenes.png" width="300" alt="OBS Blade Dashboard: a button for each scene, Pulpit - P0 to Choir - P8 and Sacrament, with Rostrum - P2 outlined in red as the live scene"> <img src="images/blade5-preview.png" width="300" alt="OBS Blade Dashboard scrolled down: Piano and Pulpit - P6 live, and the Current OBS scene preview showing the chapel">
 
 ### If OBS Blade won't connect
 
@@ -308,12 +310,12 @@ End the meeting after the closing prayer is over.
 - **Zoom:**
   1. Click **End** (bottom right of the meeting), then **always** click **End webinar for all**. Never pick **Leave webinar**: that leaves the webinar running without you.
 
-     <img src="images/zoom5-end-for-all.png" width="560" alt="Zoom's End choices: End webinar for all (outlined) and Leave webinar, with Cancel below">
+     <img src="images/Stream-Setup/zoom5-end-for-all.png" width="560" alt="Zoom's End choices: End webinar for all (outlined) and Leave webinar, with Cancel below">
 
   2. In OBS, click **Stop Virtual Camera**.
   3. Quit Zoom: click the **Zoom** icon in the top bar (top right of the screen) and click **Exit**. (Closing the window leaves Zoom running in the background.)
 
-     <img src="images/zoom6-exit.png" width="220" alt="Zoom's top-bar menu with Exit outlined at the bottom">
+     <img src="images/Stream-Setup/zoom6-exit.png" width="220" alt="Zoom's top-bar menu with Exit outlined at the bottom">
 
 - **YouTube:** click **Stop Streaming** in OBS. TODO: whether anything also needs to be done in YouTube Studio.
 
@@ -323,15 +325,15 @@ End the meeting after the closing prayer is over.
 
 1. **Close OBS first.** Camera Power won't turn a camera off while OBS is open, because the stream would lose its picture. If you try, it says so:
 
-   <img src="images/cp5-close-obs-first.png" width="480" alt="Close OBS first: OBS is open, so PTZ Camera can't be turned off from here">
+   <img src="images/Stream-Setup/cp5-close-obs-first.png" width="480" alt="Close OBS first: OBS is open, so PTZ Camera can't be turned off from here">
 
 2. **Click Camera Power in the dock**, then **Turn off** (in Independence, **Turn all off**). It asks first; click **Turn off** again:
 
-   <img src="images/cp4-turn-off-confirm.png" width="480" alt="Turn off PTZ Camera? Cancel or Turn off">
+   <img src="images/Stream-Setup/cp4-turn-off-confirm.png" width="480" alt="Turn off PTZ Camera? Cancel or Turn off">
 
 3. The window says **Going into standby…** for a few seconds, then **Standby (off)**, and the dock icon turns **red**.
 
-   <img src="images/cp6-camera-power-turning-off.png" width="360" alt="Camera Power while the camera goes into standby"> <img src="images/cp1b-icon-off.png" width="70" alt="The Camera Power dock icon, red: off">
+   <img src="images/Stream-Setup/cp6-camera-power-turning-off.png" width="360" alt="Camera Power while the camera goes into standby"> <img src="images/cp1b-icon-off.png" width="70" alt="The Camera Power dock icon, red: off">
 
 TODO: putting away the equipment, shutting down the laptop.
 
@@ -351,7 +353,7 @@ TODO: putting away the equipment, shutting down the laptop.
 | OBS Blade won't connect | See [If OBS Blade won't connect](#if-obs-blade-wont-connect). |
 | A scene or dock is missing, or OBS looks different | **Not during a stream.** Afterwards, close OBS and run the configuration update. See [Resetting the OBS configuration to the defaults](../README.md#resetting-the-obs-configuration-to-the-defaults). |
 
-<img src="images/s26-advanced-audio-properties.png" width="700" alt="Advanced Audio Properties: USB Audio at -8.0 dB with Audio Monitoring Enable ticked">
+<img src="images/Stream-Setup/s26-advanced-audio-properties.png" width="700" alt="Advanced Audio Properties: USB Audio at -8.0 dB with Audio Monitoring Enable ticked">
 
 ### No camera picture
 
@@ -361,7 +363,7 @@ Use this when the camera picture hasn't appeared **60 seconds** after turning th
 2. **Check the laptop's network cable.** The laptop steers the cameras over the network.
 3. **Alkire and Quail:** the camera's picture also comes over the network (NDI), so the network cable carries both. If the picture is still black, double-click **PTZ Camera - NDI** in the Sources list (see [What's in a camera scene](#whats-in-a-camera-scene)). **Source name** should show the camera, **UHD CAMERA (NDI HX3, …)**. If it's blank or shows something else, pick the camera from that list and click **OK**. Otherwise click **Cancel**.
 
-   <img src="images/ndi-source-properties.png" width="520" alt="Properties for PTZ Camera - NDI: the chapel picture, and Source name set to UHD CAMERA (NDI HX3, address blurred), outlined">
+   <img src="images/Stream-Setup/ndi-source-properties.png" width="520" alt="Properties for PTZ Camera - NDI: the chapel picture, and Source name set to UHD CAMERA (NDI HX3, address blurred), outlined">
 4. **Independence:**
    - **Is the pulpit turned on?** The pulpit powers the video rack. If it was off, turn it on and wait about a minute for the rack to start up.
    - **Are both USB video capture devices plugged in** to the laptop?
