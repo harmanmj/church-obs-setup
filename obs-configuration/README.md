@@ -23,7 +23,7 @@ The control laptop's collection (**Stake Meeting - Independence Building - Contr
 
 ## Alkire and Quail Building
 
-One camera, at 192.168.111.245. Its video comes into OBS over NDI. Audio Comes in VIA USB Audio Card. In both collections the camera's NDI source (PTZ Camera - NDI) has **Timeout: Clear/reset the last received content (3sec)**, so when the camera goes into standby the scenes go black instead of holding its last picture.
+One camera, at 192.168.111.245. Its video comes into OBS over NDI. Audio Comes in VIA USB Audio Card. In the Sacrament and Single Camera collections the camera's NDI source (PTZ Camera - NDI) has **Timeout: Clear/reset the last received content (3sec)**, so when the camera goes into standby the scenes go black instead of holding its last picture.
 
 **Sacrament - Alkire and Quail Building**
 - Scenes: P0 to P8, Sacrament.
