@@ -19,7 +19,7 @@ The control laptop's collection (**Stake Meeting - Independence Building - Contr
 - **Preset scenes** are named with the camera preset they recall: Pulpit - P0, Chorister - P1, Rostrum - P2, Full Room - P3, Piano - P4, Speaker Close-up - P5, Piano and Pulpit - P6, Organ - P7, Choir - P8. Picking one moves the camera to that preset. The positions themselves are saved in the camera, not in these files. The Two Cameras and Independence stake collections have scenes only for P0 to P3; other positions are set as needed with the PTZ Controls dock, where all nine presets are still listed as a starting point.
 - **Camera** scenes (Stake Meeting only) show the camera without recalling a preset, so it stays where it is and you steer it with the PTZ Controls dock.
 - **Sacrament** plays the sacrament graphic and music, with no microphone. Changing to it switches the Zoom audio from the microphone to the music, and changing back switches it again.
-- **Sound** comes from the "USB Audio" source (the Sound Blaster where there is one) in every scene except Sacrament. It starts at -8 dB with four notch filters (hum, squeal and two tones). The cameras' own audio isn't used.
+- **Sound** comes from the "USB Audio" source (the Sound Blaster where there is one) in every scene except Sacrament (and Prelude and Full Room - P3 in the Two Cameras collection). It starts at -8 dB with four notch filters (hum, squeal and two tones). The cameras' own audio isn't used.
 
 ## Alkire and Quail Building
 
@@ -36,9 +36,11 @@ One camera, at 192.168.111.245. Its video comes into OBS over NDI. Audio Comes i
 
 **Stake Meeting - Alkire and Quail Building - Two Cameras**
 For a stake meeting with a second, **movable** PTZ camera on a stand, placed wherever the meeting needs it, as well as the mounted camera.
-- Scenes: Mounted Camera, Movable Camera, Pulpit - P0, Chorister - P1, Rostrum - P2, Full Room - P3, Sacrament, Lower Thirds - Lyrics, Lower Thirds - Speakers, Lower Thirds - Camera. Mounted Camera is the Single Camera collection's Camera scene; the P0 to P3 presets and Lower Thirds - Camera use the mounted camera.
+- Scenes: Mounted Camera, Movable Camera, Pulpit - P0, Chorister - P1, Rostrum - P2, Full Room - P3, Prelude, Sacrament, Lower Thirds - Lyrics, Lower Thirds - Speakers, Lower Thirds - Camera. Mounted Camera is the Single Camera collection's Camera scene; the P0 to P3 presets and Lower Thirds - Camera use the mounted camera.
 - **Movable Camera** shows the movable camera, steered with the PTZ Controls dock. It has no preset scenes, because the camera points somewhere different each time it's moved.
-- Multiview: Mounted Camera, Movable Camera, Sacrament and the three Lower Thirds.
+- **Prelude** shows a picture and plays music, with no microphone, like Sacrament. The files go in the same folder as the sacrament playlist (`~/Documents/sacrament/`) and must be named `Prelude image.jpg` and `Prelude music.mp3`. The picture is fitted to the screen, and the music loops and starts from the beginning each time the scene is picked. To change either one, replace the file and keep the name. Until the files are there, the scene is black and silent.
+- **Full Room - P3** plays the Prelude music instead of the microphone (it has no USB Audio), so the music can keep playing over the room camera. Pick Pulpit - P0 or another camera scene when the meeting starts, to hear the microphone.
+- Multiview: Mounted Camera, Movable Camera, Prelude, Sacrament and the three Lower Thirds.
 - Both cameras' NDI sources have **Timeout: Clear/reset the last received content (3sec)**, so a camera in standby shows black instead of its last picture.
 
 **Setting up the movable camera** (once per computer; a collections update keeps both choices):
