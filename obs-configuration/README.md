@@ -28,19 +28,19 @@ The control laptop's collection (**Stake Meeting - Independence Building - Contr
 One camera, at 192.168.111.245. Its video comes into OBS over NDI. Audio Comes in VIA USB Audio Card. In the Sacrament and Single Camera collections the camera's NDI source (PTZ Camera - NDI) has **Timeout: Clear/reset the last received content (3sec)**, so when the camera goes into standby the scenes go black instead of holding its last picture.
 
 **Sacrament - Alkire and Quail Building**
-- Scenes: Pulpit - P0, Chorister - P1, Rostrum - P2, Full Room Meeting - P3, Full Room Prelude - P3, P4 to P8, Prelude - Alkire, Prelude - Quail, Sacrament.
-- Multiview: Pulpit - P0, Prelude - Alkire, Prelude - Quail and Sacrament.
+- Scenes: Prelude - Alkire, Prelude - Quail, Pulpit - P0, Chorister - P1, Rostrum - P2, Full Room Meeting - P3, Full Room Prelude - P3, P4 to P8, Sacrament.
+- Multiview: Prelude - Alkire, Prelude - Quail, Pulpit - P0 and Sacrament.
 
 **Stake Meeting - Alkire and Quail Building - Single Camera**
-- Scenes: Camera, Pulpit - P0, Chorister - P1, Rostrum - P2, Full Room Meeting - P3, Full Room Prelude - P3, P4 to P8, Prelude - Alkire, Prelude - Quail, Sacrament, Lower Thirds - Lyrics, Lower Thirds - Speakers. No Lower Thirds - Camera (or Video Overlay keyer): with one camera there is nothing to put in the corner.
-- Multiview: Camera, Prelude - Alkire, Prelude - Quail, Sacrament and the two Lower Thirds.
+- Scenes: Prelude - Alkire, Prelude - Quail, Camera, Pulpit - P0, Chorister - P1, Rostrum - P2, Full Room Meeting - P3, Full Room Prelude - P3, P4 to P8, Sacrament, Lower Thirds - Lyrics, Lower Thirds - Speakers. No Lower Thirds - Camera (or Video Overlay keyer): with one camera there is nothing to put in the corner.
+- Multiview: Prelude - Alkire, Prelude - Quail, Camera, Sacrament and the two Lower Thirds.
 - This collection used to be called **Stake Meeting - Alkire and Quail Building** (folder `stake-meeting-alkire-and-quail`). Computers set up before the rename still list the old one in OBS as well; it is safe to remove it (**Scene Collection** menu, open the old one, then **Remove**).
 
 **Stake Meeting - Alkire and Quail Building - Two Cameras**
 For a stake meeting with a second, **movable** PTZ camera on a stand, placed wherever the meeting needs it, as well as the mounted camera.
-- Scenes: Mounted Camera, Movable Camera, Pulpit - P0, Chorister - P1, Rostrum - P2, Full Room Meeting - P3, Full Room Prelude - P3, Prelude - Alkire, Prelude - Quail, Sacrament, Lower Thirds - Lyrics, Lower Thirds - Speakers, Lower Thirds - Camera. Mounted Camera is the Single Camera collection's Camera scene; the P0 to P3 presets and Lower Thirds - Camera use the mounted camera.
+- Scenes: Prelude - Alkire, Prelude - Quail, Mounted Camera, Movable Camera, Pulpit - P0, Chorister - P1, Rostrum - P2, Full Room Meeting - P3, Full Room Prelude - P3, Sacrament, Lower Thirds - Lyrics, Lower Thirds - Speakers, Lower Thirds - Camera. Mounted Camera is the Single Camera collection's Camera scene; the P0 to P3 presets and Lower Thirds - Camera use the mounted camera.
 - **Movable Camera** shows the movable camera, steered with the PTZ Controls dock. It has no preset scenes, because the camera points somewhere different each time it's moved.
-- Multiview: Mounted Camera, Movable Camera, Prelude - Alkire, Prelude - Quail, Sacrament and the three Lower Thirds.
+- Multiview: Prelude - Alkire, Prelude - Quail, Mounted Camera, Movable Camera, Sacrament and the three Lower Thirds.
 - Both cameras' NDI sources have **Timeout: Clear/reset the last received content (3sec)**, so a camera in standby shows black instead of its last picture.
 
 **Setting up the movable camera** (once per computer; a collections update keeps both choices):
@@ -61,15 +61,15 @@ The preset scenes come as a Left and a Right version ("Left Pulpit - P0", "Right
 **After setup, pick the capture devices.** The setup scripts can't choose them. On each computer, plug in both devices, open OBS, double-click each source above and pick its **Device**. Do it in each Independence collection. A collections update keeps the devices you picked.
 
 **Sacrament - Independence Building**
-- Scenes: Left and Right P0 to P8 (with Full Room Meeting - P3 and Full Room Prelude - P3 for each side in place of Full Room - P3), Prelude, Sacrament.
+- Scenes: Prelude, Left and Right P0 to P8 (with Full Room Meeting - P3 and Full Room Prelude - P3 for each side in place of Full Room - P3), Sacrament.
 - **Prelude** shows the Independence photo (`Prelude - Independence.jpg`) and plays the prelude music.
-- Multiview: Left Pulpit - P0, Right Pulpit - P0, Prelude and Sacrament.
+- Multiview: Prelude, Left Pulpit - P0, Right Pulpit - P0 and Sacrament.
 
 **Stake Meeting - Independence Building**
-- Scenes: Left Camera, Right Camera, Left and Right Pulpit - P0, Chorister - P1, Rostrum - P2, Full Room Meeting - P3 and Full Room Prelude - P3, Prelude, Sacrament, Blackmagic, Lower Thirds - Lyrics, Lower Thirds - Speakers, Lower Thirds - Camera.
+- Scenes: Prelude, Left Camera, Right Camera, Left and Right Pulpit - P0, Chorister - P1, Rostrum - P2, Full Room Meeting - P3 and Full Room Prelude - P3, Sacrament, Blackmagic, Lower Thirds - Lyrics, Lower Thirds - Speakers, Lower Thirds - Camera.
 - **Blackmagic** shows the House Right - ATEM Mini source full screen with sound from "USB Audio". Use it for whatever the ATEM Mini is switched to, such as the Rostrum HDMI or video from the work room.
 - **Prelude** shows the Independence photo with "Welcome" (Prelude Title; the rest of the wording is still to be decided, and goes in this collection file so a collections update keeps it) and plays the prelude music.
-- Multiview: Left Camera, Right Camera, Prelude, Sacrament, Blackmagic and the three Lower Thirds.
+- Multiview: Prelude, Left Camera, Right Camera, Sacrament, Blackmagic and the three Lower Thirds.
 - This is the "main OBS" that the control laptop watches.
 
 ## Lower thirds (Stake Meeting collections)

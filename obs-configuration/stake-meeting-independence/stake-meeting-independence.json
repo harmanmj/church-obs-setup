@@ -5137,6 +5137,9 @@
     "groups": [],
     "scene_order": [
         {
+            "name": "Prelude"
+        },
+        {
             "name": "Left Camera"
         },
         {
@@ -5171,9 +5174,6 @@
         },
         {
             "name": "Right Full Room Prelude - P3"
-        },
-        {
-            "name": "Prelude"
         },
         {
             "name": "Sacrament"

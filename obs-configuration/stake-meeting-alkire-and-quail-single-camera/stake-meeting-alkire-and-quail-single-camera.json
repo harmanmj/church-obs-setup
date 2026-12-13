@@ -4777,6 +4777,12 @@
     "groups": [],
     "scene_order": [
         {
+            "name": "Prelude - Alkire"
+        },
+        {
+            "name": "Prelude - Quail"
+        },
+        {
             "name": "Camera"
         },
         {
@@ -4808,12 +4814,6 @@
         },
         {
             "name": "Choir - P8"
-        },
-        {
-            "name": "Prelude - Alkire"
-        },
-        {
-            "name": "Prelude - Quail"
         },
         {
             "name": "Sacrament"

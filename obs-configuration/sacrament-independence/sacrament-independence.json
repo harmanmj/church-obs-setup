@@ -7148,6 +7148,9 @@
     "groups": [],
     "scene_order": [
         {
+            "name": "Prelude"
+        },
+        {
             "name": "Left Pulpit - P0"
         },
         {
@@ -7206,9 +7209,6 @@
         },
         {
             "name": "Right Choir - P8"
-        },
-        {
-            "name": "Prelude"
         },
         {
             "name": "Sacrament"

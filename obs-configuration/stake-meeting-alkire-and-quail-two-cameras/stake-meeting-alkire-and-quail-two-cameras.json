@@ -3743,6 +3743,12 @@
     "groups": [],
     "scene_order": [
         {
+            "name": "Prelude - Alkire"
+        },
+        {
+            "name": "Prelude - Quail"
+        },
+        {
             "name": "Mounted Camera"
         },
         {
@@ -3762,12 +3768,6 @@
         },
         {
             "name": "Full Room Prelude - P3"
-        },
-        {
-            "name": "Prelude - Alkire"
-        },
-        {
-            "name": "Prelude - Quail"
         },
         {
             "name": "Sacrament"
