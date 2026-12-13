@@ -42,7 +42,7 @@ later from OBS's **Scene Collection** menu.
 | Sacrament - Alkire and Quail Building | Alkire and Quail: one PTZ camera, video over NDI | Weekly sacrament meetings: the P0 to P8 preset scenes and Sacrament |
 | Sacrament - Independence Building | Independence: two PTZ cameras, video over USB capture devices from the video rack | Weekly sacrament meetings: Left and Right P0 to P8 and Sacrament |
 | Stake Meeting - Alkire and Quail Building - Single Camera | Alkire and Quail | Stake broadcasts, run on its own: adds a Camera scene and the lower thirds |
-| Stake Meeting - Alkire and Quail Building - Two Cameras | Alkire and Quail, plus a movable PTZ camera on a stand (NDI) | Stake broadcasts with a second camera: Mounted Camera and Movable Camera, P0 to P3 only, Sacrament and the lower thirds |
+| Stake Meeting - Alkire and Quail Building - Two Cameras | Alkire and Quail, plus up to two movable PTZ cameras on stands (NDI) | Stake broadcasts with more cameras: Mounted Camera, Movable Camera Left and Movable Camera Right, P0 to P3 only, Sacrament and the lower thirds |
 | Stake Meeting - Independence Building | Independence | Stake broadcasts: Left and Right Camera, Left and Right P0 to P3, Sacrament, Blackmagic and the lower thirds |
 
 For information on what each scene collection has, and how to pick the capture devices:

@@ -10,7 +10,7 @@ This folder holds every OBS scene collection, one folder each, and the OBS windo
 | 4 | `stake-meeting-alkire-and-quail-two-cameras` | Stake Meeting - Alkire and Quail Building - Two Cameras | Stake broadcasts with a second, movable camera |
 | 5 | `stake-meeting-independence` | Stake Meeting - Independence Building | Stake broadcasts |
 
-Any of them can be opened later from OBS's **Scene Collection** menu. The Sacrament and Stake Meeting collections open on Full Room - P3 (Left Full Room - P3 in Independence).
+Any of them can be opened later from OBS's **Scene Collection** menu. The Sacrament and Stake Meeting collections open on Full Room - P3 (Left Full Room - P3 in Independence, Full Room Prelude - P3 in Two Cameras).
 
 The control laptop's collection (**Stake Meeting - Independence Building - Control**) is no longer installed. It is kept, with its `monitor.html`, on the [`scene-collection-archive` branch](https://github.com/harmanmj/church-obs-setup/tree/scene-collection-archive/stake-meeting-independence-control) of harmanmj/church-obs-setup. Computers set up before then still list it in OBS; it is safe to remove it (**Scene Collection** menu, open it, then **Remove**).
 
@@ -19,7 +19,7 @@ The control laptop's collection (**Stake Meeting - Independence Building - Contr
 - **Preset scenes** are named with the camera preset they recall: Pulpit - P0, Chorister - P1, Rostrum - P2, Full Room - P3, Piano - P4, Speaker Close-up - P5, Piano and Pulpit - P6, Organ - P7, Choir - P8. Picking one moves the camera to that preset. The positions themselves are saved in the camera, not in these files. The Two Cameras and Independence stake collections have scenes only for P0 to P3; other positions are set as needed with the PTZ Controls dock, where all nine presets are still listed as a starting point.
 - **Camera** scenes (Stake Meeting only) show the camera without recalling a preset, so it stays where it is and you steer it with the PTZ Controls dock.
 - **Sacrament** plays the sacrament graphic and music, with no microphone. Changing to it switches the Zoom audio from the microphone to the music, and changing back switches it again.
-- **Sound** comes from the "USB Audio" source (the Sound Blaster where there is one) in every scene except Sacrament. It starts at -8 dB with four notch filters (hum, squeal and two tones). The cameras' own audio isn't used.
+- **Sound** comes from the "USB Audio" source (the Sound Blaster where there is one) in every scene except Sacrament (and Prelude and Full Room Prelude - P3 in the Two Cameras collection). It starts at -8 dB with four notch filters (hum, squeal and two tones). The cameras' own audio isn't used.
 
 ## Alkire and Quail Building
 
@@ -35,15 +35,17 @@ One camera, at 192.168.111.245. Its video comes into OBS over NDI. Audio Comes i
 - This collection used to be called **Stake Meeting - Alkire and Quail Building** (folder `stake-meeting-alkire-and-quail`). Computers set up before the rename still list the old one in OBS as well; it is safe to remove it (**Scene Collection** menu, open the old one, then **Remove**).
 
 **Stake Meeting - Alkire and Quail Building - Two Cameras**
-For a stake meeting with a second, **movable** PTZ camera on a stand, placed wherever the meeting needs it, as well as the mounted camera.
-- Scenes: Mounted Camera, Movable Camera, Pulpit - P0, Chorister - P1, Rostrum - P2, Full Room - P3, Sacrament, Lower Thirds - Lyrics, Lower Thirds - Speakers, Lower Thirds - Camera. Mounted Camera is the Single Camera collection's Camera scene; the P0 to P3 presets and Lower Thirds - Camera use the mounted camera.
-- **Movable Camera** shows the movable camera, steered with the PTZ Controls dock. It has no preset scenes, because the camera points somewhere different each time it's moved.
-- Multiview: Mounted Camera, Movable Camera, Sacrament and the three Lower Thirds.
-- Both cameras' NDI sources have **Timeout: Clear/reset the last received content (3sec)**, so a camera in standby shows black instead of its last picture.
+For a stake meeting with up to two **movable** PTZ cameras on stands (Left and Right), placed wherever the meeting needs them, as well as the mounted camera. The name says Two Cameras, but it has room for three.
+- Scenes: Mounted Camera, Movable Camera Left, Movable Camera Right, Pulpit - P0, Chorister - P1, Rostrum - P2, Full Room Meeting - P3, Full Room Prelude - P3, Prelude, Sacrament, Lower Thirds - Lyrics, Lower Thirds - Speakers, Lower Thirds - Camera. Mounted Camera is the Single Camera collection's Camera scene; the P0 to P3 presets and Lower Thirds - Camera use the mounted camera.
+- **Movable Camera Left** and **Movable Camera Right** each show one movable camera, steered with the PTZ Controls dock. They have no preset scenes, because the cameras point somewhere different each time they're moved. (Movable Camera Left is the one that used to be called Movable Camera; a collections update keeps the camera picked for it.)
+- **Prelude** shows a picture and plays music, with no microphone, like Sacrament. The files go in the same folder as the sacrament playlist (`~/Documents/sacrament/`) and must be named `Prelude image.jpg` and `Prelude music.mp3`. The picture is fitted to the screen, and the music loops and starts from the beginning each time the scene is picked. To change either one, replace the file and keep the name. Until the files are there, the scene is black and silent.
+- **Full Room** comes twice, both recalling the Full Room preset. **Full Room Prelude - P3** plays the Prelude music instead of the microphone, so the music can keep playing over the room camera; the collection opens on it. **Full Room Meeting - P3** has the microphone, like the other camera scenes. Change to it (or any other camera scene) when the meeting starts.
+- Multiview: Mounted Camera, Movable Camera Left, Movable Camera Right, Prelude, Sacrament and the three Lower Thirds.
+- All three cameras' NDI sources have **Timeout: Clear/reset the last received content (3sec)**, so a camera in standby shows black instead of its last picture.
 
-**Setting up the movable camera** (once per computer; a collections update keeps both choices):
-1. Double-click **Movable Camera - NDI** (in the Movable Camera scene) and pick the camera under **Source name**.
-2. In the PTZ Controls dock, select **Movable PTZ Camera**, open its settings (the gear) and type the camera's IP address. Give the camera a fixed address (or a DHCP reservation) if you can; if its address changes, type the new one here.
+**Setting up the movable cameras** (once per computer, for Left and for Right; a collections update keeps both choices):
+1. Double-click **Movable Camera Left - NDI** (in the Movable Camera Left scene) and pick the camera under **Source name**. For the other camera, **Movable Camera Right - NDI**.
+2. In the PTZ Controls dock, select **Movable PTZ Camera Left** (or **Right**), open its settings (the gear) and type the camera's IP address. Give the camera a fixed address (or a DHCP reservation) if you can; if its address changes, type the new one here.
 
 ## Independence Building (Stake Center)
 
