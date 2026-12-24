@@ -3,4 +3,9 @@
 #   https://www.churchofjesuschrist.org/media/music/songs/I-stand-all-amazed  ->  i-stand-all-amazed
 # The piano accompaniment of each hymn is used. The setup script and the OBS Configuration Reset button
 # build ~/Documents/sacrament/prelude-playlist.mp3 from this list.
-# The music is still to be chosen: until a hymn is listed here, no playlist is built and the Prelude scenes are silent.
+# With no hymn listed, no playlist is built and the Prelude scenes are silent.
+come-thou-fount-of-every-blessing
+come-come-ye-saints
+how-firm-a-foundation
+come-follow-me
+let-us-all-press-on
