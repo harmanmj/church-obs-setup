@@ -113,8 +113,10 @@ foreach ($f in $configs | ForEach-Object { Get-ChildItem (Join-Path $configRoot 
     $mic = $deviceId; $kept = @()
     if (Test-Path $dest) {
         $old = [IO.File]::ReadAllText($dest, [Text.Encoding]::UTF8) | ConvertFrom-Json
+        # Sources renamed in the repo (old name -> new name) keep what was picked under the old name.
+        $renamed = @{ 'Movable Camera - NDI' = 'Movable Camera Left - NDI'; 'Movable PTZ Camera' = 'Movable PTZ Camera Left' }
         foreach ($s in $old.sources) {
-            $n = [regex]::Escape($s.name)
+            $n = [regex]::Escape($(if ($renamed.ContainsKey($s.name)) { $renamed[$s.name] } else { $s.name }))
             if ($s.id -eq 'wasapi_input_capture' -and $s.name -eq 'USB Audio' -and $s.settings.device_id) { $mic = $s.settings.device_id; $kept += 'USB Audio' }
             if ($s.id -eq 'dshow_input' -and $s.settings.video_device_id) {
                 $re = "(`"name`": `"$n`",[^{]*?`"settings`": \{[^}]*?)`"video_device_id`": `"`""

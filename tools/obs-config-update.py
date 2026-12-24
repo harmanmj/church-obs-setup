@@ -44,6 +44,12 @@ import time
 REPO = pathlib.Path(__file__).resolve().parent.parent
 OBS_DIR = pathlib.Path.home() / ".var/app/com.obsproject.Studio/config/obs-studio"
 SCENES = OBS_DIR / "basic" / "scenes"
+# Sources renamed in the repo: new name -> old name, so the NDI sender and PTZ address picked under the old name
+# carry over (Two Cameras' movable camera became Movable Camera Left when Movable Camera Right was added).
+RENAMED = {
+    "Movable Camera Left - NDI": "Movable Camera - NDI",
+    "Movable PTZ Camera Left": "Movable PTZ Camera",
+}
 
 parser = argparse.ArgumentParser(
     description="Update just the OBS scene collections from this repo."
@@ -190,6 +196,10 @@ for config in configs:
                 }
             except (ValueError, KeyError):
                 pass
+        # Sources renamed in the repo keep what was picked under their old name.
+        for new_name, old_name in RENAMED.items():
+            if new_name not in old and old_name in old:
+                old[new_name] = old[old_name]
         kept = []
         for s in collection["sources"]:
             settings = s.setdefault("settings", {})
