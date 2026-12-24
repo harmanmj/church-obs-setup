@@ -45,7 +45,7 @@ REPO = pathlib.Path(__file__).resolve().parent.parent
 OBS_DIR = pathlib.Path.home() / ".var/app/com.obsproject.Studio/config/obs-studio"
 SCENES = OBS_DIR / "basic" / "scenes"
 # Sources renamed in the repo: new name -> old name, so the NDI sender and PTZ address picked under the old name
-# carry over (Two Cameras' movable camera became Movable Camera Left when Movable Camera Right was added).
+# carry over (Multiple Cameras' movable camera became Movable Camera Left when Movable Camera Right was added).
 RENAMED = {
     "Movable Camera Left - NDI": "Movable Camera - NDI",
     "Movable PTZ Camera Left": "Movable PTZ Camera",
@@ -98,7 +98,7 @@ names = [
         "sacrament-alkire-and-quail",
         "sacrament-independence",
         "stake-meeting-alkire-and-quail-single-camera",
-        "stake-meeting-alkire-and-quail-two-cameras",
+        "stake-meeting-alkire-and-quail-multiple-cameras",
         "stake-meeting-independence",
     )
     if n in found
@@ -116,10 +116,14 @@ if (OBS_DIR / "user.ini").exists():
         if line.startswith("SceneCollectionFile="):
             current_file = line.split("=", 1)[1].strip()
             break
-current = (
-    current_file.removesuffix(".json")
-    if current_file.removesuffix(".json") in names
-    else ""
+# The folder that holds that file (a folder and its file can be named differently).
+current = next(
+    (
+        n
+        for n in names
+        if current_file and (REPO / "obs-configuration" / n / current_file).is_file()
+    ),
+    "",
 )
 if args.list:
     # For the OBS Configuration Reset button (tools/obs-config-reset-button/button.sh), which asks in a window instead.

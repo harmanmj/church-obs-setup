@@ -314,9 +314,9 @@ fi
 # Every collection is installed; CONFIG_CHOICE is the one OBS opens on ("keep" leaves that as it is).
 echo "==> Choosing the default OBS scene collection"
 mapfile -t FOUND < <(cd "$SCRIPT_DIR/obs-configuration" 2>/dev/null && ls -d */ 2>/dev/null | tr -d / || true)
-# Menu order: the Sacrament collections (Alkire and Quail, Independence), then the Stake Meeting ones (same order, Alkire and Quail's Single Camera then Two Cameras), then anything else.
+# Menu order: the Sacrament collections (Alkire and Quail, Independence), then the Stake Meeting ones (same order, Alkire and Quail's Single Camera then Multiple Cameras), then anything else.
 CONFIGS=()
-for c in sacrament-alkire-and-quail sacrament-independence stake-meeting-alkire-and-quail-single-camera stake-meeting-alkire-and-quail-two-cameras stake-meeting-independence; do
+for c in sacrament-alkire-and-quail sacrament-independence stake-meeting-alkire-and-quail-single-camera stake-meeting-alkire-and-quail-multiple-cameras stake-meeting-independence; do
   [[ " ${FOUND[*]} " == *" $c "* ]] && CONFIGS+=("$c")
 done
 for c in "${FOUND[@]}"; do
@@ -324,8 +324,11 @@ for c in "${FOUND[@]}"; do
 done
 # Which collection OBS opens on: asked every time, with the one OBS was using marked; Enter keeps it.
 CURRENT_FILE=$(sed -n 's/^SceneCollectionFile=//p' "$TARGET_HOME/.var/app/$OBS_ID/config/obs-studio/user.ini" 2>/dev/null | head -1 || true)
-CURRENT=${CURRENT_FILE%.json}
-[[ -n "$CURRENT" && " ${CONFIGS[*]} " == *" $CURRENT "* ]] || CURRENT=
+# The folder that holds that file (a folder and its file can be named differently).
+CURRENT=
+for c in "${CONFIGS[@]}"; do
+  if [ -n "$CURRENT_FILE" ] && [ -f "$SCRIPT_DIR/obs-configuration/$c/$CURRENT_FILE" ]; then CURRENT=$c; break; fi
+done
 if [ "$CONFIG_CHOICE" = ask ]; then
   if [ "${#CONFIGS[@]}" -eq 0 ]; then
     CONFIG_CHOICE=none

@@ -5,7 +5,7 @@
     1) sacrament-alkire-and-quail (Sacrament - Alkire and Quail Building)
     2) sacrament-independence (Sacrament - Independence Building)
     3) stake-meeting-alkire-and-quail-single-camera (Stake Meeting - Alkire and Quail Building - Single Camera)
-    4) stake-meeting-alkire-and-quail-two-cameras (Stake Meeting - Alkire and Quail Building - Two Cameras)
+    4) stake-meeting-alkire-and-quail-multiple-cameras (Stake Meeting - Alkire and Quail Building - Multiple Cameras)
     5) stake-meeting-independence (Stake Meeting - Independence Building)
   Any of them can be opened later from OBS's Scene Collection menu.
 

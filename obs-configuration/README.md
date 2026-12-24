@@ -7,7 +7,7 @@ This folder holds every OBS scene collection, one folder each, and the OBS windo
 | 1 | `sacrament-alkire-and-quail` | Sacrament - Alkire and Quail Building | Weekly sacrament meetings |
 | 2 | `sacrament-independence` | Sacrament - Independence Building | Weekly sacrament meetings |
 | 3 | `stake-meeting-alkire-and-quail-single-camera` | Stake Meeting - Alkire and Quail Building - Single Camera | Stake broadcasts, run on its own |
-| 4 | `stake-meeting-alkire-and-quail-two-cameras` | Stake Meeting - Alkire and Quail Building - Two Cameras | Stake broadcasts with a second, movable camera |
+| 4 | `stake-meeting-alkire-and-quail-multiple-cameras` | Stake Meeting - Alkire and Quail Building - Multiple Cameras | Stake broadcasts with one or two movable cameras as well |
 | 5 | `stake-meeting-independence` | Stake Meeting - Independence Building | Stake broadcasts |
 
 Any of them can be opened later from OBS's **Scene Collection** menu. All of them open on Full Room Prelude - P3 (Left Full Room Prelude - P3 in the Independence collections), so the prelude music plays from the start.
@@ -16,7 +16,7 @@ The control laptop's collection (**Stake Meeting - Independence Building - Contr
 
 ## What every collection has
 
-- **Preset scenes** are named with the camera preset they recall: Pulpit - P0, Chorister - P1, Rostrum - P2, Full Room - P3, Piano - P4, Speaker Close-up - P5, Piano and Pulpit - P6, Organ - P7, Choir - P8. Picking one moves the camera to that preset. The positions themselves are saved in the camera, not in these files. The Two Cameras and Independence stake collections have scenes only for P0 to P3; other positions are set as needed with the PTZ Controls dock, where all nine presets are still listed as a starting point.
+- **Preset scenes** are named with the camera preset they recall: Pulpit - P0, Chorister - P1, Rostrum - P2, Full Room - P3, Piano - P4, Speaker Close-up - P5, Piano and Pulpit - P6, Organ - P7, Choir - P8. Picking one moves the camera to that preset. The positions themselves are saved in the camera, not in these files. The Multiple Cameras and Independence stake collections have scenes only for P0 to P3; other positions are set as needed with the PTZ Controls dock, where all nine presets are still listed as a starting point.
 - **Camera** scenes (Stake Meeting only) show the camera without recalling a preset, so it stays where it is and you steer it with the PTZ Controls dock.
 - **Sacrament** plays the sacrament graphic and music, with no microphone. Changing to it switches the Zoom audio from the microphone to the music, and changing back switches it again.
 - **Prelude** scenes show a photo of the building and play the prelude music, with no microphone, like Sacrament, with a welcome ("Welcome to Sacrament Meeting" in the Sacrament collections, "Welcome" in the Stake Meeting ones) and "The Broadcast will begin shortly" (Prelude Title and Prelude Subtitle, styled like the Sacrament text). The Alkire and Quail collections have one for each building (Prelude - Alkire, Prelude - Quail): pick the one for the building you are in. The photos are in `images/` in this repo, and the music is the prelude playlist, built from `audio/prelude-playlist.txt` like the sacrament playlist. The setup script and the OBS Configuration Reset button put both in `~/Documents/sacrament/`. Until hymns are listed in `audio/prelude-playlist.txt`, the prelude scenes are silent.
@@ -36,12 +36,13 @@ One camera, at 192.168.111.245. Its video comes into OBS over NDI. Audio Comes i
 - Multiview: Prelude - Alkire, Prelude - Quail, Camera, Sacrament and the two Lower Thirds.
 - This collection used to be called **Stake Meeting - Alkire and Quail Building** (folder `stake-meeting-alkire-and-quail`). Computers set up before the rename still list the old one in OBS as well; it is safe to remove it (**Scene Collection** menu, open the old one, then **Remove**).
 
-**Stake Meeting - Alkire and Quail Building - Two Cameras**
-For a stake meeting with up to two **movable** PTZ cameras on stands (Left and Right), placed wherever the meeting needs them, as well as the mounted camera. The name says Two Cameras, but it has room for three.
+**Stake Meeting - Alkire and Quail Building - Multiple Cameras**
+For a stake meeting with up to two **movable** PTZ cameras on stands (Left and Right), placed wherever the meeting needs them, as well as the mounted camera.
 - Scenes: Prelude - Alkire, Prelude - Quail, Mounted Camera, Movable Camera Left, Movable Camera Right, Pulpit - P0, Chorister - P1, Rostrum - P2, Full Room Meeting - P3, Full Room Prelude - P3, Sacrament, Lower Thirds - Lyrics, Lower Thirds - Speakers, Lower Thirds - Camera. Mounted Camera is the Single Camera collection's Camera scene; the P0 to P3 presets and Lower Thirds - Camera use the mounted camera.
 - **Movable Camera Left** and **Movable Camera Right** each show one movable camera, steered with the PTZ Controls dock. They have no preset scenes, because the cameras point somewhere different each time they're moved. (Movable Camera Left is the one that used to be called Movable Camera; a collections update keeps the camera picked for it.)
 - Multiview: Prelude - Alkire, Prelude - Quail, Mounted Camera, Movable Camera Left, Movable Camera Right, Sacrament and the three Lower Thirds.
 - All three cameras' NDI sources have **Timeout: Clear/reset the last received content (3sec)**, so a camera in standby shows black instead of its last picture.
+- This collection used to be called **Stake Meeting - Alkire and Quail Building - Two Cameras**. Its file is still `stake-meeting-alkire-and-quail-two-cameras.json`, so a computer that had it gets the new name in OBS, keeps the cameras picked for it, and doesn't list the old name as well.
 
 **Setting up the movable cameras** (once per computer, for Left and for Right; a collections update keeps both choices):
 1. Double-click **Movable Camera Left - NDI** (in the Movable Camera Left scene) and pick the camera under **Source name**. For the other camera, **Movable Camera Right - NDI**.
@@ -76,7 +77,7 @@ The preset scenes come as a Left and a Right version ("Left Pulpit - P0", "Right
 
 - **Lower Thirds - Lyrics** and **Lower Thirds - Speakers** each hold a full-screen browser source, **Lower Thirds - Lyrics (Browser)** and **Lower Thirds - Speakers (Browser)**, showing the lyrics and speaker pages of obs-station-control on the same computer (`http://127.0.0.1:8080/static/lyrics.html` and `.../speaker.html`). obs-station-control isn't currently installed by the Ubutnu setup script and will need installed manually; until it is installed and running on port 8080 these scenes are blank.
 - The **Lyrics** and **Speakers** downstream keyers show them over the program. Speakers hides itself after 20 seconds.
-- **Lower Thirds - Camera** (Two Cameras and Independence) puts the camera (Mounted Camera; Left Camera in Independence) at 25% in the bottom-right corner, shown by the **Video Overlay** keyer.
+- **Lower Thirds - Camera** (Multiple Cameras and Independence) puts the camera (Mounted Camera; Left Camera in Independence) at 25% in the bottom-right corner, shown by the **Video Overlay** keyer.
 - The Lower thirds scenes aren't meant for weekly use, but they're ready in the stake meeting collectighly 10 Mbit/s), and about 13 ms of OBS time. Lower `FPS` to 5 if the main OBS drops frames.
 
 ## Window layout (`obs-layout.ini`)

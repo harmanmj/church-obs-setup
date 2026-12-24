@@ -30,16 +30,17 @@ Write-Host "Scene collections from $configRoot"
 
 # Which collection OBS opens on: the same menu, in the same order, as setup-obs-windows.ps1.
 $found = @(Get-ChildItem $configRoot -Directory | ForEach-Object Name)
-$configs = @(@('sacrament-alkire-and-quail', 'sacrament-independence', 'stake-meeting-alkire-and-quail-single-camera', 'stake-meeting-alkire-and-quail-two-cameras', 'stake-meeting-independence') | Where-Object { $found -contains $_ }) +
-           @($found | Where-Object { @('sacrament-alkire-and-quail', 'sacrament-independence', 'stake-meeting-alkire-and-quail-single-camera', 'stake-meeting-alkire-and-quail-two-cameras', 'stake-meeting-independence') -notcontains $_ })
+$configs = @(@('sacrament-alkire-and-quail', 'sacrament-independence', 'stake-meeting-alkire-and-quail-single-camera', 'stake-meeting-alkire-and-quail-multiple-cameras', 'stake-meeting-independence') | Where-Object { $found -contains $_ }) +
+           @($found | Where-Object { @('sacrament-alkire-and-quail', 'sacrament-independence', 'stake-meeting-alkire-and-quail-single-camera', 'stake-meeting-alkire-and-quail-multiple-cameras', 'stake-meeting-independence') -notcontains $_ })
 # Which collection OBS opens on: asked every time, with the one OBS was using marked; Enter keeps it.
 $userIni = Join-Path $env:APPDATA 'obs-studio\user.ini'
 $currentFile = if (Test-Path $userIni) {
     Get-Content $userIni | Where-Object { $_ -like 'SceneCollectionFile=*' } | Select-Object -First 1 | ForEach-Object { $_.Substring(20) }
 }
+# The folder that holds that file (a folder and its file can be named differently).
 $current = ''
-if ($currentFile -and ($configs -contains [IO.Path]::GetFileNameWithoutExtension($currentFile))) {
-    $current = [IO.Path]::GetFileNameWithoutExtension($currentFile)
+if ($currentFile) {
+    $current = "$($configs | Where-Object { Test-Path (Join-Path (Join-Path $configRoot $_) $currentFile) -PathType Leaf } | Select-Object -First 1)"
 }
 if ($Default) {
     if ($configs -notcontains $Default) { Write-Host "No collection named $Default (have: $($configs -join ', '))" -ForegroundColor Red; exit 1 }
