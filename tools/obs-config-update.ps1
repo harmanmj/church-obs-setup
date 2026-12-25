@@ -59,6 +59,8 @@ if ($Default) {
 } elseif ($current) {
     Write-Host "Keeping the scene collection OBS was using ($currentFile). Use -Default NAME to change it."
 }
+# Keeping the current collection still writes its name to OBS's settings: the collection's name in OBS may have changed (Two Cameras became Multiple Cameras), and OBS looks the collection up by name: with an old name it opens a new, empty collection instead.
+if (-not $Default -and $current) { $Default = $current }
 
 # The microphone, chosen the way setup-obs-windows.ps1 does it.
 $MMDev = 'HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\MMDevices\Audio\Capture'

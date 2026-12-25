@@ -156,6 +156,11 @@ elif current:
     print(
         f"Keeping the scene collection OBS was using ({current_file}). Use --default NAME to change it."
     )
+# Keeping the current collection still writes its name to OBS's settings: the collection's name in OBS may have
+# changed (Two Cameras became Multiple Cameras), and OBS looks the collection up by name: with an old name it opens
+# a new, empty collection instead.
+if not args.default and current:
+    args.default = current
 
 
 def pick_microphone():

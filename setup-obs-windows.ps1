@@ -378,6 +378,8 @@ if ($NoConfig) {
     } else {
         Write-Host '    No -Config given and nothing to ask; installing the scene collections without changing which one OBS opens on.'
     }
+    # Keeping the current collection still writes its name to OBS's settings: the collection's name in OBS may have changed (Two Cameras became Multiple Cameras), and OBS looks the collection up by name: with an old name it opens a new, empty collection instead.
+    if (-not $Config -and $current) { $Config = $current }
 }
 
 $ObsDir = Join-Path $env:APPDATA 'obs-studio'

@@ -422,9 +422,13 @@ if [ "$CONFIG_CHOICE" != none ]; then
   # The window layout, with the PTZ Controls dock in place.
   # and studio mode off.
   as_user python3 -I "$SCRIPT_DIR/tools/set-obs-docks.py" "$TARGET_HOME/.var/app/$OBS_ID/config/obs-studio"
-  # Open OBS on the chosen default scene collection.
-  if [ "$CONFIG_CHOICE" != keep ]; then
-    as_user python3 -I "$SCRIPT_DIR/tools/set-obs-collection.py" "$TARGET_HOME/.var/app/$OBS_ID/config/obs-studio" "$SCRIPT_DIR/obs-configuration/$CONFIG_CHOICE"/*.json
+  # Open OBS on the chosen default scene collection. Keeping the current one still writes its name to OBS's
+  # settings: the collection's name in OBS may have changed (Two Cameras became Multiple Cameras), and OBS looks
+  # the collection up by name: with an old name it opens a new, empty collection instead.
+  OPEN_ON=$CONFIG_CHOICE
+  if [ "$OPEN_ON" = keep ]; then OPEN_ON=$CURRENT; fi
+  if [ -n "$OPEN_ON" ]; then
+    as_user python3 -I "$SCRIPT_DIR/tools/set-obs-collection.py" "$TARGET_HOME/.var/app/$OBS_ID/config/obs-studio" "$SCRIPT_DIR/obs-configuration/$OPEN_ON"/*.json
   fi
   # PipeWire reads its drop-ins at start. If the user is logged in and the files changed or Zoom cannot see
   # the microphone yet (source obs_mic), restart PipeWire so it takes effect now instead of after the next
